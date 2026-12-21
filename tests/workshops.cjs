@@ -97,5 +97,31 @@ for (const lang of ["zh", "en"]) {
     assert.equal(one("[data-count]").textContent, "1 / 7");
   }
 }
+// Choosing a coaching level should yield a ready-to-edit prompt, never a completed lesson.
+visit("zh/coach");
+assert.equal(one(".coach-example").hidden, true);
+for (const [id, zh, en] of [
+  ["lightweight", "輕量型", "Lightweight"],
+  ["engineering", "工程型", "Engineering"],
+  ["high-risk", "高風險型", "High-risk"]
+]) {
+  for (const [locale, label, skill] of [["zh", zh, "$skill-coach "], ["en", en, "$skill-coach-en "]]) {
+    visit(locale + "/coach");
+    const choices = all(".coach-options input");
+    assert.equal(choices.length, 3);
+    const selected = choices.find(el => el.value === id);
+    if (locale === "zh") selected.click();
+    assert.ok(selected.checked);
+    assert.equal(one(".coach-example").hidden, false);
+    const prompt = one("#coach-starter").textContent;
+    assert.ok(prompt.startsWith(skill) && prompt.includes(label), prompt);
+    let copied;
+    window.navigator.clipboard = {writeText(text) { copied = text; }};
+    one("#coach-copy").click();
+    assert.equal(copied, prompt);
+  }
+}
+visit("zh/lessons");
+assert.equal(one("[data-count]").textContent, "1 / 7");
 window.close();
-console.log("Both workshops passed in both languages. Saved core progress stayed at 1 / 7.");
+console.log("Both workshops and three coaching levels passed in both languages. Saved core progress stayed at 1 / 7.");

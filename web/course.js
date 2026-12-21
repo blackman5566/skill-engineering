@@ -94,7 +94,7 @@ function listing(practice=false, warmup=false){
  <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("自由選讀，不影響七堂主課的進度。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
  <div class="workshops">${electiveLinks()}</div></section>
  <section class="join"><div><h3>${t("輪到你的工作了","Bring a problem from your work")}</h3>
- <p>${t("從一次沒做對的經驗開始，讓教練陪你問出驗收標準。","Tell the coach about a failure. Work out how to catch it next time.")}</p></div><a class="btn" href="${dest("coach")}">${t("認識教練","Meet the coach")} ${arrow}</a></section>`;
+ <p>${t("先想想做錯一次會影響誰。選個合適的等級，讓教練陪你訂出檢查方式。","Think about who a mistake would affect. Pick a level and work out what to check with the coach.")}</p></div><a class="btn" href="${dest("coach")}">${t("選擇 Skill 等級","Choose a skill level")} ${arrow}</a></section>`;
 }
 function home(){
  get("app").innerHTML=`<section class="hero"><div class="lede">
@@ -122,6 +122,60 @@ function home(){
  }
  get("verify").onclick=judge;
  if(answer.reveal)judge();
+}
+// Keep the choice across language switches, without saving it or changing course progress.
+let coachLevel;
+function mountCoachLevels(reader){
+ const title=reader.querySelector(":scope > h2");
+ const table=title?.nextElementSibling;
+ if(title?.textContent!==t("先選等級","Choose a level")||!table?.matches(".table"))return;
+ const levels=[
+  ["lightweight",0,t("輕量型","Lightweight"),t("需求清楚就給我短版、範例和一個簡單的檢查方式。","If the task is clear, give me a short draft, an example and one quick check.")],
+  ["engineering",3,t("工程型","Engineering"),t("依照實際步驟找出容易出錯的地方，幫我設計改版後能重跑的測試。","Walk through the steps where things can go wrong and design tests I can repeat after changes.")],
+  ["high-risk",7,t("高風險型","High-risk"),t("先釐清誰能核准、何時要停下、要留哪些紀錄。只做模擬，不操作正式環境。","Identify who can approve actions, when to stop and what to record. Simulate the workflow without touching production.")],
+ ];
+ // Use the same examples and explanations as the Markdown guide.
+ const rows=Array.from(table.querySelectorAll("tbody tr"));
+ if(rows.length!==levels.length||rows.some((row,i)=>row.cells.length!==3||row.cells[0].textContent.trim()!==levels[i][2]))return;
+ title.id="coach-level-title";
+ title.textContent=t("你希望這個 Skill 做到哪個等級？","What level does this skill need?");
+ const box=document.createElement("div");
+ box.className="coach-levels";
+ box.innerHTML=`<div class="coach-options" role="radiogroup" aria-labelledby="coach-level-title">
+   ${levels.map(([value,art,label],i)=>`<label>
+     ${chapterArt(art)}<strong>${label}</strong>
+     <input type="radio" name="coach-level" value="${value}" aria-label="${label}" aria-describedby="level-${value}"${value===coachLevel?" checked":""}>
+     <span id="level-${value}">${rows[i].cells[1].innerHTML}<small>${rows[i].cells[2].innerHTML}</small></span>
+   </label>`).join("")}
+ </div>
+ <div class="coach-example" hidden>
+   <code id="coach-starter" aria-live="polite"></code>
+   <div><span id="coach-feedback" role="status"></span>
+     <button type="button" class="mini" id="coach-copy">${t("複製開場白","Copy prompt")}</button>
+   </div>
+ </div>`;
+ table.replaceWith(box);
+ const starter=get("coach-starter"), feedback=get("coach-feedback");
+ function showPrompt(value){
+  coachLevel=value;
+  const [, ,label,steps]=levels.find(([id])=>id===value);
+  starter.parentElement.hidden=false;
+  starter.textContent=t(`$skill-coach 我選${label}。我想做一個 Skill，幫我【工作內容】。`,`$skill-coach-en I choose ${label}. Help me build a skill to [describe the task]. `)+steps;
+  feedback.textContent=t("把【工作內容】換成你的任務，再貼給教練。","Replace the brackets with your task and send it to the coach.");
+ }
+ box.onchange=event=>showPrompt(event.target.value);
+ if(coachLevel)showPrompt(coachLevel);
+ get("coach-copy").onclick=async()=>{
+  const text=starter.textContent;
+  try{
+   await navigator.clipboard.writeText(text);
+   if(starter.textContent===text)feedback.textContent=t("已複製。記得換掉【工作內容】。","Copied. Remember to replace the bracketed text.");
+  }catch{
+   if(!starter.isConnected||starter.textContent!==text)return;
+   window.getSelection().selectAllChildren(starter);
+   feedback.textContent=t("請手動複製選取的文字。","Copy the selected prompt manually.");
+  }
+ };
 }
 function read(){
  const num=Number(page);
@@ -154,6 +208,7 @@ function read(){
     && links.every(a=>[dest("home"),dest(next)].includes(a.hash)))p.remove();
  }
  if(unit||workshop)courseActivities.mount(reader,num,lang);
+ if(page==="coach")mountCoachLevels(reader);
 }
 function render(){
  const [requested,slug]=location.hash.slice(1).split("/");

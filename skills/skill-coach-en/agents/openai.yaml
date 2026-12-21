@@ -1,4 +1,4 @@
 interface:
   display_name: "Skill Coach (English)"
-  short_description: "Turn a real task into a reusable skill you can test"
-  default_prompt: "Use $skill-coach-en to guide me through turning a recent task into a skill I can test."
+  short_description: "Choose a level and focus on checks your skill actually needs"
+  default_prompt: "Use $skill-coach-en to help me design a skill. If I have not picked a level, explain the three levels with everyday examples and ask only which one I need."

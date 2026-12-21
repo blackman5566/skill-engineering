@@ -4,6 +4,9 @@
 
 ## 待發佈
 
+- [教練](docs/coach.md) 先說明輕量型、工程型和高風險型。已選過就不重問。中英文網頁能選等級、複製開場白。
+- [Git 改版練習](examples/allen-git-commit-message/README.md) 補上輕量版，單獨叫用時提交到本機，標題下方逐檔編號。原始快照和試跑紀錄保留。
+
 - 新增兩堂選讀課。[檢查規則](lessons/08-skill-consistency.md)比對同一個檔案裡的兩段修改，[分清職責](lessons/09-skill-collaboration.md)練習判斷哪些要求不該啟動任何一份 Skill。網站提供中英文互動練習，七課進度維持不變。
 - [Skill Coach](docs/coach.md) 新增只讀健檢清單與兩個延伸練習，讓每條硬規則都能對回證據。新增三個試教劇本，測漏驗、職責重疊和誤報。
 - 整理第四至第七課的閱讀來源，替 README 圖示補上替代文字，將課程表格從三欄改為兩欄。

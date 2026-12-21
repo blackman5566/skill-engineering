@@ -1,4 +1,4 @@
 interface:
   display_name: "技能教練"
-  short_description: "一次問一件事，陪你把工作經驗整理成能反覆使用、能驗收的技能"
-  default_prompt: "請用 $skill-coach 從我的一次實際工作開始，教我把經驗寫成能驗收的技能。"
+  short_description: "先選輕量型、工程型或高風險型，只問會改變做法的問題"
+  default_prompt: "請用 $skill-coach 帶我做一個 Skill。還沒選等級時，先用生活化例子說明三種等級，只問我想選哪個。"

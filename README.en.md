@@ -82,20 +82,27 @@ You asked for one line to change. If your checklist only checks the filename, a 
 
 ## Bring a case from your work
 
-Think of a task you know by heart that a new teammate could easily get wrong. Tell [Skill Coach](docs/en/coach.md) about the last time it went wrong. It asks one question, waits for your answer, then tries a counterexample.
+I wanted a title, a numbered list of changes and a local commit. After 29 questions we were still discussing how to test it. So I changed the first question [Skill Coach](docs/en/coach.md) asks. **What level does this skill need?**
+
+| Level | Example | What to check |
+| --- | --- | --- |
+| Lightweight | Make a local commit | Check the files and the message in one example |
+| Engineering | Apply a theme to several apps | Check for missing assets and repeat the checks after updates |
+| High-risk | Refund a customer | Verify permissions, approval, stop conditions and audit records |
+
+[Choose a level and copy a starter →](https://blackman5566.github.io/skill-engineering/#en/coach) · [See the lightweight Git skill](examples/allen-git-commit-message/README.en.md)
+
+Already decided? Name the level in your first message. For a clear Lightweight request, the coach gives you a draft to try right away.
 
 ```text
-$skill-coach-en
-Help me build a meeting notes
-skill. Last time someone said
-“I can help,” the agent made
-them the task owner.
-Ask one question at a time.
+$skill-coach-en Lightweight. Help me make a Git skill that commits my work locally
+when I invoke it. Use a short Traditional Chinese title and a numbered list by file.
+Several features can share one commit.
 ```
 
-Once you agree on what a good result looks like, the coach helps you write the skill and its acceptance tests.
+Use the coach during design. Once the Git skill is installed, invoke `$allen-git-commit-message` directly. You only choose a level when designing a skill.
 
-Already have a skill? Paste the rules and try “$skill-coach-en Give this a read-only review. Show me a wrong result that would pass my checks. Reply in chat only.” Include a second description to check how the skills divide the work.
+Already have a skill? Paste the rules and try “$skill-coach-en Engineering. Give this a read-only review. Show me a wrong result that would pass my checks. Reply in chat only.” Include a second description to check how the skills divide the work.
 
 [Use the coach](docs/en/coach.md) · [Read its instructions](skills/skill-coach-en/SKILL.md) · [See three trial conversations](evals/skill-coach/field-notes.en.md)
 

@@ -72,10 +72,10 @@ If you can write these lines for your own work, you can carry the method to your
 Write down the last time an agent said it was done and you opened the result to find it wasn't. Start with this prompt.
 
 ```text
-$skill-coach-en Help me turn this failure into a skill. Ask one question at a time and let me judge an example first.
+$skill-coach-en Help me turn this failure into a skill. Explain the three levels with examples and let me choose one first.
 ```
 
-[Use the coach](../../docs/en/coach.md) · [A first question for the Git redesign](../../examples/allen-git-commit-message/README.en.md) · [Methods and sources](../../docs/en/sources.md)
+[Use the coach](../../docs/en/coach.md) · [A lightweight Git skill](../../examples/allen-git-commit-message/README.en.md) · [Methods and sources](../../docs/en/sources.md)
 
 ## Sources and further reading
 

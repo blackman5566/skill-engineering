@@ -82,19 +82,26 @@ AI 回報已提交。你跑了 `git status --short`，看到這一行。
 
 ## 如果換成你的工作呢？
 
-想一件你常做、交給別人卻很容易出錯的事。把上次出錯的例子講給 [Skill Coach](docs/coach.md) 聽。它會一次問一題，等你回答，再用反例幫你找出規則漏掉的地方。
+我只想讓 AI 寫個標題、逐檔列出修改，順便幫我 commit。結果前 29 題問完，還在談怎麼驗收。我後來把 [Skill Coach](docs/coach.md) 的第一題改成「**你希望這個 Skill 做到哪個等級？**」
+
+| 等級 | 什麼時候用 | 做到哪裡就好 |
+| --- | --- | --- |
+| 輕量型 | 幫我在本機 commit | 看一筆範例，確認檔案和訊息都對 |
+| 工程型 | 同一份設計要套到多個 App | 自動查素材有沒有漏，改版能再跑 |
+| 高風險型 | 幫客戶退款 | 確認權限、核准和停止條件，留下操作紀錄 |
+
+[選一個等級，複製開場白 →](https://blackman5566.github.io/skill-engineering/#zh/coach)　·　[看輕量版 Git Skill](examples/allen-git-commit-message/README.md)
+
+已經知道要哪一級，就直接寫在第一句。需求夠清楚，輕量型會直接給你一份能試的草稿。
 
 ```text
-$skill-coach
-我想把整理會議紀錄做成 Skill。
-上次有人說「我可以幫忙」，
-AI 就把他列成負責人了。
-從這件事開始，一次問我一題。
+$skill-coach 輕量型。幫我做個 Git Skill，單獨叫用就提交這次修改。
+一行繁中標題，下面逐檔編號。多個功能能一起交。
 ```
 
-等你確認什麼情況才算做對，再把規則和驗收案例整理成自己的 Skill。
+設計時找教練。安裝好 Git Skill 後，平常只要叫用 `$allen-git-commit-message`，不用再選等級。
 
-已經寫好一份 Skill 了？貼上規則，試著問「$skill-coach 只讀健檢。哪個錯誤能通過我現在的檢查？給我一個反例，只在對話回報。」想檢查分工，就一起附上另一份 Skill 的描述。
+已經寫好一份 Skill 了？貼上規則，試著問「$skill-coach 工程型，只讀健檢。哪個錯誤能通過我現在的檢查？給我一個反例，只在對話回報。」想檢查分工，就一起附上另一份 Skill 的描述。
 
 [教練怎麼用](docs/coach.md) · [讀教練的規則](skills/skill-coach/SKILL.md) · [看三段試教紀錄](evals/skill-coach/field-notes.md)
 

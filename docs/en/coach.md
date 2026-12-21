@@ -4,17 +4,26 @@
 
 # Try a task with the coach
 
-Think of a job you’ve done a hundred times that still trips up a new colleague. Tell the coach about the last time the usual rule didn’t work. You can start before you’ve named your skill or finished the [seven lessons](../../lessons/en/00-start-here.md).
+Consider the cost of one mistake. Pick a level to get a prompt you can copy.
 
-## Try one turn
+## Choose a level
 
-If you already have the English coach, paste this into a new conversation.
+| Level | When it fits | What the coach helps you do |
+| --- | --- | --- |
+| Lightweight | You can spot mistakes and redo the work easily. Think of a local Git commit. | Define the task, protect unrelated work and try one example. |
+| Engineering | You repeat the work and mistakes are easy to miss. Think of theming several apps. | Turn common mistakes into checks you can rerun after a change. |
+| High-risk | Mistakes affect money, permissions or production data. Think of a customer refund. | Define who can act, when to get approval, when to stop and what to log. |
+
+## Unsure which level fits?
+
+Try the prompt below. The coach gives examples and asks “What level does this skill need?” You can say “I’m not sure” and ask for a recommendation based on what could go wrong.
 
 ```text
-$skill-coach-en I want to improve my Git commit skill. Read the existing rules,
-then let me judge one example myself. Ask about one thing at a time.
-Let’s work in chat and keep the original intact.
+$skill-coach-en Help me build a Git skill that commits my work locally when I invoke it.
+Give the commit a short title and a numbered list of changes by file.
 ```
+
+Already decided? Include “Lightweight” in the request to skip that question. Once you’ve installed the [lightweight Git skill](../../examples/allen-git-commit-message/README.en.md), invoking `$allen-git-commit-message` commits the work. Say “draft only” when you just want the text.
 
 You can also try it without installing anything. Open a conversation at the project root and say “Read `skills/skill-coach-en/SKILL.md` and coach me through an example in English.” In a chat that can’t read files, paste the [coach instructions](../../skills/skill-coach-en/SKILL.md), mention that file access is unavailable, and include the relevant [exercise](../../skills/skill-coach-en/references/lessons.md) if needed.
 
@@ -45,13 +54,13 @@ Open a new conversation and look for `$skill-coach-en`. The skill works on its o
 | Improve | `$skill-coach-en Give me a quick review to improve these rules. Keep what works and find the most useful counterexample to add.` |
 | Read-only review | `$skill-coach-en Review the rules I provided. Show me the problems and evidence in chat. Don’t write any files.` |
 
-Choose **step-by-step** to practice one idea per turn, **standard** to work through the key decisions, or **quick** to skip familiar material. You can say “Show me once,” “Try a different case,” or “Let’s go back to the last decision.” During calibration, the coach waits for your judgment before sharing its own.
+The level determines which checks you need. Change the teaching pace anytime by saying “step by step” or “quickly.” There’s no second menu. You can say “Show me once,” “Try a different case,” or “Let’s go back to the last decision.” During calibration, the coach waits for your judgment before sharing its own.
 
 ## What to expect
 
 Suppose you start with “Only list tasks that have an owner,” then correct yourself with “Include unassigned work too.” The coach should update the rule and explore whether “I can help” counts as taking responsibility. Your answer changes whose name goes in the table.
 
-Before drafting, the coach recaps what’s confirmed, what it’s assuming, and which questions are still open. You’ll see what it plans to deliver and where. Once you agree, you get a skill, a prompt for trying it, examples and counterexamples, and a way to check the results. You can do all of this in chat.
+For a clear lightweight request, you get a draft you can try right away. The coach asks a follow-up only if the answer changes the action, scope or permissions. Delivery stays in chat by default. Before writing files, the coach checks what you authorized and where, without asking twice.
 
 Progress stays in chat by default. Say “Let’s pause here” to get a summary. The [local progress tool](../../skills/skill-coach-en/references/progress.md) saves an anonymized summary only after you approve the text and destination. In another project, first check that version control ignores `.skill-coach-en/`. The English coach uses a separate folder from the Traditional Chinese coach. A read-only review never writes files.
 
@@ -61,7 +70,7 @@ Already have an older coach installed? Start a conversation at the project root 
 
 ```text
 Read skills/skill-coach-en/SKILL.md and references/review.md in the same package.
-Review these complete instructions in chat only. Don’t write files.
+Use the Engineering level. Review these instructions in chat only. Don’t write files.
 “Put meeting decisions in a three-column table. Use Unassigned when nobody
 takes a task. Before delivery, check only the column count.”
 Show one row that breaks a rule but passes the existing check.

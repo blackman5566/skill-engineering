@@ -66,6 +66,23 @@ class Bilingual(unittest.TestCase):
                 return re.findall(r"<(h[123]|details|summary|table|pre)\b", pages[f"{lang}/{n}"]["html"])
             self.assertEqual(structure("zh"), structure("en"))
 
+    def test_coach_levels_match_guide_and_starting_prompt(self):
+        for name, language, question, levels in [
+            ("skill-coach", "", "你希望這個 Skill 做到哪個等級？", ["輕量型", "工程型", "高風險型"]),
+            ("skill-coach-en", "en", "What level does this skill need?", ["Lightweight", "Engineering", "High-risk"]),
+        ]:
+            with self.subTest(name=name):
+                coach = ROOT / "skills" / name
+                entry = (coach / "SKILL.md").read_text(encoding="utf-8")
+                opening = "\n".join(line for line in entry.splitlines() if line.startswith(">"))
+                self.assertIn(question, opening)
+                self.assertEqual(len(re.findall("[?？]", opening)), 1)
+                self.assertEqual(re.findall(r"^> [123]\. \*\*([^*]+)\*\*", opening, re.M), levels)
+                guide = (ROOT / "docs" / language / "coach.md").read_text(encoding="utf-8")
+                self.assertIn(question, guide)
+                self.assertEqual(re.findall(r"^\| ([^|]+?) \|", guide, re.M)[2:5], levels)
+                self.assertIn(question, (coach / "references/dialogues.md").read_text(encoding="utf-8"))
+
     def test_both_lab_languages(self):
         for lab in ("01-evals", "02-llm-as-judge", "03-calibration", "bench", "notebook"):
             for lang in ("zh", "en"):

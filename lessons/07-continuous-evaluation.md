@@ -72,10 +72,10 @@ python3 evals/receipt/experiment.py challenge
 寫下最近一次「AI 說好了，但我打開一看根本沒好」的經驗。從下面這一句開始。
 
 ```text
-$skill-coach 我想把這次踩到的坑變成 Skill。一次問我一件事，先讓我自己判一題。
+$skill-coach 我想把這次踩到的坑變成 Skill。先用例子解釋三個等級，讓我選一個。
 ```
 
-[教練使用方式](../docs/coach.md) · [Git Skill 重做前的第一題](../examples/allen-git-commit-message/README.md) · [方法與出處](../docs/sources.md)
+[教練使用方式](../docs/coach.md) · [Git Skill 的輕量版做法](../examples/allen-git-commit-message/README.md) · [方法與出處](../docs/sources.md)
 
 ## 來源與延伸閱讀
 

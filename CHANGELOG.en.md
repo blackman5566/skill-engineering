@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- [Skill Coach](docs/en/coach.md) explains Lightweight, Engineering and High-risk before the interview and skips the question when a level is known. Pick a level and copy a starter on either language site.
+- Added a [lightweight Git example](examples/allen-git-commit-message/README.en.md) with automatic local commits and a numbered list by file. The original snapshot and trial records remain intact.
+
 - Added two optional workshops. [Check the rules](lessons/en/08-skill-consistency.md) follows two edits in a single file. [Choose a skill](lessons/en/09-skill-collaboration.md) covers requests that neither skill should take. Both include bilingual activities. The progress tracker still counts the seven core lessons.
 - [Skill Coach](docs/en/coach.md) now pairs rules with evidence in a read-only review and two extra exercises. Three new scenarios test missing checks, overlapping scope and false alarms.
 - Collected sources for Lessons 4–7, added text alternatives to README illustrations and reduced the lesson tables to two columns.
