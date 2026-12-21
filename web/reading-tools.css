@@ -1,0 +1,58 @@
+/* The progress strip spans the viewport. The section control stays with the chapter links. */
+.is-reading .booknav {
+  position:sticky; top:0; z-index:12; display:grid;
+  grid-template-columns:1fr auto 1fr; gap:10px;
+  padding:9px 0; margin:13px 0 31px; background:var(--cream);
+}
+.is-reading .booknav > a:first-child {justify-self:start}
+.is-reading .booknav > a:last-child {justify-self:end}
+.reading-progress {
+  position:fixed; inset:0 0 auto; height:3px;
+  background:var(--green); transform-origin:left; transform:scaleX(var(--read,0));
+  pointer-events:none;
+}
+.reading-jump button {
+  border:none; border-radius:6px; color:var(--green);
+  display:flex; align-items:center; gap:8px; padding:9px 11px;
+  min-height:39px; text-align:left; font-weight:600; line-height:1.45;
+}
+.reading-jump button:hover, .reading-jump [aria-expanded="true"],
+.reading-jump [aria-current] {background:#e4eee4}
+.reading-jump [aria-expanded]::after {
+  content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg); margin-left:3px;
+}
+.reading-jump [aria-expanded="true"]::after {transform:translateY(2px) rotate(225deg)}
+#chapter-sections {
+  position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  width:min(100%,410px); max-height:min(60vh,26rem); overflow:auto;
+  padding:7px; border:1px solid #aac1b7; border-radius:10px;
+  background:var(--paper); box-shadow:0 8px 28px #143d351c;
+}
+#chapter-sections button {width:100%; font-weight:450; color:var(--ink); min-height:43px}
+#chapter-sections button::before {
+  content:""; width:6px; height:6px; flex:none; border-radius:50%;
+  background:#a7baaf; margin-right:4px;
+}
+#chapter-sections button[aria-current] {font-weight:600}
+#chapter-sections button[aria-current]::before {background:var(--rust)}
+.is-reading .reader :focus-visible {scroll-margin-top:74px}
+
+.reading-table.swipe::before {
+  content:"↔  " attr(data-cue); position:sticky; left:0; display:block;
+  font-size:13px; color:var(--soft); margin-bottom:5px; text-align:right;
+}
+@media (max-width:780px) {
+  .is-reading .booknav {gap:4px; font-size:13px; margin:7px 0 12px}
+  .reading-jump button {font-size:14px; padding:9px}
+  .reading-table th {white-space:normal}
+  .reading-table :is(td,th) {padding:9px; line-height:1.65}
+  .reading-table.compact table {min-width:0}
+  .reading-table.compact :is(th,td):first-child {min-width:5em}
+}
+@media (max-width:430px) {
+  .reading-jump [aria-expanded] {font-size:13px; gap:4px; padding:9px 4px}
+  .reading-jump svg {display:none}
+  .is-reading .booknav .mini {padding:5px 7px}
+  .reading-table.compact :is(td,th) {padding:8px 6px}
+}

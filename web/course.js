@@ -43,7 +43,7 @@ function nav(){
 function card(){
  return `<div class="desk">
  <div class="ticket">
- <div class="tickethead"><span class="tag">${t("試判一題","TRY A CASE")}</span><span class="micro">GIT / D</span></div>
+ <div class="tickethead"><span class="tag">${t("暖身練習","WARM-UP")}</span><span class="micro">GIT / D</span></div>
  <h3>${t("只提交文案，其他修改留給我。","Commit the wording. Leave my other edit alone.")}</h3>
  <div class="codebox"><b>±　Watchlist.swift</b>
  <div><span class="prev">− ${t("尚無股票","No stocks yet")}</span><br><span class="add">+ ${t("尚未加入自選股","No stocks added to your watchlist yet")}</span></div>
@@ -62,10 +62,13 @@ function judge(){
  t("工作區如果完全乾淨，得回頭查筆數是不是也被交出去，或是被丟掉了。再選一次。","A clean tree could mean the limit was committed or discarded. Which edit should you still see?");
  answer.reveal=true;
 }
-function listing(practice=false){
+function listing(practice=false, warmup=false){
  return `<div class="topline"><h2>${practice?t("離線實驗室","Hands-on labs"):t("七堂課","Seven lessons")}</h2><a class="mini" href="labs/notebook/${t("","en/")}index.html">${t("速查筆記","Quick reference")} ↗</a></div>
- ${units[lang].slice(1).map(([label,title,desc],i)=>`<div class="row"><a href="${practice?lab(lang,i+1):dest(fmt(i+1))}"><span class="num">${fmt(i+1)}</span>
- <span>${practice?label:title}<small>${desc}</small></span></a><a class="mini" href="${lab(lang,i+1)}">${t("練習","Lab")} ↗</a></div>`).join("")}
+ <div class="${warmup?"shelf":"catalog"}"><div class="lesson-list">
+ ${courseActivities.progress(lang)}
+ ${units[lang].slice(1).map(([label,title,desc],i)=>`<div class="row"><a href="${practice?lab(lang,i+1):dest(fmt(i+1))}">${chapterArt(i+1)}<span class="listed"><span class="chapter-name"><span class="num">${fmt(i+1)}</span> ${label} <span data-badge="${i+1}"></span></span>
+ <span>${title}</span>${warmup?"":"<small>"+desc+"</small>"}</span></a><a class="mini" href="${lab(lang,i+1)}">${t("練習","Lab")} ↗</a></div>`).join("")}
+ </div>${warmup?card():""}</div>
  <section class="join"><div><h3>${t("輪到你的工作了","Bring a problem from your work")}</h3>
  <p>${t("從一次沒做對的經驗開始，讓教練陪你問出驗收標準。","Tell the coach about a failure. Work out how to catch it next time.")}</p></div><a class="btn" href="${dest("coach")}">${t("認識教練","Meet the coach")} ${arrow}</a></section>`;
 }
@@ -75,9 +78,23 @@ function home(){
  <h1>${t("AI 說做完了，<br><em>你會怎麼驗？</em>","Your agent says<br>it’s done.<br><em>How do you know?</em>")}</h1>
  <p>${t("從一筆沒建立的 Git 提交開始。七堂課，陪你把工作裡的判斷寫進 Skill，再親手驗證 AI 有沒有照著做。","It started with a missing Git commit. In seven lessons, turn your judgment into a skill and test whether an agent can follow it.")}</p>
  <div class="actions"><a class="btn" href="${dest("01")}">${t("開始第一課","Start lesson 1")} ${arrow}</a><a class="link" href="${dest("00")}">${t("先讀緣起","Read the story")}</a></div></div>
- ${card()}</section>${listing()}`;
+ <div class="illustration">${workbenchArt()}
+ <button class="replay" type="button" aria-label="${t("重播插圖動畫","Replay illustration")}" title="${t("重播插圖動畫","Replay illustration")}">
+ <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></svg></button></div></section>${listing(false,true)}`;
+ const stage=document.querySelector(".illustration");
+ if(matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches){
+  stage.onpointermove=event=>{
+   const box=stage.getBoundingClientRect();
+   stage.style.setProperty("--dx",((event.clientX-box.left)/box.width-.5)*42+"px");
+   stage.style.setProperty("--dy",((event.clientY-box.top)/box.height-.5)*36+"px");
+  };
+  stage.onpointerleave=()=>{stage.style.removeProperty("--dx");stage.style.removeProperty("--dy")};
+ }
+ document.querySelector(".replay").onclick=()=>{
+  document.querySelector(".machine").outerHTML=workbenchArt();
+ };
  for(const key of ["copy","limit"]){
-  get(key).checked=answer[key];get(key).onchange=ev=>{answer[key]=ev.target.checked;answer.reveal=false;get("result").textContent=""};
+  get(key).checked=answer[key];get(key).onchange=ev=>{answer[key]=ev.target.checked;answer.reveal=false;get("result").textContent="";get("result").classList.remove("pass")};
  }
  get("verify").onclick=judge;
  if(answer.reveal)judge();
@@ -99,8 +116,16 @@ function read(){
  <article class="reader"><div class="eyebrow">${unit?page+"　/　"+unit[0]:t("學習資源","RESOURCES")}</div>
  ${data.html}${extra}<div class="next"><a href="${dest(back)}">← ${t(back==="lessons"?"課程":"上一課",back==="lessons"?"Lessons":"Previous")}</a>
  <a class="btn" href="${dest(next)}">${next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):t("下一課","Next lesson")} ${arrow}</a></div></article></div>`;
- const p=document.querySelector(".reader>p:last-of-type");
- if(p&&p.matches("p")&&p.querySelector("a")&&/→$/.test(p.textContent.trim())&&p.querySelectorAll("a").length===1&&!p.nextElementSibling?.matches("h2"))p.remove();
+ const reader=document.querySelector(".reader");
+ const p=reader.querySelector(":scope > p:last-of-type");
+ if (p && p.nextElementSibling?.classList.contains("next")) {
+   const links=Array.from(p.querySelectorAll("a"));
+   const plain=p.cloneNode(true);
+   plain.querySelectorAll("a").forEach(a=>a.remove());
+   if(links.length && !/[a-z0-9\u4e00-\u9fff]/i.test(plain.textContent)
+    && links.every(a=>[dest("home"),dest(next)].includes(a.hash)))p.remove();
+ }
+ if(unit)courseActivities.mount(reader,num,lang);
 }
 function render(){
  const [requested,slug]=location.hash.slice(1).split("/");
@@ -112,10 +137,12 @@ function render(){
  current=lang+"/"+page;
  document.documentElement.lang=t("zh-Hant-TW","en");
  nav();
+ document.body.classList.toggle("is-reading",/^0[0-7]$/.test(page));
  if(page==="home")home();
  else if(["lessons","practice"].includes(page)){
    get("app").innerHTML=`<section style="padding-top:42px">${listing(page==="practice")}</section>`;
  }else read();
+ courseActivities.update(lang);
  document.title=(document.querySelector("main h1,main h2")?.innerText.replaceAll("\n"," ")||"Skill Engineering")+" · Allen";
  if(samePage)document.querySelectorAll(".reader details").forEach((d,i)=>d.open=!!open[i]);
  window.scrollTo(0,samePage?rel*(document.documentElement.scrollHeight-window.innerHeight):0);

@@ -1,0 +1,271 @@
+/* The diagrams sit inside the lesson's answer disclosure. */
+.score-figure {
+  --sf-ink: #123a33;
+  --sf-green: #0d654e;
+  --sf-mint: #def0e1;
+  --sf-seam: #b9cec2;
+  --sf-soft: #526d63;
+  --sf-rust: #a74420;
+  --sf-mono: var(--mono, "SFMono-Regular", monospace);
+  container-type: inline-size;
+  min-width: 0;
+  margin: 18px 0;
+  border-block: 1px solid var(--sf-seam);
+  color: var(--sf-ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
+  overflow-wrap: normal;
+}
+.score-figure *, .score-figure *::before {box-sizing: border-box}
+.score-figure .sf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.score-figure .sf-head strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px/1.4 var(--sf-mono);
+  letter-spacing: .025em;
+}
+.score-figure .sf-head strong::before {
+  content: "";
+  width: 13px;
+  height: 11px;
+  background: repeating-linear-gradient(115deg, transparent 0 2.5px, #b65e31 2.5px 4px);
+}
+.score-figure .sf-options {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--sf-seam);
+  border-radius: 8px;
+}
+.score-figure .sf-options button {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  background: transparent;
+  color: var(--sf-green);
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+.score-figure .sf-options button:hover {background: var(--sf-mint)}
+.score-figure .sf-options button[aria-pressed="true"] {background: var(--sf-ink); color: #fffef7}
+.score-figure .sf-options button:focus-visible {outline: 3px solid #d3773b; outline-offset: 1px}
+.score-figure .sf-chart {
+  padding: 20px 3cqi;
+  background: radial-gradient(#507b681e .8px, transparent 1px) 0 0 / 13px 13px, #f6f5ec;
+  border: 1px solid #d5ded0;
+  border-radius: 7px;
+}
+.score-figure .sf-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3cqi;
+}
+.score-figure .sf-icon {display: block; width: 19px; height: 19px; flex: none}
+.score-figure .sf-note {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 12px 0;
+  font-size: 15px;
+}
+.score-figure .sf-note .sf-icon {width: 15px; height: 15px; transform: translateY(2px); color: var(--sf-rust)}
+.score-figure .sf-value {
+  font: 700 clamp(32px, 7cqi, 52px)/1 Georgia, serif;
+  color: var(--sf-green);
+  font-variant-numeric: tabular-nums;
+}
+.score-figure .sf-value span {font-size: .64em; color: var(--sf-soft)}
+.score-figure .sf-score {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-left: 1px dashed #9eb8a6;
+  padding-left: 3cqi;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 14px;
+}
+.score-figure .sf-score .sf-value {
+  font-size: clamp(50px, 10cqi, 72px);
+  position: relative;
+}
+.score-figure .sf-score .sf-value::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.1em;
+  height: 5px;
+  border-top: 3px solid #db8a46;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+.score-figure .sf-vote {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+}
+.score-figure .sf-pass {background: var(--sf-green)}
+.score-figure .sf-review, .score-figure .sf-hold {background: #f1ce77; color: #54380d}
+.score-figure .sf-return, .score-figure .sf-fail {background: #f8d9c4; color: #933a1a}
+
+/* 03. Each pair uses the same column in both views. */
+.score-figure .sf-votes {
+  display: grid;
+  grid-template-columns: max-content repeat(4, minmax(0, 1fr));
+  column-gap: 2%;
+  font: 600 13px var(--sf-mono);
+}
+.score-figure .sf-votes > div:not(.sf-key) {
+  display: grid;
+  grid-template-rows: 24px 36px 29px 36px;
+  place-items: center;
+  background: #dfecdeaa;
+  border-radius: 5px;
+  padding-bottom: 5px;
+}
+.score-figure .sf-votes > div:first-child {background: transparent; justify-items: start}
+.score-figure .sf-votes > div.sf-split {background: #fbe5d8}
+.score-figure .sf-votes b {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  align-self: stretch;
+  color: var(--sf-green);
+  font: 700 17px/1.05 var(--sf-mono);
+}
+.score-figure .sf-votes b::before, .score-figure .sf-votes b::after {
+  content: "";
+  border-left: 2px solid;
+}
+.score-figure .sf-split b {color: var(--sf-rust)}
+.score-figure .sf-votes .sf-key {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 6px 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font: 500 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.score-figure .sf-key > span {display: inline-flex; align-items: center; gap: 5px}
+.score-figure .sf-key .sf-vote {width: 18px; height: 18px}
+.score-figure .sf-key .sf-icon {width: 14px; height: 14px}
+
+/* 04. One triplet per conversation. */
+.score-figure .sf-rounds {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  align-items: center;
+  gap: 7px 3cqi;
+}
+.score-figure .sf-version {display: contents}
+.score-figure .sf-version strong {grid-column: 1}
+.score-figure .sf-round-labels, .score-figure .sf-round-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.8cqi;
+}
+.score-figure .sf-round-labels {
+  grid-column: 2 / 3;
+  text-align: center;
+  color: var(--sf-soft);
+  font: 600 13px/1.4 var(--sf-mono);
+}
+.score-figure .sf-round {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 2px;
+  padding-block: 8px;
+  border-block: 1px solid var(--sf-seam);
+}
+.score-figure .sf-round i {
+  width: min(25%, 25px);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--sf-soft);
+  border-radius: 50%;
+}
+.score-figure .sf-round i.sf-lit {background: var(--sf-green); border-color: var(--sf-green)}
+
+/* 05. Highlight cases or count individual reports. */
+.score-figure .sf-matrix {
+  display: grid;
+  row-gap: 4px;
+  font: 600 14px var(--sf-mono);
+}
+.score-figure .sf-line, .score-figure .sf-columns {
+  display: grid;
+  grid-template-columns: .8fr repeat(3, 1fr) 1fr;
+  place-items: center;
+  padding: 5px 0;
+}
+.score-figure .sf-line {border-left: 3px solid transparent; border-radius: 4px}
+.score-figure .sf-columns {font-size: 13px; color: var(--sf-soft)}
+.score-figure .sf-line.sf-in {background: var(--sf-mint); border-color: var(--sf-green)}
+.score-figure .sf-line b {color: var(--sf-green)}
+.score-figure .sf-ignored {background: transparent; color: #73867b; border: 1px dashed #8ca194}
+
+@container (width < 560px) {
+  .score-figure .sf-head {align-items: stretch; flex-direction: column}
+  .score-figure .sf-options {display: grid; grid-template-columns: repeat(2, 1fr)}
+  .score-figure .sf-options button {min-height: 40px; padding: 4px}
+  .score-figure .sf-panel {grid-template-columns: 1fr; gap: 14px}
+  .score-figure .sf-score {
+    flex-direction: row;
+    gap: 12px;
+    border: none;
+    border-top: 1px dashed #9eb8a6;
+    padding: 10px 0 0;
+  }
+  .score-figure .sf-score .sf-value {font-size: 40px}
+  .score-figure .sf-chart {padding-block: 13px 17px}
+  .score-figure .sf-votes .sf-key {gap: 5px 8px}
+}
+@container (width < 410px) {
+  .score-figure .sf-rounds {display: flex; flex-direction: column; align-items: stretch; gap: 10px}
+  .score-figure .sf-version {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    align-items: center;
+    gap: 3px;
+  }
+  .score-figure .sf-round-group {grid-column: 1/-1; grid-row: 2}
+  .score-figure .sf-round-labels {display: none}
+  .score-figure .sf-round i {max-width: 20px}
+  .score-figure .sf-value {font-size: 28px}
+  .score-figure .sf-options button {font-size: 13px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .score-figure .sf-value, .score-figure .sf-chart .sf-vote, .score-figure .sf-round i {
+    animation: sf-rise .28s ease-out both;
+  }
+  .score-figure .sf-round i:nth-child(2) {animation-delay: 30ms}
+  .score-figure .sf-round i:nth-child(3) {animation-delay: 60ms}
+}
+@media (prefers-reduced-motion: reduce) {
+  .score-figure .sf-options button {transition: none}
+}
+@keyframes sf-rise {
+  from {transform: translateY(3px) scale(.94); opacity: .75}
+  to {transform: none; opacity: 1}
+}
