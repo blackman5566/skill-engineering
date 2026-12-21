@@ -1,6 +1,6 @@
 **繁體中文** · [English](en/website.md)
 
-[回到 GitHub 首頁](../README.md) · [繁中教學網站](../index.html#zh/home) · [英文教學網站](../index.en.html)
+[回到 GitHub 首頁](../README.md) · [繁中教學網站](https://blackman5566.github.io/skill-engineering/#zh/home) · [英文教學網站](https://blackman5566.github.io/skill-engineering/#en/home)
 
 # 把雙語教材放到 GitHub
 

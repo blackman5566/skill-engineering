@@ -2,6 +2,8 @@
 
 # 從個人經驗到可靠的 AI Skill
 
+**[進入互動教學網站 →](https://blackman5566.github.io/skill-engineering/#zh/home)**　·　[直接上第一課](https://blackman5566.github.io/skill-engineering/#zh/01)　·　[English website](https://blackman5566.github.io/skill-engineering/#en/home)
+
 **七堂白話課 · 一個真實 Git 案例 · 一位會等你回答的教練**
 
 我寫了一個 Skill，希望下班前說一句話，AI 就能幫我整理這次改了什麼，寫好繁體中文說明，順便在本機提交。
@@ -12,7 +14,7 @@
 
 [從第一個故事讀起](lessons/00-start-here.md)　·　[直接用教練](docs/coach.md)　·　[我只想看驗收程式](evals/git-commit/lab.py)
 
-**雙語教學網站**　下載並解壓後，開啟 [index.html](index.html)，按右上角「繁中／EN」切換語言。除了完整七課，也可以先玩[速查筆記](labs/notebook/index.html)。[網站維護與發佈說明](docs/website.md)
+想先動手試試？打開[互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)，挑一題看看你和 AI 會不會做出相同判斷。
 
 ## 先試一題
 
@@ -39,19 +41,19 @@
 
 不熟 Git 也可以先讀每一課開頭，自己選答案，再展開解說。每課最後都有一個能帶回自己工作的練習。
 
-| 課程 | 你會做出什麼 | 本機練習 |
+| 文字講義 | 你會做出什麼 | 線上練習 |
 | --- | --- | --- |
-| [01　AI 說好了，我要查哪裡？](lessons/01-evals.md) | 正常、反向、邊界三種試題，一支能驗收結果的程式 | [重播一筆提交](labs/01-evals/index.html) |
-| [02　這句標題半年後看得懂嗎？](lessons/02-llm-as-judge.md) | 能說出哪一句缺證據的 AI 裁判 | [審 12 種說法](labs/02-llm-as-judge/index.html) |
-| [03　我和 AI 都說先不要，然後呢？](lessons/03-calibration.md) | 一張把「退回」與「等資料」分開的校準表 | [自己先判六題](labs/03-calibration/index.html) |
-| [04　多寫一條規則有用嗎？](lessons/04-baseline.md) | 控制一次只改一件事的新舊比較 | [先預測再揭曉](labs/bench/index.html#baseline) |
-| [05　做對一次就能交給它嗎？](lessons/05-reliability.md) | 看得出偶發失敗的成績表 | [換三種算法](labs/bench/index.html#reliability) |
-| [06　錯在模型、工具還是驗收器？](lessons/06-error-analysis.md) | 一筆能重現的失敗案例 | [找出下一個證據](labs/bench/index.html#diagnosis) |
-| [07　換模型後，原本會的還會嗎？](lessons/07-continuous-evaluation.md) | 持續檢查與暫停使用的條件 | [試一次攔截](labs/bench/index.html#release) |
+| [01　AI 說好了，我要查哪裡？](lessons/01-evals.md) | 正常、反向、邊界三種試題，一支能驗收結果的程式 | [重播一筆提交](https://blackman5566.github.io/skill-engineering/labs/01-evals/index.html) |
+| [02　這句標題半年後看得懂嗎？](lessons/02-llm-as-judge.md) | 能說出哪一句缺證據的 AI 裁判 | [審 12 種說法](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/index.html) |
+| [03　我和 AI 都說先不要，然後呢？](lessons/03-calibration.md) | 一張把「退回」與「等資料」分開的校準表 | [自己先判六題](https://blackman5566.github.io/skill-engineering/labs/03-calibration/index.html) |
+| [04　多寫一條規則有用嗎？](lessons/04-baseline.md) | 控制一次只改一件事的新舊比較 | [先預測再揭曉](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#baseline) |
+| [05　做對一次就能交給它嗎？](lessons/05-reliability.md) | 看得出偶發失敗的成績表 | [換三種算法](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#reliability) |
+| [06　錯在模型、工具還是驗收器？](lessons/06-error-analysis.md) | 一筆能重現的失敗案例 | [找出下一個證據](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
+| [07　換模型後，原本會的還會嗎？](lessons/07-continuous-evaluation.md) | 持續檢查與暫停使用的條件 | [試一次攔截](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
 
 ## 跑一次看看
 
-GitHub 的 HTML 檔案頁會顯示原始碼。下載整個專案並解壓後，用瀏覽器開 `labs/01-evals/index.html`，可以一路玩到第七課。頁面可離線操作，無須 API 金鑰。
+想離線上課，下載整個專案並解壓，用瀏覽器開啟 `index.html`。右上角可切換繁中與英文，七課練習都不需要 API 金鑰。[網站維護與發佈說明](docs/website.md)
 
 有 Python 3.9 以上和 Git 2.29 以上，可以在 macOS 或 Linux 的專案根目錄試這三行。
 

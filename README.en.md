@@ -2,6 +2,8 @@
 
 # From personal experience to a reliable AI skill
 
+**[Open the interactive course →](https://blackman5566.github.io/skill-engineering/#en/home)** · [Start lesson 1](https://blackman5566.github.io/skill-engineering/#en/01) · [繁中教學網站](https://blackman5566.github.io/skill-engineering/#zh/home)
+
 **Seven lessons, one real Git workflow, and a coach that waits for your answer.**
 
 I wrote a skill to take care of the end of my workday. With a single request, I wanted the agent to review my changes, explain them in Traditional Chinese and commit them locally.
@@ -12,9 +14,7 @@ That changed the question I ask when designing a skill. **If I handed this task 
 
 [Read the opening story](lessons/en/00-start-here.md) · [Try the English coach](docs/en/coach.md) · [Inspect the grader](evals/git-commit/lab.py)
 
-**Offline website**　Download the repository, extract it, open `index.html` and select **EN**. The [English site entry](index.en.html) works when the directory is served as a website. GitHub's repository view shows HTML source.
-
-[Quick reference and practice](labs/notebook/en/index.html) · [Maintain and publish the site](docs/en/website.md)
+Want to try a question first? Open the [interactive notebook](https://blackman5566.github.io/skill-engineering/labs/notebook/en/) and see where you and the AI disagree.
 
 ## Your first decision
 
@@ -41,17 +41,19 @@ A grader that insists on a clean working tree would reward the agent for includi
 
 New to Git? Read each opening scenario and make a choice before revealing the answer. Each lesson ends with an exercise you can adapt to another job.
 
-| Lesson | What you'll make | Offline lab |
+| Reading | What you'll make | Online lab |
 | --- | --- | --- |
-| [01 · Where do I look when the agent says it's done?](lessons/en/01-evals.md) | Positive, negative and edge cases plus a code grader | [Replay a commit](labs/01-evals/en/index.html) |
-| [02 · Will this title make sense in six months?](lessons/en/02-llm-as-judge.md) | An AI judge that identifies unsupported claims | [Review 12 candidates](labs/02-llm-as-judge/en/index.html) |
-| [03 · We both said “hold on.” Now what?](lessons/en/03-calibration.md) | A calibration table separating revision from missing evidence | [Make six blind calls](labs/03-calibration/en/index.html) |
-| [04 · Did my extra rule help?](lessons/en/04-baseline.md) | A comparison that changes one thing | [Predict the result](labs/bench/en/index.html#baseline) |
-| [05 · It worked once. Can I rely on it?](lessons/en/05-reliability.md) | A report that exposes intermittent failures | [Try three metrics](labs/bench/en/index.html#reliability) |
-| [06 · Where did the failure start?](lessons/en/06-error-analysis.md) | A reproducible failure and a hypothesis | [Find the next piece of evidence](labs/bench/en/index.html#diagnosis) |
-| [07 · Will it still work after an update?](lessons/en/07-continuous-evaluation.md) | Repeatable checks and rules for stopping a release | [Stop a simulated release](labs/bench/en/index.html#release) |
+| [01 · Where do I look when the agent says it's done?](lessons/en/01-evals.md) | Positive, negative and edge cases plus a code grader | [Replay a commit](https://blackman5566.github.io/skill-engineering/labs/01-evals/en/index.html) |
+| [02 · Will this title make sense in six months?](lessons/en/02-llm-as-judge.md) | An AI judge that identifies unsupported claims | [Review 12 candidates](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/en/index.html) |
+| [03 · We both said “hold on.” Now what?](lessons/en/03-calibration.md) | A calibration table separating revision from missing evidence | [Make six blind calls](https://blackman5566.github.io/skill-engineering/labs/03-calibration/en/index.html) |
+| [04 · Did my extra rule help?](lessons/en/04-baseline.md) | A comparison that changes one thing | [Predict the result](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#baseline) |
+| [05 · It worked once. Can I rely on it?](lessons/en/05-reliability.md) | A report that exposes intermittent failures | [Try three metrics](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#reliability) |
+| [06 · Where did the failure start?](lessons/en/06-error-analysis.md) | A reproducible failure and a hypothesis | [Find the next piece of evidence](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#diagnosis) |
+| [07 · Will it still work after an update?](lessons/en/07-continuous-evaluation.md) | Repeatable checks and rules for stopping a release | [Stop a simulated release](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#release) |
 
 ## Try the tools
+
+To study offline, download and extract the whole repository, then open `index.en.html` in your browser. You can switch languages in the top right. All seven labs work without an API key. [Maintain and publish the site](docs/en/website.md)
 
 Use Python 3.9+ and Git 2.29+ on macOS or Linux. Run these from the project root. The English interface leaves the original evidence, model prompts, hashes and JSON intact. The labs include English explanations of the Chinese examples.
 

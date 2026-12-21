@@ -1,6 +1,6 @@
 [繁體中文](../website.md) · **English**
 
-[Repository home](../../README.en.md) · [Chinese website](../../index.html#zh/home) · [English website](../../index.en.html)
+[Repository home](../../README.en.md) · [English website](https://blackman5566.github.io/skill-engineering/#en/home) · [Traditional Chinese website](https://blackman5566.github.io/skill-engineering/#zh/home)
 
 # Put the bilingual course on GitHub
 
