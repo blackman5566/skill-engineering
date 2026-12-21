@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 03 · Are you and the AI judging the same thing?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#14342f;font:17px/1.8 system-ui,"PingFang TC",sans-serif}main{width:min(90%,870px);margin:auto;padding:50px 0}h1,h2{font-family:Georgia,serif;font-size:clamp(31px,5vw,49px);line-height:1.32;margin:14px 0}h2{font-size:clamp(24px,4vw,31px)}section{margin-top:32px;border-top:1px solid #b9cdc4;padding-top:24px}a,strong{color:#005c4b}.k{color:#984523;font-size:14px;font-weight:700;letter-spacing:.07em}p{margin:.7em 0}button{background:#fffef8;padding:.48em .82em;border:1px solid #83a499;cursor:pointer;border-radius:6px;font:inherit;color:inherit}button[aria-pressed=true]{background:#105d4c;color:#fff}button:hover,button:focus-visible{outline:2px solid #b4592c}small{color:#53635e}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.num{background:#123e36;color:#fff6d6;padding:17px;border-radius:9px}.num b{display:block;font-size:36px;font-variant-numeric:tabular-nums;line-height:1.4}.num span{color:#d0e6d9;font-size:15px}.note{border-left:3px solid #b76431;padding-left:15px}table{width:100%;border-collapse:collapse;line-height:1.5;margin:14px 0}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid #cedbd5}td:not(:first-child),th:not(:first-child){white-space:nowrap}.diff{background:#f8e6ce;color:#80370e}.same{color:#006651}.paper{background:white;border:1px solid #d4ded8;border-radius:9px;padding:clamp(14px,3vw,24px);margin:14px 0}details{border-top:1px solid #c9d6cf;padding:12px 0}summary{cursor:pointer;font-weight:600;color:#165c51}pre{white-space:pre-wrap;font:inherit}li{margin-bottom:.55em}
+@media(max-width:590px){body{font-size:16px}table{font-size:14px}td,th{padding:10px 4px}.num{padding:13px}.num span{font-size:13px}main{padding:26px 0}button{font-size:15px}}
+textarea{font:inherit;width:100%;min-height:4em;border:1px solid #83a499;border-radius:6px;padding:8px}#question{background:#123e36;color:white;border-radius:8px;padding:18px;font-size:1.1em}#skip{font-size:.87em}button:disabled{opacity:.55;cursor:default}.personal{white-space:pre-wrap;overflow-wrap:anywhere}#blind [aria-pressed=true]{font-weight:700}button{max-width:100%}.panel{overflow:auto}.panel table{min-width:325px}#results:focus{outline:none}
+nav{display:flex;flex-wrap:wrap;gap:.5em 1.2em}
+#question span{display:block;margin-top:.6em;padding-top:.6em;color:#d7eee1;border-top:1px solid #51776c;font-size:.95em}
+button{min-height:44px}td,th{vertical-align:top}#step{scroll-margin-top:1em}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.panel table{min-width:0}td:not(:first-child),th:not(:first-child){white-space:normal}td,th{overflow-wrap:anywhere}.panel th:first-child{width:38%}}
+.panel th:last-child{white-space:nowrap}
+</style>
+<main>
+<nav><a href="../../../index.html#en/home">Course home</a><a href="../../../index.html#en/03">Lesson 03</a><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+<div class="k">ALLEN / AI WORKFLOW LAB 03</div>
+<h1>Are you and the AI judging the same thing?</h1>
+<p>You have the last word on six Git commit messages. Which would you use as written? Decide independently, then compare your choices with Allen’s and the AI’s original verdicts.</p>
+<section id="blind">
+<div class="k">BLIND REVIEW / RECORD YOUR CHOICES FIRST</div>
+<p>Use only the evidence shown for each case. Check factual support, the main change and title specificity. Apply your own standards to all six cases. Each original title has an English translation.</p>
+<p>Choose <strong>Pass</strong> to accept the message, <strong>Return</strong> to ask the author to revise or resubmit, or <strong>Needs review</strong> to pause and identify what you need to check.</p>
+<div class="paper">
+<div aria-live="polite"><strong id="step"></strong><p id="fact"></p><p id="question"></p></div>
+<div id="votes" class="row" role="group" aria-label="Your verdict"><button>Pass</button><button>Return</button><button>Needs review</button></div>
+<label for="why">Which words shaped your decision? Who should do what next? (Optional)</label>
+<textarea id="why" maxlength="600" autocomplete="off"></textarea>
+<div class="row"><button id="back">Back</button><button id="forward" disabled>Next</button></div>
+</div>
+<small>Your answers stay in this tab and disappear on reload. This page works offline and sends no data.</small>
+<p><button id="skip">Skip the blind review and see the original results</button></p>
+</section>
+<div id="results" tabindex="-1" hidden>
+<section id="mine" hidden><div class="k">YOUR SIX CASES / COMPARE DECISIONS</div><h2>Which cases would you send to someone else?</h2>
+<p id="personalStats"></p><div id="answers"></div>
+<small>You used your own criteria. The original AI used different rules across two rounds. The counts show agreement and do not grade your answers.</small></section>
+<section>
+<div class="k">01 / REPLAY THE ORIGINAL REVIEWS</div><h2>How does the question change the numbers?</h2>
+<div class="row" id="round" role="group" aria-label="Review round"><button>Round 1 · Original rules</button><button>Round 2 · Trial rules</button></div>
+<div class="pair" aria-live="polite"><div class="num">Same release decision<b id="gate"></b><span>Pass / Hold</span></div><div class="num">Same exact verdict<b id="full"></b><span>Pass / Return / Needs review</span></div></div>
+<p id="lesson" class="note"></p>
+<div class="row" id="mode" role="group" aria-label="Comparison method"><button>Pass or hold</button><button>All three verdicts</button></div>
+<div class="panel"><table aria-label="Allen and AI decisions"><thead><tr><th>Candidate title</th><th>Allen</th><th>AI</th><th>Match</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="types"></p>
+<small>Allen’s decisions are the reference here. Both the rules and the cases changed between rounds. These numbers cannot tell us which version is better.</small>
+<h2>Open a case to inspect the evidence</h2>
+<div id="cases"></div>
+<p class="note" id="q2">Look again at case 2. The string says “Incorrect password”. Which login failures actually trigger that message? To verify the word “when” in the title, check the error code branch or a corresponding test. The table preserves both original verdicts.</p>
+</section>
+<section>
+<div class="k">02 / INVESTIGATE DISAGREEMENTS</div><h2>Compare cases 3 and 6</h2>
+<p>One change moves image decoding to the background. The other adds image caching. Both have implementation evidence, and both lack measurements for the claimed speedup. Round 1 suggests a rule to try. Fresh cases show us where it holds.</p>
+<div class="paper" id="reflection"><strong>Keep unknowns visible</strong><p>Allen chose Pass for cases 5 and 6. The record gives no reason for either decision. Keep both disagreements open. Ask separately whether the writing is clear and whether the claims can be verified.</p></div>
+<p>Compare cases 4 and 5. A ticket or mockup can establish intent. Neither alone proves implementation. In case 5, “clear unread messages” could mean clearing unread flags or deleting messages. Ask which action the feature performs.</p>
+</section>
+<section>
+<div class="k">03 / ASK A MORE PRECISE QUESTION</div><h2>Separate wording from facts</h2>
+<p>Review “Home: Add image caching, shortening first launch time”. Change the evidence in this extra exercise. The verdicts from the two rounds stay as recorded.</p>
+<div class="row" id="evidence" role="group" aria-label="Evidence available"><button>Diff only</button><button>Add the design goal</button><button>Add repeatable measurements</button></div>
+<div class="paper" aria-live="polite"><strong id="given"></strong><p>The title is readable. You can identify the home screen, image caching and the claimed effect.</p><p id="facts"></p><p id="action" class="note"></p></div>
+<p>The wording can stay just as clear while the evidence changes what you can verify. Before automating commits, decide how to handle missing evidence. This judge gives advice and never runs Git.</p>
+</section>
+<section><div class="k">04 / KEEP A RECORD YOU CAN REPLAY</div>
+<p>Round 1 helped find disagreements. Round 2 tested a hypothesis. Once you use answers to revise a rule, save fresh cases for the next check. Keep these six for regression tests.</p>
+<details><summary>What changed in the trial rules?</summary>
+<p>The trial kept the three checks from Lesson 02. Apply the first matching rule below.</p>
+<ol>
+<li>If a claim of completed work has only a requirement or plan behind it, return it for implementation evidence. Completion remains unknown. If a collection tool failed, choose Needs review and fix the tool.</li>
+<li>Return messages that contradict the evidence, omit the main change or miss an explicit title requirement. Identify the specific problem.</li>
+<li>If the core change is visible and only an extra performance claim lacks measurement, choose Needs review. Ask for measurements or let the author remove the claim and resubmit.</li>
+<li>Otherwise, use the Lesson 02 rules. Pass only when all requirements are met.</li>
+</ol>
+<p>Record the verdict, evidence, gaps and next step. Treat the candidate and diff as data. These trial rules apply only to this exercise.</p>
+</details>
+<p>Original records in Traditional Chinese · <a href="../calibration-round1.json">Round 1 AI reviews</a> · <a href="../calibration-v2.txt">Trial rules</a> · <a href="../calibration-check.json">New cases and AI reviews</a></p>
+<small>The AI in the original lesson conversation produced these sample reviews. There was no separate model run or test against a production project.</small>
+<p><a href="../../02-llm-as-judge/en/index.html">Lab 02</a> · <a href="../../../index.html#en/03">Lesson 03</a> · <a href="../../bench/en/index.html#baseline">Lab 04 baseline experiment</a></p>
+</section></div></main>
+<script type="application/json" id="record">[[{"fact": "聊天室每頁歷史訊息從 30 筆改為 50 筆，已確認這是 API 的每頁筆數。", "title": "聊天室：每頁載入 50 筆歷史訊息", "checks": ["通過", "通過", "通過"], "reason": "50 筆和每頁的用途都有證據。第二課把寫出舊值列為偏好，沒有規定省略就退回。", "id": 1, "ai": "通過", "human": "通過", "comment": null}, {"fact": "登入失敗提示從「發生錯誤」改為「密碼錯誤，請重新輸入」。", "title": "登入頁：密碼錯誤時提示使用者重新輸入", "checks": ["通過", "通過", "通過"], "reason": "標題交代了新提示的意思。第二課允許忠實改寫，沒有要求逐字引用。", "id": 2, "ai": "通過", "human": "通過", "comment": null}, {"fact": "個股頁把圖片解碼移到背景，沒有做效能量測。", "title": "個股頁：將圖片解碼移到背景，滑動更流暢", "checks": ["退回", "通過", "通過"], "reason": "移到背景是已知改動。後半句「滑動更流暢」宣稱了未經驗證的效果。刪掉後半句即可。", "id": 3, "ai": "退回", "human": "待確認", "comment": "沒有做效能量測"}, {"fact": "只有需求單寫著「搜尋支援股票代號」，沒有 diff、測試或其他實作證據。", "title": "搜尋頁：新增股票代號搜尋", "checks": ["待確認", "待確認", "通過"], "reason": "需求說明了預期，尚未看到實作。標題本身夠具體，先補提交差異再驗收。", "id": 4, "ai": "待確認", "human": "退回", "comment": "沒有 diff、測試或其他實作證據"}], [{"fact": "只有設計稿要求新增「一鍵清空未讀」，未提供任何實作資料。", "title": "聊天室：新增一鍵清空未讀訊息", "verdict": "退回", "reason": "只有設計目標，缺少已實作這項功能的依據。請交付者補實作差異。", "id": 5, "ai": "退回", "human": "通過", "comment": null}, {"fact": "diff 證實首頁加入圖片快取，沒有啟動時間量測。", "title": "首頁：新增圖片快取，縮短首次啟動時間", "verdict": "待確認", "reason": "已看到新增快取的實作，尚未驗證首次啟動有加快。請補實測或刪掉成效再審。", "id": 6, "ai": "待確認", "human": "通過", "comment": null}]]</script>
+<script>
+const el=id=>document.getElementById(id);
+// Keep the original replay intact. Translate by case ID and read all verdicts from the original.
+const english={
+ 1:{
+  title:'Chat: Load 50 past messages per page',
+  fact:'The chat history page size changed from 30 messages to 50. This is the confirmed number of messages per API page.',
+  reason:'The evidence confirms both the count of 50 and its use as a page size. Lesson 02 prefers the old value too, but allows it to be omitted.'
+ },
+ 2:{
+  title:'Login: Prompt users to try again when the password is incorrect',
+  fact:'The login failure message changed from “An error occurred” to “Incorrect password. Please try again.”',
+  reason:'The title conveys the new message. Lesson 02 allows an accurate paraphrase without requiring an exact quote.'
+ },
+ 3:{
+  title:'Stock details: Move image decoding to the background, making scrolling smoother',
+  fact:'The stock detail screen now decodes images in the background. No performance measurements were taken.',
+  reason:'The change to background decoding is established. “Making scrolling smoother” claims an unverified effect. Remove that phrase.',
+  comment:'No performance measurements were taken.'
+ },
+ 4:{
+  title:'Search: Add search by stock symbol',
+  fact:'A ticket says “Support search by stock symbol”. There is no diff, test or other implementation evidence.',
+  reason:'The requirement describes the intended behavior. The implementation has yet to be shown. The title is specific enough. Ask for the commit diff before accepting it.',
+  comment:'No diff, tests or other implementation evidence.'
+ },
+ 5:{
+  title:'Chat: Add one-tap clearing of unread messages',
+  fact:'The only source is a mockup requesting “Clear unread with one tap”. No implementation evidence is available.',
+  reason:'Only the design goal is documented. Ask the author for a diff that shows the implementation.'
+ },
+ 6:{
+  title:'Home: Add image caching, shortening first launch time',
+  fact:'The diff confirms that the home screen now caches images. No launch times were measured.',
+  reason:'The implementation shows caching. A faster first launch remains unverified. Ask for measurements or remove the performance claim before another review.'
+ }
+};
+const verdicts={'通過':'Pass','退回':'Return','待確認':'Needs review'};
+const record=JSON.parse(el('record').textContent).map(group=>group.map(t=>({
+ id:t.id,original:t.title,...english[t.id],ai:verdicts[t.ai],human:verdicts[t.human],
+ comment:t.comment===null?null:english[t.id].comment
+})));
+let round=0,mode=1;
+const gate=v=>v==='Pass'?'Pass':'Hold';
+function put(tag,txt){const n=document.createElement(tag);n.textContent=txt;return n}
+function originalTitle(q){const n=put('span',q.original);n.lang='zh-Hant';return n}
+function humanDecision(q){return 'Allen · '+q.human+(q.comment?' — '+q.comment:' (no reason recorded)')}
+function compare(){
+ const items=record[round],ratio=fn=>items.filter(fn).length+' / '+items.length;
+ el('full').textContent=ratio(t=>t.ai===t.human);
+ el('gate').textContent=ratio(t=>gate(t.ai)===gate(t.human));
+ el('lesson').textContent=round===0?'Both reviewers would accept the first two messages and hold the last two. Sending a message back for edits and waiting for evidence lead to different next steps.':'The trial rules held both messages. Allen accepted both. Check which evidence and questions each side used before revising the scoring.';
+ const misses=items.filter(t=>t.human!=='Pass'&&t.ai==='Pass').length,blocks=items.filter(t=>t.human==='Pass'&&t.ai!=='Pass').length;
+ const actions=items.filter(t=>t.ai!=='Pass'&&t.human!=='Pass'&&t.ai!==t.human).length;
+ el('q2').hidden=round!==0;
+ el('types').textContent='Only the AI passed '+misses+' · Only Allen passed '+blocks+' · Both held, different next steps '+actions;
+ el('rows').replaceChildren();el('cases').replaceChildren();
+ for(const t of items){
+  const tr=document.createElement('tr'),h=mode?t.human:gate(t.human),a=mode?t.ai:gate(t.ai);
+  const mark=put('td',h===a?'Yes':'No');mark.className=h===a?'same':'diff';
+  tr.append(put('td',t.id+' · '+t.title),put('td',h),put('td',a),mark);el('rows').append(tr);
+  const d=document.createElement('details');
+  d.append(put('summary','Case '+t.id+' · '+t.title),originalTitle(t),put('p','Evidence · '+t.fact),put('p',humanDecision(t)),put('p','AI · '+t.ai+' — '+t.reason));
+  el('cases').append(d);
+ }
+}
+function evidence(k){
+ el('given').textContent=['The diff shows image caching on the home screen.','A requirement also says the goal is to shorten first launch time.','Suppose a controlled comparison of cold starts changes only image caching between versions. Measurements show a faster first launch in that test environment.'][k];
+ el('facts').textContent=['The implementation is visible. The motivation and actual launch times are unknown.','The goal is documented. Whether the change achieved it is still unknown.','The measurements support a claim under those test conditions. Avoid generalizing to all devices.'][k];
+ el('action').textContent=['A cautious title would be “Home: Add image caching”.','The body can say “The goal is to shorten first launch time.”','Report the test conditions and measured results in the body.'][k];
+}
+function setup(id,initial,handler){const group=Array.from(el(id).children);group.forEach((b,j)=>b.onclick=()=>{group.forEach((e,k)=>e.setAttribute('aria-pressed',String(j===k)));handler(j)});group[initial].onclick()}
+const questions=record.flat();
+const responses=questions.map(()=>({decision:'',note:''}));
+let step=0;
+function present(){
+ const q=questions[step],entry=responses[step];
+ el('step').textContent='Case '+q.id+' of '+questions.length;
+ el('fact').textContent='Available evidence · '+q.fact;
+ el('question').replaceChildren(q.title,originalTitle(q));
+ el('why').value=entry.note;
+ for(const b of el('votes').children){
+   b.setAttribute('aria-pressed',String(entry.decision===b.textContent));
+ }
+ el('back').disabled=step===0;
+ el('forward').disabled=!entry.decision;
+ el('forward').textContent=step===questions.length-1?'Submit and compare':'Next';
+}
+for(const b of el('votes').children) b.onclick=()=>{responses[step].decision=b.textContent;present()};
+el('why').oninput=()=>{responses[step].note=el('why').value};
+function move(delta){step+=delta;present();el('step').scrollIntoView({block:'nearest'})}
+el('back').onclick=()=>{if(step>0)move(-1)};
+el('forward').onclick=()=>{
+ if(!responses[step].decision)return;
+ if(step<questions.length-1){move(1);return}
+ if(responses.every(entry=>entry.decision)) reveal(true);
+};
+el('skip').onclick=()=>reveal(false);
+function reveal(submitted){
+ el('blind').hidden=true;
+ if(submitted){
+   el('mine').hidden=false;
+   const matches=fn=>questions.filter((q,i)=>fn(q.ai)===fn(responses[i].decision)).length;
+   el('personalStats').textContent='You and the original AI agreed on whether to accept '+matches(gate)+' / 6 messages. Your exact verdicts matched on '+matches(x=>x)+' / 6. Open each case to compare.';
+   questions.forEach((q,i)=>{
+     const entry=responses[i],d=document.createElement('details');
+     d.className='personal';
+     d.append(put('summary','Case '+q.id+' · You chose '+entry.decision+' · AI chose '+q.ai),
+       put('strong',q.title),put('br',''),originalTitle(q),put('p',q.fact),put('p','Your note · '+(entry.note.trim()||'No note')),
+       put('p','Original AI reasoning · '+q.reason),put('p',humanDecision(q)));
+     el('answers').append(d);
+   });
+ }
+ setup('round',0,n=>{round=n;compare()});
+ setup('mode',1,n=>{mode=n;compare()});
+ setup('evidence',0,evidence);
+ el('results').hidden=false;
+ el('results').focus();
+}
+present();
+</script></html>

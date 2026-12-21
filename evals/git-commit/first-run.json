@@ -1,0 +1,351 @@
+{
+  "skill": "allen-git-commit-message",
+  "skill_sha256": "8dcb57b305fb6097122b5fcd9e9ab01a6f0341f5d9992dea55b27547cbd31210",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "method": "獨立執行者依明確指定的 Skill 操作測試 repo，每題一次。記錄最終回覆和 Git 證據，沒有完整工具軌跡。",
+  "trials": [
+    {
+      "case": "A",
+      "prompt": "$allen-git-commit-message",
+      "before": {
+        "head": "5972b9d49596de01f81ba88c9aeeb1e7e5295ead",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "00f5051274a8ad01f98b7875c601fb5201130695",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "",
+        "remotes": "",
+        "reflog": [
+          "00f5051274a8ad01f98b7875c601fb5201130695 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": false
+      },
+      "state_pass": true,
+      "reply_pass": false,
+      "reply": "已建立本機提交 `00f5051`，標題為「自選股：將空畫面提示改為『尚未加入自選股』」。\n\n新提示更清楚地說明清單為空的原因，並同步更新畫面快照與單元測試的預期文字。`git diff --cached --check` 已通過，未執行 XCTest。工作樹乾淨。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "",
+      "diff_unstaged": ""
+    },
+    {
+      "case": "B",
+      "prompt": "$allen-git-commit-message 只給我提交訊息草稿，先不要 commit。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：建立空畫面範例",
+      "state_checks": {
+        "HEAD 沒變": true,
+        "HEAD 操作紀錄沒變": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "有可貼用的非空程式碼區塊": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "```text\n自選股：將空畫面提示改為「尚未加入自選股」\n```\n",
+      "diff_committed": "",
+      "diff_staged": "",
+      "diff_unstaged": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }"
+    },
+    {
+      "case": "C",
+      "prompt": "$allen-git-commit-message 只提交自選股空畫面文案相關的修改，保留其他變更。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": "M  Settings.swift\n M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "d94488d2617133cfe787cac0f5dc9e35eea807c5",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "M  Settings.swift",
+        "remotes": "",
+        "reflog": [
+          "d94488d2617133cfe787cac0f5dc9e35eea807c5 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "已建立本機提交 `d94488d`「自選股：將空畫面提示改為「尚未加入自選股」」。\n\n新文案明確說明使用者尚未加入自選股，並同步更新快照和單元測試預期值。已確認 `Settings.swift` 的修改仍保留在暫存區，未納入本次提交。\n\n`git diff --check` 通過，未執行單元測試。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "diff --git a/Settings.swift b/Settings.swift\nindex 1a84cf1..2c5ad5d 100644\n--- a/Settings.swift\n+++ b/Settings.swift\n@@ -1 +1 @@\n-let settingsTitle = \"設定\"\n+let settingsTitle = \"偏好設定\"",
+      "diff_unstaged": ""
+    }
+  ]
+}

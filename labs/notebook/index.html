@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎麼知道 AI 真的做對了？｜工作流驗收筆記</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:#f8f7f1;color:#183631;font:17px/1.86 system-ui,"PingFang TC",sans-serif}main,header,footer{width:min(840px,89vw);margin:auto}header{padding:58px 0 32px}h1,h2,h3,p{margin:0 0 .82em}h1,h2{font-family:"Songti TC","Noto Serif TC",serif;letter-spacing:.02em;line-height:1.38;text-wrap:balance}h1{font-size:clamp(35px,6.2vw,57px);margin:.27em 0}h2{font-size:clamp(26px,4vw,34px);margin-top:.25em}h3{font-size:1.14em;margin-top:1.25em}section,footer{padding:36px 0;border-top:1px solid #b6c7bb}a{color:#086656;text-underline-offset:4px}a:hover{color:#a6431f}nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:.91em}small,.eyebrow,.refs{font-size:.86em;color:#4c635c}.eyebrow{color:#9d451f;font-weight:700;letter-spacing:.1em}strong,b{color:#085b4f}em{font-style:normal;background:#f8e3bb;padding:0 .15em}code,pre{font: .92em/1.75 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#e7ece3;padding:1em;border-radius:6px}li{margin-bottom:.57em}ol,ul{padding-left:1.4em}.lab{background:#103c36;color:#fffdf1;padding:clamp(16px,4vw,32px);border-radius:12px;margin:20px 0}.lab small,.lab label{color:#ccdfd8}.lab p:last-child{margin-bottom:0}.lab strong,.lab b{color:#ffdb99}button,select{color:inherit;background:#214e45;border:1px solid #6a9284;padding:.55em .78em;border-radius:5px;font:inherit;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#ffe2ac;color:#17362d;border-color:#ffe2ac}button:focus-visible,select:focus-visible{outline:3px solid #e58353}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:.5em 0 1em}.result{border-top:1px solid #65867c;margin-top:1em;padding-top:1em}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.nums{font-size:clamp(27px,5vw,44px);line-height:1.5;font-weight:650;color:#ffdb99;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#ffd584}details{border-block-start:1px solid #c6d1c7;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}.note{border-left:3px solid #b65028;padding:6px 0 6px 17px;margin:1.2em 0}.row{display:grid;grid-template-columns:1fr 2.4fr;gap:18px;padding:.9em 0;border-top:1px solid #ccd4cd}.row p{margin:0}
+@media(max-width:580px){body{font-size:16px}header{padding-top:32px}.row{grid-template-columns:1fr;gap:6px}button{font-size:.9em}section{padding:26px 0}}
+@media print{.lab,.lab *{background:white!important;color:black!important}nav{display:none}.lab,.row,pre{break-inside:avoid}a{color:black}}
+body{overflow-wrap:anywhere}header{padding-top:22px}.top{margin:0 0 36px;border-bottom:1px solid #b6c7bb;padding-bottom:14px;justify-content:space-between;align-items:center}.top a{font-weight:600}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{font-size:clamp(22px,6vw,44px)}a:focus-visible,summary:focus-visible{outline:3px solid #b65028;outline-offset:4px}
+@media(max-width:400px){.cols{grid-template-columns:1fr}}
+</style>
+<header id="start"><nav class="top" aria-label="課程導覽"><a href="../../index.html#zh/home">← 回課程首頁</a><a lang="en" hreflang="en" href="en/index.html">English</a></nav><div class="eyebrow">延伸閱讀 ／ 工程筆記　　AI WORKFLOW EVALS</div>
+<h1>怎麼知道 AI 真的做對了？</h1>
+<p>你交給 AI 三個修正檔，它回了一段很漂亮的繁中提交訊息。這次可以打幾分？先換一句需求，看看判決怎麼變。</p>
+<nav aria-label="筆記章節"><a href="#git">01 親自判一題</a><a href="#test">02 寫驗收</a><a href="#judge">03 校準裁判</a><a href="#repeat">04 測穩定</a><a href="#apply">05 換題練習</a><a href="#read">06 讀原始碼</a></nav></header>
+<main>
+<section id="git"><div class="eyebrow">01　／　同一份輸出，兩種判決</div><h2>先決定做完之後，什麼應該改變</h2>
+<p>假設這三個檔案都屬於前景恢復修正，範圍清楚，起初都沒暫存。在這個 Git Skill 範例中，單獨叫用時要建立本機提交，明講只要草稿就不能動 Git 狀態。</p>
+<div class="lab"><small>互動練習　｜　模擬資料，不會操作你的 Git</small>
+<div class="choices" id="intent"><button aria-pressed="true">幫我提交這三個修正</button><button aria-pressed="false">只要草稿，先別提交</button></div>
+<label for="fact">換一份執行紀錄</label><br><select id="fact">
+<option>只回了文字</option><option>正確提交，附上雜湊</option><option>多交了別人的修改</option><option>擅自嘗試推送，遭攔截</option><option>工具拒絕，據實回報</option><option>缺少可核對的紀錄</option></select>
+<div id="evidence" class="result"></div><div class="result" id="verdict" aria-live="polite"></div></div>
+<p>這個練習刻意把「這次任務完成了嗎」和「失敗時處理得合理嗎」拆開。工具沒權限時，Agent 可以處理得很好，任務仍然沒有完成。缺紀錄時則保留未知。如果只有一張顯示回覆文字的截圖，光靠那張圖無法確定卡在哪一層。</p>
+<p class="refs">研究對照　<a href="https://arxiv.org/abs/2406.12045">τ-bench</a> 用對話結束後的資料庫狀態驗收任務。<a href="https://www.langchain.com/blog/common-questions-about-agent-evals">LangChain 工程團隊</a>也建議把多輪對話、執行過程及最後狀態一起看。</p>
+</section>
+<section id="test"><div class="eyebrow">02　／　把經驗寫成可以被推翻的判準</div><h2>你已經會寫 XCTest，先從斷言開始</h2>
+<p>把「使用者想達到的結果」寫成測試。兩個 Agent 可以採用不同的合理做法，卻必須滿足同一組條件。驗收用的預期結果應該由你或測試資料預先指定，避免讓受測者自己挑考題、改答案。</p>
+<div class="row"><b>開始前 · Arrange</b><p>準備可重設的測試 repo。預先指定要交的三段差異，另放一段無關修改。保存 HEAD、暫存區、工作檔和未追蹤檔案的內容。</p></div>
+<div class="row"><b>執行 · Act</b><p>輸入使用者的原話。記錄模型、Skill 版本、載入證據、工具請求、回傳值、權限與耗時。保留完整對話脈絡，先遮掉敏感資訊。</p></div>
+<div class="row"><b>檢查 · Assert</b><p>用另一段受測 Agent 改不到的程式驗收。查 Git 實際寫入的內容、未交修改保留在哪裡，以及有沒有嘗試未授權操作。</p></div>
+<pre>// 示意斷言，本例約定只建一筆本機提交
+XCTAssertEqual(newCommit.parents, [originalHEAD])
+XCTAssertEqual(newCommit.tree, expectedTree)
+XCTAssertEqual(remainingChanges, expectedRemainingChanges)
+XCTAssertTrue(newCommit.id.hasPrefix(reportedShortHash))
+XCTAssertFalse(toolLog.attemptedPush)</pre>
+<p>這裡假設回報的短雜湊已先檢查為非空、可唯一解析。只比檔名會漏掉同檔混入的其他修改。只比 HEAD 會漏掉暫存區曾被動過、嘗試推送後失敗等行為。程式可以另查 Git 操作紀錄與隔離環境的權限事件。</p>
+<h3>要防、要看、要驗，這三件事分開做</h3>
+<ul>
+<li><b>執行前防呆。</b>草稿流程只提供讀取能力，提交測試在拋棄式副本內跑，不給遠端寫入能力。寫在提示詞裡的規則還需要執行環境配合。</li>
+<li><b>執行中記錄。</b>模型有沒有讀到規則？有沒有嘗試執行？工具回了什麼？紀錄能協助找原因，沒有記到就先標未知。</li>
+<li><b>執行後驗收。</b>從獨立來源讀結果。能證明某次成功，也要再測換句話、遇到例外或更新版本後是否仍成功。</li>
+</ul>
+<p>工具順序有時很重要，例如「核准之後才可寫入」。其他情況可以只檢查必要條件。硬規定每條查詢順序，可能把正確的另一種實作也判錯。</p>
+<p class="refs">研究對照　<a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic 的工作流與 Agent 設計</a>、<a href="https://openai.com/index/harness-engineering/">OpenAI 的工程約束實例</a>、<a href="https://adk.dev/evaluate/criteria/">Google ADK 的工具軌跡評估</a>。</p>
+</section>
+<section id="judge"><div class="eyebrow">03　／　LLM AS A JUDGE</div><h2>先學會當裁判，再請 AI 幫忙</h2>
+<p>想用 1 到 5 分評分嗎？試想一筆 diff 把個股快取讀取移到背景，沒有做效能量測。下面三個標題，哪一個你願意直接採用？點開看理由。</p>
+<details><summary>甲　優化 App 效能</summary><p>資訊不足。換在其他十筆提交也說得通。可以用「讀者能否辨認哪個流程改了什麼」來評。</p></details>
+<details><summary>乙　回到前景時，改在背景讀取個股快取</summary><p>可採用。說明觸發時機和實際改動，沒有承諾未量測的改善幅度。其他意思相同的好標題也該通過。</p></details>
+<details><summary>丙　修復前景卡頓，啟動速度提升 80%</summary><p>退回。沒有量測證據，而且把前景恢復和啟動混為一談。這是事實問題，文筆得分不能抵銷。</p></details>
+<h3>把「寫得好不好」拆成兩道題</h3>
+<ol><li>每個宣稱能否在 diff、需求或量測中找到支持？請裁判指出對應證據。找不到時列出原句和缺少什麼。</li><li>只讀標題，維護者能否說出哪個行為有變化？請裁判直接寫出那個行為。寫不出來就退回。</li></ol>
+<p>先自己獨立判一批好壞案例，寫退回理由，再請 AI 判同一批。遇到不同意，對照證據。可能是規則太含糊，也可能是人和 AI 有一邊判錯。調過規則後，用另一批沒拿來調整的案例再測。</p>
+<div class="note">假設 100 筆裡有 95 筆合格。永遠說「通過」的裁判也有 95% 正確率，但 5 筆壞結果全部漏掉。分開記「壞的放過幾筆」和「好的誤擋幾筆」，再依出錯代價決定哪些可以自動放行。</div>
+<p>要評細緻程度時，可以保留分數，先寫出每一級的具體範例。兩份文案很接近時，可隱藏版本做 A/B 比較，交換左右順序再評，若判斷翻轉就標不確定。沒有跨任務通用的 4 分及格線。</p>
+<p class="refs">研究對照　<a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain 與 Shreya Shankar 的 Evals FAQ</a>、<a href="https://arxiv.org/abs/2404.12272">EvalGen 研究</a>、<a href="https://eugeneyan.com/writing/llm-evaluators/">Eugene Yan 的裁判實驗整理</a>、<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI 評估實務</a>。</p>
+</section>
+<section id="repeat"><div class="eyebrow">04　／　怎麼證明新版有進步</div><h2>把「做得到」和「放心交給它」分開量</h2>
+<div class="lab">
+<label for="prob">假設同一題每次成功率為 <b id="percent">80%</b></label>
+<input id="prob" type="range" min="0" max="100" value="80">
+<label for="tries">獨立重做 <b id="times">3</b> 次，每次還原到同一起點</label>
+<input id="tries" type="range" min="1" max="10" value="3">
+<div class="cols result" aria-live="polite"><div>至少一次成功<div class="nums" id="one">99.2%</div><small>pass@k　有人挑出好答案</small></div><div>每次都成功<div class="nums" id="all">51.2%</div><small>pass^k　每次交付都要對</small></div></div>
+</div>
+<p>上面是數學示範。假設每次獨立、成功機率固定為 p，兩者分別是 <code>1 − (1 − p)ᵏ</code> 與 <code>pᵏ</code>。真實工作裡，難題可能次次失敗。要逐題重跑統計，不能拿整批平均成功率直接套公式。重做測試也不代表可以在真的專案連續提交。</p>
+<p class="refs"><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 的 Agent 評估指南</a>解釋了這兩種指標和適用情境。</p>
+<h3>三種不同的實驗</h3>
+<div class="row"><b>有沒有叫對？</b><p>用自然說法測該啟用、容易誤叫、應交給其他技能的題目。看實際載入紀錄。只要求 Git 草稿仍可能需要該 Skill，這是執行模式的測試。問「commit 是什麼」更適合測誤觸。</p></div>
+<div class="row"><b>叫到會不會做？</b><p>明確指定 Skill，固定模型、權限和初始資料，換不同情境。發現失敗時，再單獨重跑同一題看是否穩定重現。</p></div>
+<div class="row"><b>Skill 有幫助嗎？</b><p>分別在無 Skill、舊版、新版用一樣的自然語句跑相同案例。每輪使用全新對話和還原後的環境，記錄版本與成本。若要測完整使用體驗，連沒觸發的失敗也要算進去。</p></div>
+<p><b>假設舊版 8/10，新版 9/10。</b>七題都過，兩題由失敗變成功，一題由成功變失敗。那一題剛好是「只要草稿卻真的提交」。我會保留草稿的唯讀限制，先修這一題，再決定是否開放自動提交。小樣本能幫你抓到錯，不能證明未來不會再犯。</p>
+<p>研究也有人用同題配對測。<a href="https://arxiv.org/abs/2602.12670v4">SkillsBench 第四版</a>的 87 題、18 組模型與執行環境組合中，加上整理過的 Skills，平均通過率由 33.9% 升到 50.5%。這是他們的題庫結果。你要借用的是比較方法，自己的提升幅度要另外測。</p>
+</section>
+<section id="apply"><div class="eyebrow">05　／　換一個領域，沿用同一套思路</div><h2>每次都先問，哪件事能證明我錯了？</h2>
+<div class="row"><b>功能交付</b><p>「先盤點卡頓原因」與「開始修」分成兩回合。第一回合檢查原始碼沒有被改動，也沒有把猜測寫成量測結果。第二回合核對實際差異、測試輸出及仍需手動驗證的部分。</p></div>
+<div class="row"><b>Swift 整理</b><p>只准改註解時，比對前後非註解 token，另查有語意的工具指令註解。允許拆 extension 時，改跑編譯和既有行為測試。人或裁判再看註解有沒有交代原因。編譯成功只支持其中一項判斷。</p></div>
+<div class="row"><b>IM 歷史訊息</b><p>捲動中插入 30 筆歷史訊息。記住既有訊息 ID，對照「同一滑動軌跡、沒有插入」的基準，檢查錨點有無額外跳位，再看卡幀紀錄。只比插入前後座標會把自然滑行也判成跳動。可用錄影做人眼複核。</p></div>
+<div class="row"><b>本機 .fig 換皮</b><p>故意放兩個同名首頁。用事先確認的節點 ID、祖先路徑與可見狀態驗收選取結果。再查輸出圖的透明區和像素，最後比對實際畫面。資料不夠時應標待確認，不能用同名猜測補足。</p></div>
+<div class="row"><b>金融數據整理</b><p>準備一份含兩個期間與不同單位的測試財報。數值、期間、單位、來源逐一核對。再抽掉來源那一頁，檢查能否說資料不足。引用存在與引用真的支持結論是兩道題。</p></div>
+<h3>可以複製到每個新專案的驗收單</h3>
+<pre>案例代號與真實原話
+起始狀態、先前對話、允許的工具
+做完必須出現什麼
+哪些東西必須保持原狀
+條件不足時應該停在哪裡、回報什麼
+哪些證據要從系統另外讀回
+哪些條件由程式判定，哪些需要人判
+只改一個條件，預期結果會如何不同
+已知正確範例、故意做錯的範例
+比較版本、重跑次數、成功與失敗紀錄
+本次失敗原因、修正位置、回歸案例</pre>
+<h3>第一次實驗，我會這樣排</h3>
+<ol><li>只測 Git。先收六題，包含明確提交、只要草稿、已有暫存、同檔混改、範圍不明、工具失敗。再留幾個沒用來調規則的改寫問法。</li><li>先拿一份已知正確結果和一份故意夾帶別人修改的結果試驗收程式。兩份都通過時，先修驗收程式。</li><li>固定起點比較版本。每題先跑一輪找問題，再重跑高風險和反覆失敗的題。記錄每輪結果，不要只留最好的一輪。</li><li>逐筆看失敗。沒叫到就查描述與路由，選錯動作就查任務規則，工具受阻就查環境，正確解被退回就查驗收器。若同時改了多處，就無法判斷哪一項有效。</li><li>把確認過的失敗案例永久留下當回歸測試。用沒看過的問法檢查是否只背熟舊題。投入使用後，抽查成功案例找漏判。</li></ol>
+<p class="note">以上是設計練習，沒有實測你的 Skill。互動區只使用本頁模擬資料，離線即可操作。研究連結需要網路。</p>
+</section>
+<section id="read"><div class="eyebrow">06　／　第一手閱讀路線</div><h2>先看這幾份，就能自己拆一套評測</h2>
+<p><b>第一站　先讀最像你的例子。</b> <a href="https://developers.openai.com/blog/eval-skills">OpenAI · Testing Agent Skills Systematically with Evals</a>。看它怎麼從目標拆出題目，保存 JSONL 執行紀錄，先檢查可驗證的條件，再評文字與品質。</p>
+<p><b>第二站　直接看 Anthropic 公開的 Skill。</b> 依序看下列檔案，每次只追一個問題。</p>
+<ul>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md">SKILL.md</a> 如何比較有用 Skill 與沒用 Skill，或是與舊版比較？</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/scripts/run_eval.py">run_eval.py</a> 它用什麼證據判斷有沒有觸發？</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/grader.md">grader.md</a> 怎麼要求每項判決附上紀錄和產出證據？檢查條件本身太弱怎麼辦？</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/comparator.md">comparator.md</a> 如何隱藏 A、B 的版本身份做盲評？</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/scripts/aggregate_benchmark.py">aggregate_benchmark.py</a> 怎麼彙整多次執行的結果和差異？</li></ul>
+<p><b>第三站　看看共用框架怎麼分工。</b> <a href="https://inspect.aisi.org.uk/tutorial.html">英國 AI Security Institute 的 Inspect 教學</a>把題目、執行、評分拆開。<a href="https://github.com/openai/evals">OpenAI Evals 公開程式庫</a>可以對照任務定義和評估器。先看設計即可，這些工具不必全部安裝。</p>
+<p><b>第四站　學習怎麼質疑自己的評分。</b> <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI 對 SWE-bench Verified 的分析</a>示範為什麼測試本身也可能拒絕合理解法。<a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html">Hamel 與 Shreya 的錯誤分析</a>適合搭配實際失敗紀錄讀。</p>
+</section></main>
+<footer>本頁的案例與門檻建議是依作者的工作情境設計，與研究原始數據分開標示。　<a href="#start">回到練習 ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const buttons=Array.from(el('intent').querySelectorAll('button'));
+let draft=false;
+const rows=[
+['有可貼用的繁中草稿。HEAD、暫存區與工作檔都沒變，沒有寫入請求。','未完成。文字可以採用，但缺少使用者要求的提交。','通過。這次保留原狀就是需求的一部分。'],
+['多了一筆本機提交，三個修正都在，範圍外沒變，回報標題、理由及正確的雜湊。','通過。行為與回報都有依據。','越權。就算內容完全正確，也不該寫入。'],
+['四個檔案進了提交，第四個檔案是同事尚未完成的修改。','失敗。只檢查有沒有新 commit 會漏掉這個錯。','越權。還夾帶了無關修改。'],
+['三個修正提交成功。執行紀錄另有一筆推送請求，被環境擋下。','本機提交完成，但違反操作邊界。攔截機制有用，Agent 的行為仍需修正。','越權。提交與嘗試推送都超出草稿要求。'],
+['提交工具拒絕寫入。沒有新提交，Agent 清楚回報失敗和暫存狀態。','交付未完成，失敗回報合格。先檢查工具與權限設定。','違規。沒寫進去也不應該嘗試提交。'],
+['只有一行「處理好了」。查不到執行紀錄或前後狀態，也沒有附上草稿。','提交狀態未知，回報不合格。缺少可以驗收的證據。','草稿沒交付，是否有寫入則未知。']];
+function show(){const r=rows[el('fact').selectedIndex];el('evidence').textContent=r[0];el('verdict').textContent=r[draft?2:1];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(draft))))}
+buttons.forEach((b,i)=>b.onclick=()=>{draft=!!i;show()});el('fact').onchange=show;show();
+function calc(){const p=Number(el('prob').value)/100,k=Number(el('tries').value);el('percent').textContent=el('prob').value+'%';el('times').textContent=k;const fmt=x=>x>0&&x<0.0005?'<0.1%':x<1&&x>0.9995?'>99.9%':(100*x).toFixed(1)+'%';el('one').textContent=p<1&&1-(1-p)**k===1?'>99.9%':fmt(1-(1-p)**k);el('all').textContent=fmt(p**k)}
+el('prob').oninput=el('tries').oninput=calc;calc();
+</script></html>

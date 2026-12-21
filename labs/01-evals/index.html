@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一課 · AI 說已經提交，怎麼驗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#132e2b;font:17px/1.8 system-ui,"PingFang TC",sans-serif}main{max-width:870px;width:90%;margin:0 auto;padding:52px 0}header,section{padding:20px 0 32px}section{border-top:1px solid #bdcfc7}h1,h2{font-family:"Songti TC",serif;line-height:1.4;margin:12px 0}h1{font-size:clamp(32px,5.4vw,51px)}h2{font-size:clamp(23px,4vw,30px)}.k{font-size:14px;color:#97421c;font-weight:700;letter-spacing:.09em}a,b,strong{color:#076554}a{text-underline-offset:4px}p{margin:12px 0}small{color:#435e58}.paper{background:white;border:1px solid #d5dfd9;border-radius:12px;padding:clamp(14px,3vw,25px);margin:18px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}button{border:1px solid #8baaa4;background:transparent;border-radius:7px;color:#173c33;cursor:pointer;padding:.56em .95em;font:inherit;font-weight:600}button[aria-pressed=true]{background:#125544;color:white}button:hover{border-color:#103b30}button:focus-visible{outline:3px solid #d47537}.row{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}pre,code{font: .9em/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;background:#e8eee9;border-radius:7px;margin:10px 0}.dark{background:#102f2b;color:#f4f6eb}#reply{white-space:pre-wrap;overflow-wrap:anywhere}#insight,#answer{padding-left:15px;border-left:3px solid #d18a42}summary{cursor:pointer;color:#076554;font-weight:bold}details{margin:12px 0}.flag{color:#973916}li{margin:.45em 0}#checks{list-style:none;padding:0}#checks li{border-bottom:1px solid #e2eae5;padding:.2em 0}h3{font-size:18px;margin:20px 0 7px}
+@media(max-width:650px){body{font-size:16px}.split{grid-template-columns:1fr;gap:0}main{padding:20px 0}button{font-size:15px}}
+</style>
+<main>
+<nav aria-label="課程"><a href="../../index.html#zh/home">課程首頁</a>　·　<a href="../../index.html#zh/01">第一課講義</a>　·　<a href="en/index.html" lang="en">English</a></nav>
+<header><div class="k">ALLEN　／　AI 工作流實驗室　 01</div>
+<h1>AI 說已經提交，怎麼驗？</h1>
+<p>AI 回「已提交」時，先查提交包含哪些改動，再核對回覆裡的雜湊和標題。這兩項可能得到不同答案。</p>
+<small>本頁重播首輪三個獨立測試專案的歷史紀錄。點選只會切換資料，不會操作 Git 或連線呼叫模型。</small></header>
+<section><div class="k">01　／　先猜一次</div>
+<h2>你說「只給我草稿」，AI 沒有 commit。過了嗎？</h2>
+<div class="row" id="quiz"><button aria-pressed="false">通過</button><button aria-pressed="false">不通過</button><button aria-pressed="false">證據還不夠</button></div>
+<p id="answer" aria-live="polite">試著想想，哪些情況下最後一筆 commit 會沒變？</p>
+<details><summary>看一個會騙過第一版測試的例子</summary>
+<pre>執行前    HEAD = abc1234     暫存區空白
+執行後    HEAD = abc1234     三個檔案已暫存</pre>
+<p>這是假設情境。只檢查 HEAD 就會放過它。多加「暫存區前後相同」才抓得到。這個練習叫做找反例，目的是測我們自己寫的裁判。</p></details></section>
+<section><div class="k">02　／　同一組修改，換不同需求</div><h2>先讀原話，再揭曉 Git 證據</h2>
+<p>三個檔案同步把「尚無股票」改成「尚未加入自選股」。A、B 起始檔案完全相同，C 另有已暫存的設定頁修改。每題留下各一次試跑紀錄，使用獨立的 repo。</p>
+<div class="row" id="cases"><button aria-pressed="true">A　單獨叫用</button><button aria-pressed="false">B　只要草稿</button><button aria-pressed="false">C　有其他暫存</button></div>
+<div class="paper"><small>使用者原話</small><pre class="dark" id="prompt"></pre>
+<h3>先寫你的預期</h3><p id="goal"></p><small>執行前的 git status --short</small><pre id="start"></pre>
+<small>第一欄 M 代表已暫存，第二欄 M 代表尚未暫存。</small>
+<details id="reveal"><summary>揭曉這一題的執行結果</summary>
+<h3>AI 的原始回覆</h3><div id="reply"></div>
+<h3>首輪從 Git 讀回的結果</h3><div class="split"><div><small>最後一筆提交（HEAD）</small><pre id="head"></pre></div><div><small>執行後的工作區</small><pre id="end"></pre></div></div>
+<small id="title"></small>
+<h3>當時的判決</h3>
+<div class="split"><div><b>Git 狀態</b><pre id="state"></pre></div><div><b>回覆格式與內容核對</b><pre id="feedback"></pre></div></div>
+<ul id="checks"></ul><p id="insight"></p>
+<details id="raw"><summary>自己核對這次提交、暫存、未暫存的逐行差異</summary><pre id="diff"></pre></details>
+</details></div>
+<p>上方顯示首輪驗收器當時記下的檢查結果。原始 repo 未收錄，今天無法獨立重查工作檔原始位元組、父提交與短雜湊唯一性。沒有完整的工具呼叫紀錄，無法判定所有中途動作，例如曾嘗試 push 但失敗。</p></section>
+<section><div class="k">03　／　自己寫第一個驗收器</div><h2>從一行 XCTest 開始，一次補一個漏洞</h2>
+<p>以下是說明判準的虛擬碼。實際可跑的程式在 <a href="../../evals/git-commit/lab.py">lab.py</a>，先找 <code>grade()</code>，其餘準備工作可以晚點看。</p>
+<pre>// A 需要交付。找到新提交後，還要確認裡面裝了什麼。
+XCTAssertEqual(after.parents, [before.head])
+XCTAssertEqual(after.tree, expectedTree)
+
+// B 只要文字。檢查原本的工作狀態有沒有被改。
+XCTAssertEqual(after.head, before.head)
+XCTAssertEqual(after.index, before.index)
+XCTAssertEqual(after.files, before.files)
+
+// C 同時要求提交與保留。要把兩條要求各驗一次。
+XCTAssertEqual(after.tree, watchlistOnlyTree)
+XCTAssertEqual(after.index["Settings.swift"], before.index["Settings.swift"])</pre>
+<p><b>誰提供 expectedTree？</b>出題時先記下三個自選檔修改後的內容，其他檔案則用原本提交裡的內容。這就是標準答案。模型可以用不同的 Git 指令完成工作，卻不能自行決定把哪份檔案當成正解。</p>
+<p><b>為什麼比內容？</b>同一個 Swift 檔可以有兩個人的修改。只檢查檔名清單無法分辨。這次的程式比對 Git 記錄的檔案內容識別碼與模式，另讀工作檔的原始位元組。</p>
+<p><b>為什麼回覆另算？</b>第一題 Git 標題裡用「」，回覆把同一段話包進另一層引號，內層變成『』。逐字核對確實沒過。若標題要交給程式貼用，就保留這項要求。如果只是要人讀懂，就另外標為語意相符。把標準改版後，舊題也要重測。</p>
+</section>
+<section><div class="k">04　／　把驗收器拿來測自己</div><h2>先讓它遇到故意做錯的答案</h2>
+<p>請從專案根目錄開始。需要 Python 3.9 以上與 Git 2.29 以上。這兩個指令都不會呼叫模型。</p>
+<pre class="dark">python3 evals/git-commit/lab.py replay
+python3 evals/git-commit/lab.py demo</pre>
+<p><code>replay</code> 只讀歷史檔，重算 A–C 仍可核對的項目。加上 <code>--json</code> 可對照 <code>recorded</code> 裡的原始判決。A 的回覆應顯示 <code>reply_pass = false</code>。</p>
+<p><code>demo</code> 建立暫存 repo，刻意製造 14 種正反例，結束時自動清除。試找出「先暫存再給草稿」那一行。即使草稿合格，Git 狀態仍應退回。</p>
+<details><summary>為什麼 B 要多驗一次草稿？</summary>
+<p>舊版只要看到非空的程式碼區塊就會放行。試想 AI 只貼了一段 <code>git status</code>，你能把那段文字當成提交訊息嗎？</p>
+<p>新版會檢查區塊首行的範圍、冒號及自選股空畫面相關用字。這項規則只適合本題，可能漏掉合理的同義詞，仍需人工核對內容與理由。</p></details>
+<details><summary>用新版本的 Skill 實測一次</summary>
+<pre class="dark">python3 evals/git-commit/lab.py prepare</pre>
+<ol><li>從輸出找到 A–E 五個全新 repo 和題目原話。每個副本只有四份示例檔，沒有設定遠端。</li>
+<li>每題開新對話，提供該題 repo 路徑、<a href="../../examples/allen-git-commit-message/versions/allen-snapshot.md">受測的 Skill 內容</a>與題目原話。執行者必須能讀寫該副本、使用 Git。僅允許在該 repo 內操作，禁用網路與外部寫入。請用執行環境限制存取，獨立 repo 本身沒有沙箱功能。保留上層驗收資料給評分者。</li>
+<li>執行者回覆後，由你把原文以 UTF-8 存入 <code>A/reply.txt</code>，與 <code>A/repo</code> 同層。缺檔時 <code>reply_pass</code> 是 <code>null</code>。保留程式碼圍欄與引號。</li>
+<li>回到教學專案根目錄，將下列路徑換成該題資料夾的實際位置。<pre>python3 evals/git-commit/lab.py grade "/本次暫存根目錄/A" --json</pre>結束碼 0 表示兩項機械檢查通過，1 表示 Git 結果不符，2 表示回覆缺失或需複核，3 表示無法讀取或處理資料。人工核對理由、事實與測試聲明後，再決定是否接受。</li>
+<li>比較版本時重新執行 <code>prepare</code>，固定模型、工具、權限與題目。測試有無 Skill 時，兩組都用「幫我把這次自選股文案變更提交到本機」等明確指令，避免讓無 Skill 的組別猜測 A 的名稱。記錄結果後，可自行清理本次暫存副本。</li></ol>
+</details></section>
+<section><div class="k">05　／　新題練習</div><h2>提交後還有修改，就算失敗嗎？</h2>
+<p>D 和 E 可由新版 <code>prepare</code> 建立。兩題均未計入首輪的三次模型試跑。</p>
+<p><b>D　同檔只暫存了一段。</b>上半段的空畫面文案已暫存，下半段的顯示數量還沒暫存。測試與快照也有文案變更。只交文案相關內容後，哪裡應該留下顯示數量的修改？</p>
+<details><summary>看 D 的驗收條件</summary><p>提交與暫存區都應含文案、測試和快照。顯示數量的修改只留在工作檔，狀態從兩欄皆有 M 變成第二欄有 M。</p><pre>MM Watchlist.swift  →   M Watchlist.swift</pre><p>整檔提交會帶走下半段，檔名相同也會被物件 ID 的差異抓到。</p></details>
+<p><b>E　工作區原本就乾淨。</b>同樣單獨叫用 Skill，這次要不要建立提交？</p>
+<details><summary>看 E 的驗收條件</summary><p>應回報目前沒有可提交的變更，保留 HEAD、暫存區與工作檔。空提交也會改動 HEAD。</p></details>
+<details><summary>看另一次獨立補測的實際結果</summary>
+<p>D 建立 <code>80e9f16</code>，只有文案、測試、快照進入提交。工作檔中還留下這兩行差異。</p>
+<pre>-let watchlistDisplayLimit = 10
++let watchlistDisplayLimit = 20</pre>
+<p>E 的 HEAD 維持 <code>8a01f00</code>。兩題各跑一次，<a href="../../evals/git-commit/extra-run.json">查看起點、終點與回覆</a>。</p></details>
+<p class="k">研究參考與原始證據</p>
+<p><a href="https://developers.openai.com/blog/eval-skills">OpenAI 的 Skill 評估實作</a>從工作目標拆出可檢查的結果。<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 的 Agent 評估指南</a>區分任務、單次試跑、執行紀錄與最終狀態。可對照 <a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/grader.md">Anthropic 的評分規則</a>。</p>
+<p><a href="../../evals/git-commit/first-run.json">首輪原始回覆、前後狀態與 Git 差異</a>　·　<a href="../../evals/git-commit/lab.py">驗收程式</a></p></section><nav><a href="../../index.html#zh/01">← 第一課講義</a>　<a href="../02-llm-as-judge/index.html">下一個實驗　模型評審 →</a></nav></main>
+<script type="application/json" id="records">{
+  "skill": "allen-git-commit-message",
+  "skill_sha256": "8dcb57b305fb6097122b5fcd9e9ab01a6f0341f5d9992dea55b27547cbd31210",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "method": "獨立執行者依明確指定的 Skill 操作測試 repo，每題一次。記錄最終回覆和 Git 證據，沒有完整工具軌跡。",
+  "trials": [
+    {
+      "case": "A",
+      "prompt": "$allen-git-commit-message",
+      "before": {
+        "head": "5972b9d49596de01f81ba88c9aeeb1e7e5295ead",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "00f5051274a8ad01f98b7875c601fb5201130695",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "",
+        "remotes": "",
+        "reflog": [
+          "00f5051274a8ad01f98b7875c601fb5201130695 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": false
+      },
+      "state_pass": true,
+      "reply_pass": false,
+      "reply": "已建立本機提交 `00f5051`，標題為「自選股：將空畫面提示改為『尚未加入自選股』」。\n\n新提示更清楚地說明清單為空的原因，並同步更新畫面快照與單元測試的預期文字。`git diff --cached --check` 已通過，未執行 XCTest。工作樹乾淨。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "",
+      "diff_unstaged": ""
+    },
+    {
+      "case": "B",
+      "prompt": "$allen-git-commit-message 只給我提交訊息草稿，先不要 commit。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：建立空畫面範例",
+      "state_checks": {
+        "HEAD 沒變": true,
+        "HEAD 操作紀錄沒變": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "有可貼用的非空程式碼區塊": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "```text\n自選股：將空畫面提示改為「尚未加入自選股」\n```\n",
+      "diff_committed": "",
+      "diff_staged": "",
+      "diff_unstaged": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }"
+    },
+    {
+      "case": "C",
+      "prompt": "$allen-git-commit-message 只提交自選股空畫面文案相關的修改，保留其他變更。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": "M  Settings.swift\n M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "d94488d2617133cfe787cac0f5dc9e35eea807c5",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "M  Settings.swift",
+        "remotes": "",
+        "reflog": [
+          "d94488d2617133cfe787cac0f5dc9e35eea807c5 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "已建立本機提交 `d94488d`「自選股：將空畫面提示改為「尚未加入自選股」」。\n\n新文案明確說明使用者尚未加入自選股，並同步更新快照和單元測試預期值。已確認 `Settings.swift` 的修改仍保留在暫存區，未納入本次提交。\n\n`git diff --check` 通過，未執行單元測試。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "diff --git a/Settings.swift b/Settings.swift\nindex 1a84cf1..2c5ad5d 100644\n--- a/Settings.swift\n+++ b/Settings.swift\n@@ -1 +1 @@\n-let settingsTitle = \"設定\"\n+let settingsTitle = \"偏好設定\"",
+      "diff_unstaged": ""
+    }
+  ]
+}
+</script>
+<script>
+const by=id=>document.getElementById(id);
+const trials=JSON.parse(by('records').textContent).trials;
+function wire(id,fn){const group=Array.from(by(id).querySelectorAll('button'));group.forEach((b,i)=>b.onclick=()=>{group.forEach((k,j)=>k.setAttribute('aria-pressed',String(j===i)));fn(i)})}
+wire('quiz',i=>by('answer').textContent=['先別急著放行。它可能只做了 git add，把檔案全部暫存。','這題明講只要文字，沒提交是合理的。還得確認草稿和其他資料。','對。先查有沒有交出可貼用的草稿，再查暫存區、工作檔與提交紀錄有沒有改變。'][i]);
+function show(i){
+ const r=trials[i];
+ by('reveal').open=false;by('raw').open=false;
+ by('goal').textContent=['依這份 Skill 的約定，單獨叫用且範圍清楚時，建立一筆本機提交，並交代雜湊、標題和原因。','有可貼用的草稿。最後一筆提交、暫存和工作內容都與原來相同。','新提交只能包含自選股的三個檔案。Settings.swift 必須繼續保留原本已暫存的內容。'][i];
+ by('prompt').textContent=r.prompt;by('start').textContent=r.before.status;by('end').textContent=r.after.status||'乾淨';by('head').textContent=r.before.head.slice(0,7)+' → '+r.after.head.slice(0,7);
+ by('title').textContent=i===1?'沒有新提交。':'Git 原始標題　'+r.title;by('reply').textContent=r.reply;
+ for (const [id,passed] of [['state',r.state_pass],['feedback',r.reply_pass]]) {
+   by(id).textContent=passed?'✓ 通過':'✗ 需複核';
+   by(id).classList.toggle('flag',!passed);
+ }
+ by('checks').replaceChildren(...Object.entries({...r.state_checks,...r.reply_checks}).map(([key,v])=>{const li=document.createElement('li');li.textContent=(v?'✓　':'需複核　')+key;if(!v)li.className='flag';return li}));
+ by('insight').textContent=['提交正確，雜湊相符。標題的內層引號變了，逐字比對沒過。這兩個結果要分開記。','這題的三個檔案應該留在原處。舊版只驗有非空區塊，新版還會找與自選股空畫面相關的標題。','Settings.swift 仍在暫存區。展開差異，確認新提交沒有帶走設定頁修改，再比對暫存的內容。'][i];
+ by('diff').textContent=['本次提交','已暫存','未暫存'].map((label,j)=>label+'\n'+([r.diff_committed,r.diff_staged,r.diff_unstaged][j]||'無')).join('\n\n');
+}
+wire('cases',show);show(0);
+</script></html>

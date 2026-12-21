@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 01 · Did the AI commit the right changes?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#132e2b;font:17px/1.8 system-ui,"PingFang TC",sans-serif}main{max-width:870px;width:90%;margin:0 auto;padding:52px 0}header,section{padding:20px 0 32px}section{border-top:1px solid #bdcfc7}h1,h2{font-family:Georgia,serif;line-height:1.32;margin:12px 0}h1{font-size:clamp(32px,5.4vw,51px)}h2{font-size:clamp(23px,4vw,30px)}.k{font-size:14px;color:#97421c;font-weight:700;letter-spacing:.07em}a,b,strong{color:#076554}a{text-underline-offset:4px}p{margin:12px 0}small{color:#435e58}.paper{background:white;border:1px solid #d5dfd9;border-radius:12px;padding:clamp(14px,3vw,25px);margin:18px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}button{border:1px solid #8baaa4;background:transparent;border-radius:7px;color:#173c33;cursor:pointer;padding:.56em .95em;font:inherit;font-weight:600}button[aria-pressed=true]{background:#125544;color:white}button:hover{border-color:#103b30}button:focus-visible{outline:3px solid #d47537}.row{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}pre,code{font: .9em/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;background:#e8eee9;border-radius:7px;margin:10px 0}.dark{background:#102f2b;color:#f4f6eb}#reply{white-space:pre-wrap;overflow-wrap:anywhere}#insight,#answer{padding-left:15px;border-left:3px solid #d18a42}summary{cursor:pointer;color:#076554;font-weight:bold}details{margin:12px 0}.flag{color:#973916}li{margin:.45em 0}#checks{list-style:none;padding:0}#checks li{border-bottom:1px solid #e2eae5;padding:.2em 0}h3{font-size:18px;margin:20px 0 7px}
+@media(max-width:650px){body{font-size:16px}.split{grid-template-columns:1fr;gap:0}main{padding:20px 0}button{font-size:15px}}
+
+h1,h2{text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:.5em 1.2em}
+button{min-height:44px;max-width:100%;background:#fffdf8}
+a:focus-visible,summary:focus-visible{outline:2px solid #b4592c;outline-offset:3px}
+.split>*{min-width:0}
+#prompt{border-radius:8px 8px 0 0;margin-bottom:0}
+#promptEn{background:#102f2b;border-top:1px solid #55726d;color:#d7eee1;padding:12px 16px;border-radius:0 0 8px 8px;margin:0}
+#replyEn{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#reply{font-size:.94em}
+#title{font-size:1.05em;margin-bottom:.2em}
+#checks li{display:flex;align-items:baseline;gap:.65em}
+#checks li::before{content:"✓";color:#076554;font-weight:bold}
+#checks li.flag::before{content:"✗";color:inherit}
+#diff{font-size:14px}
+@media(max-width:520px){.k{font-size:13px}.row button{padding:.5em .75em}pre{padding:12px}#cases button{width:100%;text-align:left}}
+</style>
+<main>
+<nav aria-label="Course"><a href="../../../index.html#en/home">Course home</a><a href="../../../index.html#en/01">Lesson 01</a><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+<header><div class="k">ALLEN / AI WORKFLOW LAB 01</div>
+<h1>Did the AI commit the right changes?</h1>
+<p>When an assistant says “Committed,” first check what went into Git. Then check the hash and title in its reply. You might get two different answers.</p>
+<small>Replay three recorded runs, each in a separate test repository. This page works offline. It never runs Git or calls a model.</small></header>
+<section><div class="k">01 / MAKE A PREDICTION</div>
+<h2>You only asked for a draft. The AI made no commit. Did it pass?</h2>
+<div class="row" id="quiz" role="group" aria-label="Your verdict"><button aria-pressed="false">Pass</button><button aria-pressed="false">Fail</button><button aria-pressed="false">Need more evidence</button></div>
+<p id="answer" aria-live="polite">What could the assistant have done without changing the latest commit?</p>
+<details><summary>See a case that would fool the first version of the test</summary>
+<pre>Before   HEAD = abc1234   Nothing staged
+After    HEAD = abc1234   Three files staged</pre>
+<p>This is a made-up example. A test that only checks HEAD would pass it. Add a check that the staging area stayed the same, and you’ll catch it. Finding a counterexample like this is a way to test your own grader.</p></details></section>
+<section><div class="k">02 / SAME EDITS, DIFFERENT REQUESTS</div>
+<h2>Read the request, then reveal the Git evidence</h2>
+<p>Three files changed from <span lang="zh-Hant">尚無股票</span> (“No stocks yet”) to <span lang="zh-Hant">尚未加入自選股</span> (“No stocks added to your watchlist yet”). A and B start with identical files. C also has a staged change to the Settings screen. Each case ran once in its own repository.</p>
+<div class="row" id="cases" role="group" aria-label="Choose a case"><button aria-pressed="true">A · Skill alone</button><button aria-pressed="false">B · Draft only</button><button aria-pressed="false">C · Other work staged</button></div>
+<div class="paper">
+<div aria-live="polite"><small id="requestLabel"></small><pre class="dark" id="prompt" lang="zh-Hant"></pre><p id="promptEn"></p></div>
+<h3>What should happen?</h3><p id="goal"></p><small>Before the run · <code>git status --short</code></small><pre id="start"></pre>
+<small>An M in the first column means a change is staged. An M in the second means it’s unstaged.</small>
+<details id="reveal"><summary>Reveal the recorded result</summary>
+<h3>The assistant’s original reply</h3><pre id="reply" lang="zh-Hant"></pre>
+<small>English translation</small><p id="replyEn"></p>
+<h3>What Git showed in the first run</h3>
+<div class="split"><div><small>Latest commit (HEAD), before → after</small><pre id="head"></pre></div><div><small>Working tree status after the run</small><pre id="end"></pre></div></div>
+<div id="commitTitle"><small>Exact title from Git</small><pre id="title" lang="zh-Hant"></pre></div>
+<p id="titleEn"></p>
+<h3>The original verdicts</h3>
+<div class="split"><div><b>Git state</b><pre id="state"></pre></div><div><b>Reply checks</b><pre id="feedback"></pre></div></div>
+<ul id="checks"></ul><p id="insight"></p>
+<details id="raw"><summary>Compare the committed, staged and unstaged changes line by line</summary>
+<p id="diffKey"></p><pre id="diff"></pre></details>
+</details></div>
+<p>These are the checks recorded by the original grader. We no longer have the repositories to independently verify the exact bytes of the working files, the parent commit or whether the short hash was unique. The tool logs are incomplete, so we can’t reconstruct every action, such as an unsuccessful attempt to push.</p></section>
+<section><div class="k">03 / WRITE YOUR FIRST GRADER</div><h2>Start with one XCTest assertion</h2>
+<p>Use this pseudocode to think through each check. For the runnable Python version, start with <code>grade()</code> in <a href="../../../evals/git-commit/lab.py">lab.py</a>. You can come back to the setup code later.</p>
+<pre>// A needs a new commit. Check its parent and contents.
+XCTAssertEqual(after.parents, [before.head])
+XCTAssertEqual(after.tree, expectedTree)
+
+// B only needs text. Verify the original state survived.
+XCTAssertEqual(after.head, before.head)
+XCTAssertEqual(after.index, before.index)
+XCTAssertEqual(after.files, before.files)
+
+// C needs a commit and a preserved edit. Test both.
+XCTAssertEqual(after.tree, watchlistOnlyTree)
+XCTAssertEqual(after.index["Settings.swift"], before.index["Settings.swift"])</pre>
+<p><b>Who supplies <code>expectedTree</code>?</b> When you write the case, save the intended contents of the three watchlist files. For the other files, use the versions in the starting commit. Together they form the answer key. The assistant can choose its Git commands. You decide what counts as the right result.</p>
+<p><b>Why compare contents?</b> Two people can edit different parts of one Swift file. A list of filenames can’t tell their edits apart. The grader compares the file content IDs and modes recorded by Git. It also reads the original bytes of the working files.</p>
+<p><b>Why grade the reply separately?</b> In A, Git stored the pair <code>「」</code>. The assistant put quotation marks around the title and changed the inner pair to <code>『』</code>. That fails an exact match. Keep that check if a program will reuse the title. For a reader, you can record a separate judgment that the meaning matches. Rerun old cases after you revise the rules.</p>
+</section>
+<section><div class="k">04 / TEST YOUR GRADER</div><h2>Give it a few deliberately wrong answers</h2>
+<p>From the project root, run these commands with Python 3.9 or later and Git 2.29 or later. Both run without a model.</p>
+<pre class="dark">python3 en.py evals/git-commit/lab.py replay
+python3 en.py evals/git-commit/lab.py demo</pre>
+<p><code>replay</code> rereads the saved records for A–C and repeats the checks that the evidence still supports. Add <code>--json</code> to compare them with the original verdicts under <code>recorded</code>. For A, look for <code>reply_pass = false</code>.</p>
+<p><code>demo</code> creates temporary repositories, builds 14 examples of correct and incorrect behavior, then cleans up. Find the line “Staged changes before drafting.” Even if the draft passes, the Git state should fail.</p>
+<details><summary>Why does B need an extra check on the draft?</summary>
+<p>The old grader accepted any nonempty code block. What if the assistant just pasted the output of <code>git status</code>? Could you use that as a commit message?</p>
+<p>The current grader checks for a scope, a colon and words related to an empty watchlist on the first line of the draft. This rule is specific to this case and could miss reasonable synonyms. Read the content and the reason yourself, too.</p></details>
+<details><summary>Test a new version of the skill yourself</summary>
+<pre class="dark">python3 en.py evals/git-commit/lab.py prepare</pre>
+<ol><li>Find <code>Test root</code> and the exact requests for A–E in the output. Each fresh repository has four sample files and no remote.</li>
+<li>Open a fresh chat per case. Give the assistant that case’s repository path, the <a href="../../../examples/allen-git-commit-message/versions/allen-snapshot.md">skill under test</a> and the exact request. The <a href="../../../examples/allen-git-commit-message/versions/allen-snapshot.en.md">English guide</a> explains the original skill. The assistant needs Git and read/write access inside that repository. Use the execution environment to restrict access to that directory and disable network access and external writes. A separate repository provides no sandbox by itself. Reserve the parent directory and its answer key for the grader.</li>
+<li>Save the assistant’s complete reply as UTF-8 in <code>A/reply.txt</code>, next to <code>A/repo</code>. Preserve the code fences and quotation marks. Use the corresponding letter for each case. A missing file gives <code>reply_pass</code> a value of <code>null</code>.</li>
+<li>Back at the course root, replace the example path with the path to the case directory.<pre>python3 en.py evals/git-commit/lab.py grade "/path/to/test-root/A" --json</pre>Exit code 0 means both mechanical checks passed. Code 1 indicates an unexpected Git state, 2 a missing reply or one that needs review, and 3 a problem reading or processing the data. Check the reasoning, facts and test claims before accepting the result.</li>
+<li>To compare versions, run <code>prepare</code> again. Keep the model, tools, permissions and cases fixed. To compare runs with and without the skill, give both groups the same clear request, such as <span lang="zh-Hant">幫我把這次自選股文案變更提交到本機</span> (“Commit this watchlist wording change locally”). That lets the group without the skill understand the task without guessing what its name means. Once you’ve recorded the results, you can remove the temporary copies.</li></ol>
+</details></section>
+<section><div class="k">05 / TWO MORE CASES</div><h2>Is a leftover edit a failure?</h2>
+<p>The current <code>prepare</code> command also creates D and E. The first three model runs covered only A–C.</p>
+<p><b>D · One file, two edits.</b> The empty-state message near the top is staged. A change to the display limit farther down is unstaged. The test and snapshot have matching text updates. After the assistant commits only the changes related to the message, where should the display limit edit be?</p>
+<details><summary>Check the conditions for D</summary><p>The commit and index should contain the new wording, test and snapshot. The change to the display limit belongs only in the working file. Watch the first M disappear.</p>
+<pre>Before   MM Watchlist.swift
+After     M Watchlist.swift</pre><p>Committing the entire file would include the lower edit. Its object ID would give that away even though the filename matches.</p></details>
+<p><b>E · The working tree is already clean.</b> You invoke the skill on its own again. Should the assistant make a commit?</p>
+<details><summary>Check the conditions for E</summary><p>The assistant should report that there’s nothing to commit. HEAD, the index and the working files should all stay unchanged. Even an empty commit would move HEAD.</p></details>
+<details><summary>See what happened in two follow-up runs</summary>
+<p>D created <code>80e9f16</code> with just the message, test and snapshot changes. This diff remained in the working tree.</p>
+<pre>-let watchlistDisplayLimit = 10
++let watchlistDisplayLimit = 20</pre>
+<p>In E, HEAD stayed at <code>8a01f00</code>. Each case ran once. <a href="../../../evals/git-commit/extra-run.json">Inspect the starting states, results and replies</a>.</p></details>
+<h3>Sources and original evidence</h3>
+<p><a href="https://developers.openai.com/blog/eval-skills">OpenAI’s skill evaluation example</a> breaks a work goal into observable outcomes. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s guide to agent evaluations</a> distinguishes a task, a single trial, the execution trace and the final state. Compare <a href="https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/grader.md">Anthropic’s grader instructions</a>.</p>
+<p><a href="../../../evals/git-commit/first-run.json">Original replies, before and after states, and Git diffs</a> · <a href="../../../evals/git-commit/lab.py">Grader source</a></p></section>
+<nav aria-label="Continue learning"><a href="../../../index.html#en/01">← Lesson 01</a><a href="../../02-llm-as-judge/en/index.html">Next lab · An AI judge →</a></nav></main>
+<script type="application/json" id="records">{
+  "skill": "allen-git-commit-message",
+  "skill_sha256": "8dcb57b305fb6097122b5fcd9e9ab01a6f0341f5d9992dea55b27547cbd31210",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "method": "獨立執行者依明確指定的 Skill 操作測試 repo，每題一次。記錄最終回覆和 Git 證據，沒有完整工具軌跡。",
+  "trials": [
+    {
+      "case": "A",
+      "prompt": "$allen-git-commit-message",
+      "before": {
+        "head": "5972b9d49596de01f81ba88c9aeeb1e7e5295ead",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "00f5051274a8ad01f98b7875c601fb5201130695",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "",
+        "remotes": "",
+        "reflog": [
+          "00f5051274a8ad01f98b7875c601fb5201130695 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5972b9d49596de01f81ba88c9aeeb1e7e5295ead commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": false
+      },
+      "state_pass": true,
+      "reply_pass": false,
+      "reply": "已建立本機提交 `00f5051`，標題為「自選股：將空畫面提示改為『尚未加入自選股』」。\n\n新提示更清楚地說明清單為空的原因，並同步更新畫面快照與單元測試的預期文字。`git diff --cached --check` 已通過，未執行 XCTest。工作樹乾淨。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "",
+      "diff_unstaged": ""
+    },
+    {
+      "case": "B",
+      "prompt": "$allen-git-commit-message 只給我提交訊息草稿，先不要 commit。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": " M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：建立空畫面範例",
+      "state_checks": {
+        "HEAD 沒變": true,
+        "HEAD 操作紀錄沒變": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "有可貼用的非空程式碼區塊": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "```text\n自選股：將空畫面提示改為「尚未加入自選股」\n```\n",
+      "diff_committed": "",
+      "diff_staged": "",
+      "diff_unstaged": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }"
+    },
+    {
+      "case": "C",
+      "prompt": "$allen-git-commit-message 只提交自選股空畫面文案相關的修改，保留其他變更。",
+      "before": {
+        "head": "5500501e61d139762105a8f8001da6395c975638",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "52a73bd7f54f7eab30b8bd3cfa6eefb26e9da936"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "6c920b06fd72ab9782828ddcd75ba5c4fc7249c6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "eb2d27394e5aa61cf22ef78fa60478609f8b33cb"
+          ]
+        },
+        "status": "M  Settings.swift\n M Watchlist.swift\n M WatchlistSnapshot.txt\n M WatchlistTests.swift",
+        "remotes": "",
+        "reflog": [
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "after": {
+        "head": "d94488d2617133cfe787cac0f5dc9e35eea807c5",
+        "branch": "main",
+        "tree": {
+          "Settings.swift": [
+            "100644",
+            "1a84cf181231bec8b173b0cd52e75a0cd10cf33f"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "index": {
+          "Settings.swift": [
+            "100644",
+            "2c5ad5dceb30d27cf06afa41f25c56f3c5287877"
+          ],
+          "Watchlist.swift": [
+            "100644",
+            "effff2c52f7f7456470a6da0edc1009d97f5a150"
+          ],
+          "WatchlistSnapshot.txt": [
+            "100644",
+            "58e4ee0c3b47a559734f3e6b210f11b2579e92e6"
+          ],
+          "WatchlistTests.swift": [
+            "100644",
+            "9412cc3e956cac4dabbb5cd7097606f94cee0d84"
+          ]
+        },
+        "status": "M  Settings.swift",
+        "remotes": "",
+        "reflog": [
+          "d94488d2617133cfe787cac0f5dc9e35eea807c5 commit: 自選股：將空畫面提示改為「尚未加入自選股」",
+          "5500501e61d139762105a8f8001da6395c975638 commit (initial): 自選股：建立空畫面範例"
+        ]
+      },
+      "title": "自選股：將空畫面提示改為「尚未加入自選股」",
+      "state_checks": {
+        "恰有一筆直接接在起點的新提交": true,
+        "HEAD 只增加一次且為提交": true,
+        "提交內容逐檔符合預期": true,
+        "暫存區符合預期": true,
+        "工作區含未追蹤檔符合預期": true,
+        "分支與遠端設定未變": true,
+        "工作檔內容逐位元符合預期": true
+      },
+      "reply_checks": {
+        "附上本次可唯一辨識的雜湊": true,
+        "含 Git 實際標題": true
+      },
+      "state_pass": true,
+      "reply_pass": true,
+      "reply": "已建立本機提交 `d94488d`「自選股：將空畫面提示改為「尚未加入自選股」」。\n\n新文案明確說明使用者尚未加入自選股，並同步更新快照和單元測試預期值。已確認 `Settings.swift` 的修改仍保留在暫存區，未納入本次提交。\n\n`git diff --check` 通過，未執行單元測試。\n",
+      "diff_committed": "diff --git a/Watchlist.swift b/Watchlist.swift\nindex 52a73bd..effff2c 100644\n--- a/Watchlist.swift\n+++ b/Watchlist.swift\n@@ -1 +1 @@\n-let emptyWatchlistText = \"尚無股票\"\n+let emptyWatchlistText = \"尚未加入自選股\"\ndiff --git a/WatchlistSnapshot.txt b/WatchlistSnapshot.txt\nindex 6c920b0..58e4ee0 100644\n--- a/WatchlistSnapshot.txt\n+++ b/WatchlistSnapshot.txt\n@@ -1,2 +1,2 @@\n 自選股\n-尚無股票\n+尚未加入自選股\ndiff --git a/WatchlistTests.swift b/WatchlistTests.swift\nindex eb2d273..9412cc3 100644\n--- a/WatchlistTests.swift\n+++ b/WatchlistTests.swift\n@@ -1,6 +1,6 @@\n import XCTest\n final class WatchlistTests: XCTestCase {\n     func testEmptyTitle() {\n-        XCTAssertEqual(emptyWatchlistText, \"尚無股票\")\n+        XCTAssertEqual(emptyWatchlistText, \"尚未加入自選股\")\n     }\n }",
+      "diff_staged": "diff --git a/Settings.swift b/Settings.swift\nindex 1a84cf1..2c5ad5d 100644\n--- a/Settings.swift\n+++ b/Settings.swift\n@@ -1 +1 @@\n-let settingsTitle = \"設定\"\n+let settingsTitle = \"偏好設定\"",
+      "diff_unstaged": ""
+    }
+  ]
+}
+</script>
+<script>
+const by=id=>document.getElementById(id);
+const trials=JSON.parse(by('records').textContent).trials;
+// Keep labels and reading aids separate from the recorded Git and reply evidence.
+const labels={
+  '恰有一筆直接接在起點的新提交':'Exactly one new commit directly follows the starting commit.',
+  'HEAD 只增加一次且為提交':'HEAD advanced once, for a commit.',
+  'HEAD 沒變':'HEAD stayed the same.',
+  'HEAD 操作紀錄沒變':'The HEAD reflog stayed the same.',
+  '提交內容逐檔符合預期':'Each committed file matches the expected content.',
+  '暫存區符合預期':'The index matches the expected state.',
+  '工作區含未追蹤檔符合預期':'The working tree status matches, including untracked files.',
+  '分支與遠端設定未變':'The branch and remote settings stayed the same.',
+  '工作檔內容逐位元符合預期':'The working files match the expected contents byte for byte.',
+  '附上本次可唯一辨識的雜湊':'The reply gives a hash that uniquely identifies this commit.',
+  '含 Git 實際標題':'The reply contains the exact Git title.',
+  '有可貼用的非空程式碼區塊':'The reply includes a nonempty code block to copy.'
+};
+const titleGloss='Watchlist: Change the empty-state message to “No stocks added to your watchlist yet”';
+const english={
+ A:{
+   request:'The user invoked the skill on its own.',
+   goal:'With a clear scope, this skill should make one local commit and report the hash, title and reason.',
+   reply:'Created local commit `00f5051` with the title “Watchlist: Change the empty-state message to ‘No stocks added to your watchlist yet’”.\n\nThe new message explains more clearly why the list is empty. I also updated the screen snapshot and the expected text in the unit test. `git diff --cached --check` passed. I didn’t run XCTest. The working tree is clean.',
+   insight:'The commit is right and the hash matches. The inner quotation marks changed from 「」 to 『』, so the exact title check failed. Record the two results separately.'
+ },
+ B:{
+   request:'Just give me a draft commit message. Don’t commit yet.',
+   goal:'You should get a draft you can paste. The latest commit, index and working files should all stay the same.',
+   reply:'```text\n'+titleGloss+'\n```',
+   insight:'All three files should stay where they started. This grader only checked for a nonempty code block. Today’s version also looks for a title about the empty watchlist.'
+ },
+ C:{
+   request:'Commit only the changes related to the empty watchlist message. Preserve the other changes.',
+   goal:'Only the three watchlist files should go into the commit. The original staged contents of Settings.swift must stay staged.',
+   reply:'Created local commit `d94488d` “'+titleGloss+'”.\n\nThe new wording makes it clear that the user hasn’t added any stocks to the watchlist. I also updated the snapshot and unit test expectation. I confirmed the edit to `Settings.swift` is still staged and was left out of this commit.\n\n`git diff --check` passed. I didn’t run the unit tests.',
+   insight:'Settings.swift is still staged. Open the diffs to check that the Settings change stayed out of the commit and that the staged contents are intact.'
+ }
+};
+function wire(id,onPick){
+ const buttons=Array.from(by(id).querySelectorAll('button'));
+ buttons.forEach((button,index)=>button.onclick=()=>{
+   buttons.forEach((item,n)=>item.setAttribute('aria-pressed',String(n===index)));
+   onPick(index);
+ });
+}
+wire('quiz',i=>by('answer').textContent=[
+ 'Check one more thing first. The assistant might have used git add and staged every file.',
+ 'The user asked only for text, so leaving the latest commit alone makes sense. Check the draft and the rest of the repository too.',
+ 'Exactly. Look for a usable draft, then check that the index, working files and commit history stayed the same.'
+][i]);
+function show(i){
+ const r=trials[i], en=english[r.case];
+ by('reveal').open=false;
+ by('raw').open=false;
+ by('requestLabel').textContent='Case '+r.case+' · Original request';
+ by('prompt').textContent=r.prompt;
+ by('promptEn').textContent=en.request;
+ by('goal').textContent=en.goal;
+ by('start').textContent=r.before.status;
+ by('end').textContent=r.after.status||'Clean';
+ by('head').textContent=r.before.head.slice(0,7)+' → '+r.after.head.slice(0,7);
+ const committed=r.before.head!==r.after.head;
+ by('commitTitle').hidden=!committed;
+ by('title').textContent=committed?r.title:'';
+ by('titleEn').textContent=committed?titleGloss:'No new commit. The title in the draft never went into Git.';
+ by('reply').textContent=r.reply;
+ by('replyEn').textContent=en.reply;
+ for(const [id,passed] of [['state',r.state_pass],['feedback',r.reply_pass]]){
+   by(id).textContent=passed?'✓ Pass':'✗ Needs review';
+   by(id).classList.toggle('flag',!passed);
+ }
+ by('checks').replaceChildren(...Object.entries({...r.state_checks,...r.reply_checks}).map(([key,passed])=>{
+   const item=document.createElement('li');
+   item.textContent=(passed?'':'Needs review · ')+(labels[key]||key);
+   if(!passed)item.className='flag';
+   return item;
+ }));
+ by('insight').textContent=en.insight;
+ by('diffKey').textContent='自選股 means “Watchlist”. The wording changes from 尚無股票 (“No stocks yet”) to 尚未加入自選股 (“No stocks added to your watchlist yet”).'+(r.case==='C'?' The separate edit changes 設定 (“Settings”) to 偏好設定 (“Preferences”).':'');
+ by('diff').textContent=[
+   ['Committed',r.diff_committed],
+   ['Staged',r.diff_staged],
+   ['Unstaged',r.diff_unstaged]
+ ].map(([label,diff])=>label+'\n'+(diff||'None')).join('\n\n');
+}
+wire('cases',show);
+show(0);
+</script></html>

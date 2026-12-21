@@ -1,0 +1,39 @@
+name: Offline checks
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  course:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check lesson links, coach package and grading behavior
+        run: python3 -m unittest discover -s tests -v
+      - name: Exercise Git in temporary repositories
+        run: |
+          python3 evals/git-commit/lab.py demo
+          python3 evals/git-commit/lab.py replay
+      - name: Recompute the saved experiment
+        run: |
+          python3 evals/receipt/experiment.py report
+          python3 evals/receipt/experiment.py check-web
+          node --check labs/bench/bench.js
+          node --check labs/bench/en/bench.js
+          node --check web/course.js
+          node --check web/pages.js

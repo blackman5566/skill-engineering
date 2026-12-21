@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Coach (English)"
+  short_description: "Turn a real task into a reusable skill you can test"
+  default_prompt: "Use $skill-coach-en to guide me through turning a recent task into a skill I can test."

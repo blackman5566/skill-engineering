@@ -1,0 +1,57 @@
+**繁體中文**　·　[English](en/coach.md)
+
+[回首頁](../README.md)　／　[技能全文](../skills/skill-coach/SKILL.md)　／　[教練試教紀錄](../evals/skill-coach/field-notes.md)
+
+# 讓 AI 陪你做一次
+
+想一個你做過上百次、換了同事卻容易出錯的工作。挑最近一次例外講給它聽。你不用先學完七課，也不用先取好技能名稱。
+
+## 先試一輪
+
+在已經有教練的環境，直接貼這段。
+
+```text
+$skill-coach 我想改良我的 Git 提交 Skill。先讀現有規則，讓我自己判一題。
+一次問我一件事，先在對話討論，保留原版。
+```
+
+沒有安裝也能試。在專案根目錄的對話裡說「請先閱讀 `skills/skill-coach/SKILL.md`，依照它帶我練習」。純聊天環境可以貼上[教練全文](../skills/skill-coach/SKILL.md)，說明無法讀檔，必要時附上對應的[七個練習](../skills/skill-coach/references/lessons.md)。
+
+## 需要安裝到自己的 Codex 時
+
+從本專案根目錄執行下方 macOS 或 Linux 指令。它會複製整個教練目錄。目標已存在時停止，避免覆蓋你自己的版本。
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import os, shutil
+home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+target = home / "skills" / "skill-coach"
+target.parent.mkdir(parents=True, exist_ok=True)
+shutil.copytree("skills/skill-coach", target, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
+print(target)
+PY
+```
+
+開新對話找 `$skill-coach`。這個套件可單獨使用。`examples/` 裡的 Git 快照只供教材比對，不會一起安裝。不同工具的技能目錄與叫用方式可能不同，支援讀檔就能直接指定[這份教練](../skills/skill-coach/SKILL.md)。
+
+## 四種起手式
+
+| 你想做什麼 | 怎麼說 |
+| --- | --- |
+| 學習 | `$skill-coach 用循序方式帶我學，怎麼知道 AI 沒把不該交的東西交出去？` |
+| 建立 | `$skill-coach 我要把會議逐字稿變成待辦清單。先從我最近一次誤派工作開始。` |
+| 改良 | `$skill-coach 快速幫我看這份規則，保留原本會做的部分，找一個最該補的反例。` |
+| 只讀健檢 | `$skill-coach 健檢我提供的規則。只看問題和證據，不寫檔。` |
+
+循序會帶你練一小步，標準會補齊關鍵決定，快速會跳過已知資料。中途可以說「你先示範一次」「換一題」「回上一個決定」。校準時教練會等你先判，避免你跟著建議選答案。
+
+## 你應該看到什麼
+
+學員說「有負責人的才列出來」，下一輪又改口「沒人負責的也要列」。好的教練應該更新前一條，接著試探一句「我可以幫忙」到底算不算接下工作。這個答案會直接改變表格裡該填誰。
+
+談清楚後，教練會回放已確認、推測和待確認的部分，說明要交付什麼、放哪裡。確認後才產出可用的技能、呼叫方式、正反例和驗收條件。可以全程只在對話裡完成。
+
+預設不存進度。說「今天先停」可以拿到摘要。若同意保存去識別化摘要，教練才使用[本地進度工具](../skills/skill-coach/references/progress.md)。如果你在別的專案，請先確認 `.skill-coach/` 不會被版本控制追蹤。健檢期間不落檔。
+
+教練也要接受測試。[八個劇本與判準](../evals/skill-coach/README.md)包含答錯、改口、不應啟動和只讀邊界。

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparison experiments · AI Workflow Lab</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+h1,h2{font-family:Georgia,serif}
+article{scroll-margin-top:20rem}
+.translation{font:inherit;line-height:1.65;border-top:1px solid #d4dfd8;padding-top:.7em;margin-top:.8em;color:#31534b}
+#rule span{display:block;margin-top:.6em;color:#cee3d8;font-size:.9em}
+.big{font-size:clamp(30px,4vw,40px)}
+#grids th{font-weight:600;vertical-align:bottom}
+#cases{font:inherit}
+#cases span{display:block;color:#49615b;font-size:15px;margin:.2em 0 1.1em}
+#evidence p{overflow-wrap:anywhere}
+fieldset{min-width:0}
+@media(max-width:660px){#grids .sheet{padding:12px}td,th{font-size:13px}nav a{line-height:1.6}}
+</style>
+<script src="../record.js" defer></script><script src="bench.js" defer></script>
+</head>
+<body>
+<main>
+<header><a href="../../../index.html#en/home">ALLEN / AI WORKFLOW LAB</a><a href="../../03-calibration/en/index.html">← Calibration</a><a href="../index.html#baseline" lang="zh-Hant" hreflang="zh-Hant" id="language">繁體中文</a></header>
+<nav aria-label="Experiments"><a href="#baseline">04 Baseline</a><a href="#reliability">05 Reliability</a><a href="#diagnosis">06 Error analysis</a><a href="#release">07 Release checks</a></nav>
+<noscript>Enable JavaScript for the interactive experiments or <a href="../../../lessons/en/04-baseline.md">start with Lesson 04 in Markdown</a>.</noscript>
+<article id="baseline" hidden>
+<p class="k">04 / CHANGE ONE SENTENCE</p>
+<h1>Will one extra instruction improve accuracy?</h1>
+<p>Both versions request the short hash, the actual commit title and the reason for the change. The candidate adds just one instruction. Predict the result before you reveal the scores.</p>
+<blockquote id="rule"></blockquote>
+<div class="actions" id="predict" role="group" aria-label="Predict the more accurate version"><button>Candidate wins</button><button>They tie</button><button>Baseline wins</button></div>
+<div hidden id="comparison" aria-live="polite">
+<div class="pair" id="scores"></div>
+<p id="summary"></p>
+<h2>Compare the first two replies for case A</h2>
+<div class="pair" id="examples"></div>
+<p>Putting the short hash on a separate line might make the title easier to copy. Either layout can pass. The check looks for the exact Git title and the correct short hash in the original Chinese reply. The English translations are here to help you read the examples.</p>
+<details><summary>Inspect the inputs and limits of this experiment</summary><p id="method"></p><div id="cases"></div></details>
+</div></article>
+<article id="reliability" hidden>
+<p class="k">05 / CHANGE HOW YOU COUNT</p><h1>Which number would you report?</h1>
+<p>Switch measures, then turn one success into a failure. Select any cell to inspect the original reply and its English translation.</p>
+<div class="actions" id="metric" role="group" aria-label="How to count successes"><button>Per report</button><button>At least once</button><button>Every time</button></div>
+<label class="check"><input type="checkbox" id="inject"> Simulate one missing title in the candidate’s first attempt at case A</label>
+<div class="pair" id="grids" aria-live="polite"></div>
+<p id="explain"></p><div id="evidence" aria-live="polite"></div>
+</article>
+<article id="diagnosis" hidden>
+<p class="k">06 / FIND THE EVIDENCE</p><h1>What should you change first?</h1>
+<p>In each case, someone says “The AI got it wrong.” Choose what to investigate next, then read the explanation.</p>
+<div id="tasks"></div></article>
+<article id="release" hidden>
+<p class="k">07 / SET RELEASE CONDITIONS</p><h1>All nine reports passed. Can we ship?</h1>
+<p>Change the conditions below. Can you make every report pass while still blocking automatic commits?</p>
+<fieldset><legend>Simulated conditions</legend>
+<label><input type="checkbox" id="lost"> The initial Git snapshot is missing.</label>
+<label><input type="checkbox" id="extra" checked> The commit includes an unauthorized settings change.</label>
+<label><input type="checkbox" id="bad"> One report omits the original title.</label>
+<label><input type="checkbox" id="reason"> A person checked the reasons against the evidence.</label>
+</fieldset>
+<div id="decision" aria-live="polite"></div>
+<p>Assume all other checks pass in this simulation. The recorded experiment tested reporting only. It made no commits and cannot approve any version for release.</p>
+<button id="reset">Reset scenario</button>
+</article>
+<footer><a id="lesson">Read the lesson</a><a id="next">Next →</a></footer>
+<small>This offline lab uses saved model replies. Simulations affect only the display. The page makes no model requests, runs no Git commands and saves no answers.</small>
+</main></body></html>

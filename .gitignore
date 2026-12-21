@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.skill-coach/
+.skill-coach-en/
+.venv/
+.local-runs/
+.env
+.env.*
+node_modules/
+*.zip

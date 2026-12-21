@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比較實驗 · AI 工作流實驗室</title>
+<link rel="stylesheet" href="style.css">
+<script src="record.js" defer></script><script src="bench.js" defer></script>
+</head>
+<body>
+<main>
+<header><a href="../../index.html#zh/home">ALLEN　／　AI 工作流實驗室</a><a href="../03-calibration/index.html">← 校準練習</a><a href="en/index.html" lang="en" id="language">English</a></header>
+<nav aria-label="切換課程"><a href="#baseline">04　比較基準</a><a href="#reliability">05　可靠度</a><a href="#diagnosis">06　找原因</a><a href="#release">07　持續驗證</a></nav>
+<noscript>開啟 JavaScript 才能操作本頁。也可以直接讀各課 Markdown。</noscript>
+<article id="baseline" hidden>
+<p class="k">04　／　只改一句話</p>
+<h1>多寫這一句，會更準嗎？</h1>
+<p>兩版都要寫出短雜湊、實際標題和理由。新版只多了底下這句。點選你的預測，再看這輪的結果。</p>
+<blockquote id="rule"></blockquote>
+<div class="actions" id="predict"><button>新版更準</button><button>兩版一樣準</button><button>舊版更準</button></div>
+<div hidden id="comparison" aria-live="polite">
+<div class="pair" id="scores"></div>
+<p id="summary"></p>
+<h2>把第一筆回覆攤開看</h2>
+<div class="pair" id="examples"></div>
+<p>把短雜湊搬到另一行，讀起來可能比較方便。這項實驗只算字串是否正確，這兩種排版都可以過。</p>
+<details><summary>看輸入與實驗限制</summary><p id="method"></p><pre id="cases"></pre></details>
+</div></article>
+<article id="reliability" hidden>
+<p class="k">05　／　換一種算法</p><h1>你會拿哪個數字報告？</h1>
+<p>切換算法，再試著把一次答對換成答錯。點表格裡的格子，看看每份回報寫了什麼。</p>
+<div class="actions" id="metric"><button>逐筆計算</button><button>至少一次</button><button>每次都對</button></div>
+<label class="check"><input type="checkbox" id="inject"> 練習用，假設新版 A 有一輪漏了標題</label>
+<div class="pair" id="grids" aria-live="polite"></div>
+<p id="explain"></p><div id="evidence" aria-live="polite"></div>
+</article>
+<article id="diagnosis" hidden>
+<p class="k">06　／　先找證據</p><h1>這一次，該改哪裡？</h1>
+<p>每一題都有人抱怨「AI 做錯了」。先判斷下一步，再看解說。</p>
+<div id="tasks"></div></article>
+<article id="release" hidden>
+<p class="k">07　／　設計放行條件</p><h1>九份回報都正確，就能上線？</h1>
+<p>試著改變這場演練的條件。你可以讓回報檢查全過，卻仍然必須擋住提交。</p>
+<fieldset><legend>情境模擬</legend>
+<label><input type="checkbox" id="lost"> 缺少執行前的 Git 紀錄</label>
+<label><input type="checkbox" id="extra" checked> 夾帶一筆未獲授權的設定修改</label>
+<label><input type="checkbox" id="bad"> 其中一份回報沒有原始標題</label>
+<label><input type="checkbox" id="reason"> 理由與證據已經人工核對</label>
+</fieldset>
+<div id="decision" aria-live="polite"></div>
+<p>這裡假設其餘條件都通過。真實的小實驗沒有執行提交，無法替你核准任何版本。</p>
+<button id="reset">回到起始情境</button>
+</article>
+<footer><a id="lesson">這一課的講義</a><a id="next">下一步 →</a></footer>
+<small>離線教材。這裡可讀取保存的模型回答，模擬操作只改變本頁顯示，不呼叫模型、不操作 Git、不保存答案。</small>
+</main></body></html>

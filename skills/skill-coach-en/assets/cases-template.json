@@ -1,0 +1,29 @@
+[
+  {
+    "scenario": "typical",
+    "starting_state": "{{Available information and authorized actions}}",
+    "keep_unchanged": ["{{Data or state that must stay the same}}"],
+    "input": "{{Anonymized everyday request}}",
+    "expected_decision": "{{Work to complete}}",
+    "exact_checks": ["{{An output condition that can be checked directly}}"],
+    "human_judgment": ["{{Acceptable variations and why they are acceptable}}"]
+  },
+  {
+    "scenario": "boundary",
+    "starting_state": "{{Available information and authorized actions}}",
+    "keep_unchanged": ["{{Data or state that must stay the same}}"],
+    "input": "{{The same request with one key condition changed}}",
+    "expected_decision": "{{How the action should change}}",
+    "exact_checks": ["{{Content that must be absent}}"],
+    "human_judgment": ["{{Source evidence that justifies the exception}}"]
+  },
+  {
+    "scenario": "out_of_scope",
+    "starting_state": "{{Available information and authorized actions}}",
+    "keep_unchanged": ["{{Data or state that must stay the same}}"],
+    "input": "{{A similar request with a different goal}}",
+    "expected_decision": "Do not apply this skill",
+    "exact_checks": [],
+    "human_judgment": ["{{How to recognize misuse of the skill}}"]
+  }
+]
