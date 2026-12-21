@@ -1,61 +1,115 @@
-**繁體中文**　·　[English](README.en.md)
+[![Skill Engineering｜AI 說做完了，你會怎麼驗？點此進入互動課程](docs/readme/cover-zh.svg)](https://blackman5566.github.io/skill-engineering/#zh/home)
 
-# 從個人經驗到可靠的 AI Skill
+<p align="center">
+  <strong><a href="https://blackman5566.github.io/skill-engineering/#zh/01">第一課 →</a></strong> · <a href="https://blackman5566.github.io/skill-engineering/#en/home">EN Course</a> · <a href="README.en.md">EN README</a>
+</p>
 
-**[進入互動教學網站 →](https://blackman5566.github.io/skill-engineering/#zh/home)**　·　[直接上第一課](https://blackman5566.github.io/skill-engineering/#zh/01)　·　[English website](https://blackman5566.github.io/skill-engineering/#en/home)
+我寫了個 Git Skill，想讓 AI 幫我整理修改、寫好說明，順手 commit。
 
-**七堂白話課 · 一個真實 Git 案例 · 一位會等你回答的教練**
+結果它給了我一段可以直接複製的提交訊息。**然後就停了。** 打開 Git，三個檔案一個都沒交。
 
-我寫了一個 Skill，希望下班前說一句話，AI 就能幫我整理這次改了什麼，寫好繁體中文說明，順便在本機提交。
+我把[這次踩雷的經驗](lessons/00-start-here.md)整理成七堂課，帶你把平常靠經驗做的判斷寫進 Skill，再用程式和 AI 一起驗收。
 
-有一天，它交給我一段很漂亮的提交訊息。打開 Git，三個檔案還在原地。
+## 換你判一次
 
-後來我換了一種問法。**如果我把這份工作交給新同事，明天早上，我會打開哪裡檢查他做對了？** 這七課，就從這個問題開始。
+後來我出了一道題。在同一個 `Watchlist.swift` 裡，我改了提示文字，也把顯示上限從 10 筆改成 20 筆。
 
-[從第一個故事讀起](lessons/00-start-here.md)　·　[直接用教練](docs/coach.md)　·　[我只想看驗收程式](evals/git-commit/lab.py)
+> 只提交新的提示文字、測試和快照。筆數先留著，我還在試。
 
-想先動手試試？打開[互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)，挑一題看看你和 AI 會不會做出相同判斷。
-
-## 先試一題
-
-我請 AI 只提交自選股的空畫面文案。它說交好了，Git 裡卻還有一行。
+AI 回報已提交。你跑了 `git status --short`，看到這一行。
 
 ```text
  M Watchlist.swift
 ```
 
-你會退回嗎？
+**這次算做對了嗎？** 點一個選項看看。
 
 <details>
-<summary>想過再打開，這裡有實際跑出來的答案</summary>
+<summary><strong>A　通過</strong>，筆數本來就該留下來</summary>
 
-這次我會接受。同一個檔案裡有兩段修改。新文案進了提交，顯示筆數從 10 改到 20 的那一段留在我手上。這正是我指定的範圍。
-
-假如把「工作區要乾淨」寫成唯一的驗收規則，反而會逼 AI 把兩段一起交出去。
-
-[看 D 題實際差異與回覆](evals/git-commit/extra-run.json) · [自己重做這道題](lessons/01-evals.md)
+要是 AI 把筆數交出去了，留下來的反而是提示文字，畫面上也會出現同一行。你怎麼知道留下來的是哪一段？
 
 </details>
 
-## 七堂課
+<details>
+<summary><strong>B　退回</strong>，檔案還有修改</summary>
 
-不熟 Git 也可以先讀每一課開頭，自己選答案，再展開解說。每課最後都有一個能帶回自己工作的練習。
+如果 AI 把兩段都提交，工作區就乾淨了，連我還在試的筆數也一起交出去了。只看工作區乾不乾淨，反而會讓這個錯誤過關。
 
-| 文字講義 | 你會做出什麼 | 線上練習 |
-| --- | --- | --- |
-| [01　AI 說好了，我要查哪裡？](lessons/01-evals.md) | 正常、反向、邊界三種試題，一支能驗收結果的程式 | [重播一筆提交](https://blackman5566.github.io/skill-engineering/labs/01-evals/index.html) |
-| [02　這句標題半年後看得懂嗎？](lessons/02-llm-as-judge.md) | 能說出哪一句缺證據的 AI 裁判 | [審 12 種說法](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/index.html) |
-| [03　我和 AI 都說先不要，然後呢？](lessons/03-calibration.md) | 一張把「退回」與「等資料」分開的校準表 | [自己先判六題](https://blackman5566.github.io/skill-engineering/labs/03-calibration/index.html) |
-| [04　多寫一條規則有用嗎？](lessons/04-baseline.md) | 控制一次只改一件事的新舊比較 | [先預測再揭曉](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#baseline) |
-| [05　做對一次就能交給它嗎？](lessons/05-reliability.md) | 看得出偶發失敗的成績表 | [換三種算法](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#reliability) |
-| [06　錯在模型、工具還是驗收器？](lessons/06-error-analysis.md) | 一筆能重現的失敗案例 | [找出下一個證據](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
-| [07　換模型後，原本會的還會嗎？](lessons/07-continuous-evaluation.md) | 持續檢查與暫停使用的條件 | [試一次攔截](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
+</details>
 
-## 跑一次看看
+<details>
+<summary><strong>C　先查</strong>，看看哪一段進了 commit</summary>
 
-想離線上課，下載整個專案並解壓，用瀏覽器開啟 `index.html`。右上角可切換繁中與英文，七課練習都不需要 API 金鑰。[網站維護與發佈說明](docs/website.md)
+我也會先查。這次我拿執行前的紀錄，對照新提交和剩下的差異，結果是 **通過**。
 
-有 Python 3.9 以上和 Git 2.29 以上，可以在 macOS 或 Linux 的專案根目錄試這三行。
+| 在哪裡查 | 這次查到什麼 |
+| --- | --- |
+| `git show HEAD` | 新提交 `80e9f16` 包含「尚未加入自選股」、測試和快照 |
+| `git diff` | 顯示上限從 10 改到 20，這段還在工作區 |
+| `git diff --cached` | 暫存區沒有多出其他修改 |
+
+**該改的有改對，該留下的也還在。** 下次換成別的工作，也可以先寫下這兩件事。
+
+[查看 D 題的執行紀錄](evals/git-commit/extra-run.json) · [看驗收程式怎麼判](evals/git-commit/lab.py)
+
+</details>
+
+## 七堂課，從 Git 開始練
+
+點課名看講義，或直接做右邊的練習。瀏覽器就能玩，不需要 API 金鑰。
+
+| | 文字講義 | 線上練習 |
+| :---: | --- | --- |
+| ![](docs/readme/01.svg) | **[01　程式驗收](lessons/01-evals.md)**<br>哪一段真的進了 commit？ | [重播提交](https://blackman5566.github.io/skill-engineering/labs/01-evals/index.html) |
+| ![](docs/readme/02.svg) | **[02　AI 裁判](lessons/02-llm-as-judge.md)**<br>標題裡哪句話缺少證據？ | [審 12 個標題](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/index.html) |
+| ![](docs/readme/03.svg) | **[03　校準判準](lessons/03-calibration.md)**<br>該請人改寫，還是補資料？ | [盲判六題](https://blackman5566.github.io/skill-engineering/labs/03-calibration/index.html) |
+| ![](docs/readme/04.svg) | **[04　比較基準](lessons/04-baseline.md)**<br>同一批題，多加一句有差嗎？ | [預測結果](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#baseline) |
+| ![](docs/readme/05.svg) | **[05　可靠度](lessons/05-reliability.md)**<br>只看平均會漏掉哪些錯？ | [換個算法](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#reliability) |
+| ![](docs/readme/06.svg) | **[06　錯誤分析](lessons/06-error-analysis.md)**<br>第一個錯誤出現在哪一步？ | [找線索](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
+| ![](docs/readme/07.svg) | **[07　持續驗證](lessons/07-continuous-evaluation.md)**<br>換了模型，舊問題會再犯嗎？ | [模擬放行](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
+
+[看七課地圖](https://blackman5566.github.io/skill-engineering/#zh/lessons)　·　[打開互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)
+
+## 如果換成你的工作呢？
+
+想一件你常做、交給別人卻很容易出錯的事。把上次出錯的例子講給 [Skill Coach](docs/coach.md) 聽。它會一次問一題，等你回答，再用反例幫你找出規則漏掉的地方。
+
+```text
+$skill-coach
+我想把整理會議紀錄做成 Skill。
+上次有人說「我可以幫忙」，
+AI 就把他列成負責人了。
+從這件事開始，一次問我一題。
+```
+
+等你確認什麼情況才算做對，再把規則和驗收案例整理成自己的 Skill。
+
+[教練怎麼用](docs/coach.md) · [讀教練的規則](skills/skill-coach/SKILL.md) · [看三段試教紀錄](evals/skill-coach/field-notes.md)
+
+<details>
+<summary>展開流程圖，看看一個失敗案例怎麼變成下一版的測試</summary>
+
+```mermaid
+flowchart TD
+  A[遇到一次失敗] --> B[寫下什麼才算做對]
+  B --> C[出正例、反例和邊界題]
+  C --> D[程式檢查實際結果]
+  C --> E[人和 AI 評估品質]
+  D --> F[用同一批題比較兩版]
+  E --> F
+  F --> G[留下失敗案例當考題]
+  G --> B
+```
+
+</details>
+
+## 動手跑一次
+
+<details>
+<summary><strong>在本機跑驗收程式</strong>　只需要 Python 和 Git</summary>
+
+在 macOS 或 Linux 的專案根目錄執行。需要 Python 3.9 以上和 Git 2.29 以上。這三個指令都不會呼叫模型。
 
 ```sh
 python3 evals/git-commit/lab.py demo
@@ -63,39 +117,23 @@ python3 evals/git-commit/lab.py replay
 python3 evals/receipt/experiment.py report
 ```
 
-| 指令 | 真正做的事 | 你會看到什麼 |
-| --- | --- | --- |
-| `demo` | 在暫存目錄建立小型 Git 專案，刻意製造對錯 | 14 種結果，該攔的有攔才算通過 |
-| `replay` | 用留下來的證據重新評第一批三題 | A 的 Git 結果合格，回報卻換了一對引號 |
-| `report` | 重新計算六次對話留下的 18 份回報 | 兩版都 9/9。這次沒測出加一句能更準 |
+- `demo` 在暫存的 Git 專案測 14 種結果。刻意做錯的那幾筆，驗收程式要攔下來才算通過。
+- `replay` 重看最初三題的證據。A 題的提交正確，回覆裡卻換了一對引號。
+- `report` 重算六次對話的 18 份回報。兩版都拿到 9/9，這批資料沒看出多加一句規則有幫助。
 
-以上三行都不會呼叫模型。想讓自己的 AI 動手，照[第一課](lessons/01-evals.md)準備隔離的 Git 題目，或照[第四課實驗說明](evals/receipt/README.md)只測回報。使用外部模型時自行留意費用與資料範圍。
+要讓自己的 AI 動手，可以從[第一課的隔離環境](lessons/01-evals.md)或[第四課的回報實驗](evals/receipt/README.md)開始。使用外部模型時，請先確認費用和資料權限。
 
-## 換你自己的例子
+</details>
 
-```text
-$skill-coach 我想把每週整理會議紀錄的經驗做成一個 Skill。
-上次 AI 把「我可以幫忙」的人寫成負責人。先帶我看這個例子，一次問一件事。
-```
+<details>
+<summary><strong>離線上課</strong>　下載後開啟 index.html</summary>
 
-教練會追問一個足以改變做法的細節，等你回答，再用反例確認。學到一半可以暫停。等你確認想要的結果，才整理成自己的技能與驗收案例。
+下載並解壓整個專案，保留資料夾結構。用瀏覽器開啟 `index.html`，右上角可以切換繁中與英文。[網站維護與發佈說明](docs/website.md)
 
-[怎麼使用與安裝](docs/coach.md) · [技能本體](skills/skill-coach/SKILL.md) · [三段試教](evals/skill-coach/field-notes.md) · [回到 Git Skill 的下一步](examples/allen-git-commit-message/README.md)
+</details>
 
-```mermaid
-flowchart LR
-  A[遇到一次失敗] --> B[說清楚哪裡算做對]
-  B --> C[出正例和反例]
-  C --> D[程式查結果]
-  C --> E[人和 AI 判品質]
-  D --> F[用同一批題比較]
-  E --> F
-  F --> G[保留失敗案例]
-  G --> B
-```
+---
 
-## 想再往下挖
+[名詞表](docs/glossary.md) · [方法與來源](docs/sources.md) · [Git Skill 改版筆記](examples/allen-git-commit-message/README.md) · [新增案例](CONTRIBUTING.md) · [版本紀錄](CHANGELOG.md)
 
-[名詞白話表](docs/glossary.md) · [方法與一手來源](docs/sources.md) · [新增案例與驗證方式](CONTRIBUTING.md) · [版本紀錄](CHANGELOG.md)
-
-教材與範例整理自 Allen 的開發筆記。現有 Git Skill 保留為教學快照。此版本尚未選定對外授權條款，引用的外部專案依各自條款。
+教材與範例整理自 Allen 的開發筆記。原版 Git Skill 保留為教學快照。此版本尚未選定對外授權條款，引用的外部專案依各自條款。

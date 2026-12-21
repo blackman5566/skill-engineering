@@ -1,61 +1,116 @@
-[繁體中文](README.md) · **English**
+[![Skill Engineering · AI says it’s done. How do you know? Open the interactive course](docs/readme/cover-en.svg)](https://blackman5566.github.io/skill-engineering/#en/home)
 
-# From personal experience to a reliable AI skill
+<p align="center">
+  <strong><a href="https://blackman5566.github.io/skill-engineering/#en/01">Lesson 1 →</a></strong> · <a href="https://blackman5566.github.io/skill-engineering/#zh/home">繁中課程</a> · <a href="README.md">中文說明</a>
+</p>
 
-**[Open the interactive course →](https://blackman5566.github.io/skill-engineering/#en/home)** · [Start lesson 1](https://blackman5566.github.io/skill-engineering/#en/01) · [繁中教學網站](https://blackman5566.github.io/skill-engineering/#zh/home)
+I wrote a Git skill to review my changes, write a commit message in Traditional Chinese and make the commit.
 
-**Seven lessons, one real Git workflow, and a coach that waits for your answer.**
+It gave me a message I could copy and paste. **Then it stopped.** I opened Git. All three files were still waiting.
 
-I wrote a skill to take care of the end of my workday. With a single request, I wanted the agent to review my changes, explain them in Traditional Chinese and commit them locally.
+These seven lessons start with [that missing commit](lessons/en/00-start-here.md). You’ll turn your judgment into rules for a skill, then use code and AI to check its work.
 
-One day it handed me a beautifully written commit message. I opened Git. All three files were still waiting.
+## Would you accept this commit?
 
-That changed the question I ask when designing a skill. **If I handed this task to a new teammate, where would I look tomorrow morning to check their work?**
+Here’s a test I wrote later. I changed the empty-state message in `Watchlist.swift` and raised the display limit from 10 to 20 in the same file. I gave the agent one instruction.
 
-[Read the opening story](lessons/en/00-start-here.md) · [Try the English coach](docs/en/coach.md) · [Inspect the grader](evals/git-commit/lab.py)
+> Commit the new message, tests and snapshot. Leave the limit change alone. I’m still trying it out.
 
-Want to try a question first? Open the [interactive notebook](https://blackman5566.github.io/skill-engineering/labs/notebook/en/) and see where you and the AI disagree.
-
-## Your first decision
-
-I asked the agent to commit only a wording change on the watchlist. It reported success. Git still showed this line.
+The agent says it committed the change. You run `git status --short` and see one line.
 
 ```text
  M Watchlist.swift
 ```
 
-Would you reject the work?
+**What’s your call?** Open an answer to check your reasoning.
 
 <details>
-<summary>Decide first, then check what actually happened</summary>
+<summary><strong>A　Accept.</strong> The limit change should still be there.</summary>
 
-I'd accept it. There were two edits in the same file. The new wording went into the commit. A separate change to the display limit from 10 to 20 stayed in my working tree. That's exactly what I asked for.
-
-A grader that insists on a clean working tree would reward the agent for including both edits.
-
-[Inspect the real diff and reply for Case D](evals/git-commit/extra-run.json) · [Try the exercise](lessons/en/01-evals.md)
+Good catch. But suppose the agent committed the limit change and left the new wording behind. Git would show exactly the same line. You still need to find out which edit remains.
 
 </details>
 
-## Seven lessons
+<details>
+<summary><strong>B　Reject.</strong> The file still has changes.</summary>
 
-New to Git? Read each opening scenario and make a choice before revealing the answer. Each lesson ends with an exercise you can adapt to another job.
+If the agent committed both edits, the working tree would be clean. The experimental limit would also be in the commit. A test that rewards a clean working tree would pass that mistake.
 
-| Reading | What you'll make | Online lab |
-| --- | --- | --- |
-| [01 · Where do I look when the agent says it's done?](lessons/en/01-evals.md) | Positive, negative and edge cases plus a code grader | [Replay a commit](https://blackman5566.github.io/skill-engineering/labs/01-evals/en/index.html) |
-| [02 · Will this title make sense in six months?](lessons/en/02-llm-as-judge.md) | An AI judge that identifies unsupported claims | [Review 12 candidates](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/en/index.html) |
-| [03 · We both said “hold on.” Now what?](lessons/en/03-calibration.md) | A calibration table separating revision from missing evidence | [Make six blind calls](https://blackman5566.github.io/skill-engineering/labs/03-calibration/en/index.html) |
-| [04 · Did my extra rule help?](lessons/en/04-baseline.md) | A comparison that changes one thing | [Predict the result](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#baseline) |
-| [05 · It worked once. Can I rely on it?](lessons/en/05-reliability.md) | A report that exposes intermittent failures | [Try three metrics](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#reliability) |
-| [06 · Where did the failure start?](lessons/en/06-error-analysis.md) | A reproducible failure and a hypothesis | [Find the next piece of evidence](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#diagnosis) |
-| [07 · Will it still work after an update?](lessons/en/07-continuous-evaluation.md) | Repeatable checks and rules for stopping a release | [Stop a simulated release](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#release) |
+</details>
 
-## Try the tools
+<details>
+<summary><strong>C　Check.</strong> Which edit actually went into the commit?</summary>
 
-To study offline, download and extract the whole repository, then open `index.en.html` in your browser. You can switch languages in the top right. All seven labs work without an API key. [Maintain and publish the site](docs/en/website.md)
+That’s what I’d check too. Compare the starting state with the new commit and the changes left over. In this case, **I’d accept**.
 
-Use Python 3.9+ and Git 2.29+ on macOS or Linux. Run these from the project root. The English interface leaves the original evidence, model prompts, hashes and JSON intact. The labs include English explanations of the Chinese examples.
+| Check | Evidence |
+| --- | --- |
+| `git show HEAD` | The new commit `80e9f16` contains the new wording, tests and snapshot. |
+| `git diff` | The change from 10 to 20 is still in the working tree. |
+| `git diff --cached` | Nothing else is staged. |
+
+For your next task, write down both sides of the decision. **What must change? What must stay as it was?**
+
+[Inspect the record for Case D](evals/git-commit/extra-run.json) · [Read the grader](evals/git-commit/lab.py)
+
+</details>
+
+## Seven lessons, one Git skill
+
+Open a lesson to read it, or jump straight into a lab. You only need a browser. No API key required.
+
+| | Reading | Online lab |
+| :---: | --- | --- |
+| ![](docs/readme/01.svg) | **[01 · Code graders](lessons/en/01-evals.md)**<br>How can you prove what got committed? | [Replay a commit](https://blackman5566.github.io/skill-engineering/labs/01-evals/en/index.html) |
+| ![](docs/readme/02.svg) | **[02 · AI judges](lessons/en/02-llm-as-judge.md)**<br>Which claims can the diff support? | [Review 12 titles](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/en/index.html) |
+| ![](docs/readme/03.svg) | **[03 · Calibration](lessons/en/03-calibration.md)**<br>Should the author rewrite or gather evidence? | [Judge 6 cases](https://blackman5566.github.io/skill-engineering/labs/03-calibration/en/index.html) |
+| ![](docs/readme/04.svg) | **[04 · Baselines](lessons/en/04-baseline.md)**<br>Does the extra rule help on the same cases? | [Predict the result](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#baseline) |
+| ![](docs/readme/05.svg) | **[05 · Reliability](lessons/en/05-reliability.md)**<br>What does the average hide? | [Try 3 metrics](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#reliability) |
+| ![](docs/readme/06.svg) | **[06 · Error analysis](lessons/en/06-error-analysis.md)**<br>Where did the first mistake happen? | [Trace a failure](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#diagnosis) |
+| ![](docs/readme/07.svg) | **[07 · Continuous evaluation](lessons/en/07-continuous-evaluation.md)**<br>Would the next model repeat that mistake? | [Test a release](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#release) |
+
+[Course map](https://blackman5566.github.io/skill-engineering/#en/lessons) · [Interactive notebook](https://blackman5566.github.io/skill-engineering/labs/notebook/en/)
+
+## Bring a case from your work
+
+Think of a task you know by heart that a new teammate could easily get wrong. Tell [Skill Coach](docs/en/coach.md) about the last time it went wrong. It asks one question, waits for your answer, then tries a counterexample.
+
+```text
+$skill-coach-en
+Help me build a meeting notes
+skill. Last time someone said
+“I can help,” the agent made
+them the task owner.
+Ask one question at a time.
+```
+
+Once you agree on what a good result looks like, the coach helps you write the skill and its acceptance tests.
+
+[Use the coach](docs/en/coach.md) · [Read its instructions](skills/skill-coach-en/SKILL.md) · [See three trial conversations](evals/skill-coach/field-notes.en.md)
+
+<details>
+<summary>See how a failure becomes a test for the next version</summary>
+
+```mermaid
+flowchart TD
+  A[Find a failure] --> B[Define success]
+  B --> C[Write positive, negative and edge cases]
+  C --> D[Check outcomes with code]
+  C --> E[Judge quality with people and AI]
+  D --> F[Compare versions on the same cases]
+  E --> F
+  F --> G[Keep failures as test cases]
+  G --> B
+```
+
+</details>
+
+## Run it locally
+
+<details>
+<summary><strong>Run the graders</strong> with Python and Git</summary>
+
+Use Python 3.9+ and Git 2.29+ on macOS or Linux. Run these in the project root. None of them calls a model. The English interface keeps the original prompts, hashes and evidence intact.
 
 ```sh
 python3 en.py evals/git-commit/lab.py demo
@@ -63,38 +118,23 @@ python3 en.py evals/git-commit/lab.py replay
 python3 en.py evals/receipt/experiment.py report
 ```
 
-| Command | What runs | What to expect |
-| --- | --- | --- |
-| `demo` | Deliberately correct and incorrect outcomes in disposable local repositories | 14 scripted outcomes. Catching a bad commit counts as success for the grader. |
-| `replay` | Recheck the evidence still available for three saved cases | Case A has the right Git state, but one pair of quotation marks changed in the reply. |
-| `report` | Calculate results from 18 reports across six chats | Both versions scored 9/9 on title and hash. This batch showed no improvement. |
+- `demo` tests 14 scripted outcomes in temporary Git repositories. The grader should catch the deliberately bad commits.
+- `replay` checks the first three saved cases. Case A has the right Git state, but the reply changed a pair of quotation marks.
+- `report` scores 18 reports across six chats. Both versions scored 9/9. This sample showed no improvement from the extra rule.
 
-These commands make no model calls and require no API key. To run your own agent, start with [the isolated Git exercise](lessons/en/01-evals.md) or the [reporting experiment](evals/receipt/README.en.md). Check the costs and data permissions of any model you choose.
+To try your own agent, start with [the isolated Git exercise](lessons/en/01-evals.md) or [the reporting experiment](evals/receipt/README.en.md). Check the costs and data permissions of any external model you choose.
 
-## Bring a case from your work
+</details>
 
-```text
-$skill-coach-en Help me turn my weekly meeting notes process into a skill.
-Last time, the agent made the person who said “I can help” the owner.
-Start with that example and ask one question at a time.
-```
+<details>
+<summary><strong>Study offline</strong> with just a browser</summary>
 
-The coach asks for one detail that could change the decision, waits for your answer, then tests the boundary with a counterexample. You can pause. Once you've agreed on the behavior, the coach helps produce your own skill and acceptance cases.
+Extract the whole project and open `index.en.html`. Keep the folder structure intact. Switch languages in the top right. [Maintain and publish the website](docs/en/website.md)
 
-[Installation and use](docs/en/coach.md) · [English skill](skills/skill-coach-en/SKILL.md) · [Three trial conversations](evals/skill-coach/field-notes.en.md) · [The next Git design decision](examples/allen-git-commit-message/README.en.md)
+</details>
 
-```mermaid
-flowchart LR
-  A[See a failure] --> B[Define success]
-  B --> C[Create examples and counterexamples]
-  C --> D[Check state with code]
-  C --> E[Review quality with people and AI]
-  D --> F[Compare on the same cases]
-  E --> F
-  F --> G[Keep the failures]
-  G --> B
-```
+---
 
-[Glossary](docs/en/glossary.md) · [Methods and sources](docs/en/sources.md) · [Add a case](CONTRIBUTING.en.md) · [Changes](CHANGELOG.en.md)
+[Glossary](docs/en/glossary.md) · [Methods and sources](docs/en/sources.md) · [Git skill redesign](examples/allen-git-commit-message/README.en.md) · [Add a case](CONTRIBUTING.en.md) · [Changes](CHANGELOG.en.md)
 
-Based on Allen's development notes. The original Git skill is preserved as a teaching snapshot. The author has not selected a distribution license. External projects retain their own terms.
+Based on Allen’s development notes. The original Git skill is preserved as a teaching snapshot. The author has not selected a distribution license. External projects retain their own terms.
