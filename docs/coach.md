@@ -54,4 +54,30 @@ PY
 
 預設不存進度。說「今天先停」可以拿到摘要。若同意保存去識別化摘要，教練才使用[本地進度工具](../skills/skill-coach/references/progress.md)。如果你在別的專案，請先確認 `.skill-coach/` 不會被版本控制追蹤。健檢期間不落檔。
 
-教練也要接受測試。[八個劇本與判準](../evals/skill-coach/README.md)包含答錯、改口、不應啟動和只讀邊界。
+## 試一次只讀健檢
+
+想在舊版教練旁邊試新版？在專案根目錄開新對話，貼上這段，不用覆蓋安裝。
+
+```text
+請讀 skills/skill-coach/SKILL.md 與同套件的 references/review.md。
+只讀健檢以下完整規則，不寫檔。
+「把會議決議整理成三欄表。沒人接手就填待指派。交付前只檢查欄數。」
+給我一列違規卻能通過原本檢查的資料。
+```
+
+<details>
+<summary>一列資料可以看出什麼？</summary>
+
+假設原文明說「決議整理照片，尚未分工」。輸出「整理照片、小林、未定」有三欄，卻多了一個負責人。你可以把漏掉的檢查寫進[技能範本](../skills/skill-coach/assets/skill-template.md)，並在[驗收案例](../skills/skill-coach/assets/cases-template.json)沿用同一個編號。
+
+| 規則 | 看什麼證據 | 怎樣算過 | 缺證據怎麼辦 |
+| --- | --- | --- | --- |
+| R2 沒人接手 | 會議原文及照片那一列 | 確認沒人接手時，負責人必須是「待指派」 | 缺原文先請人補，暫不判定 |
+
+程式可以查 R2 有沒有對應的檢查，也能比對這一題的欄位。換一份紀錄，原話只有「我應該可以幫忙」，是否已經接手就得回到團隊的判準。
+
+</details>
+
+想練[檢查規則](../lessons/08-skill-consistency.md)，請教練帶你做延伸一。想練[多個技能的分工](../lessons/09-skill-collaboration.md)，請它帶你做延伸二。兩個練習都在教練套件裡。純聊天可附上[健檢清單](../skills/skill-coach/references/review.md)和[練習](../skills/skill-coach/references/lessons.md)。
+
+只給一份技能時，教練不會另外翻找其他技能。給兩份描述可以找出重疊風險，實際啟動了誰還要看操作紀錄。教練也要接受測試。[十一個劇本與判準](../evals/skill-coach/README.md)包含答錯、改口、不應啟動、只讀邊界、漏驗與誤報。

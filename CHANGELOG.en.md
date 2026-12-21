@@ -2,7 +2,13 @@
 
 # Changes
 
-## First edition, unpublished
+## Unreleased
+
+- Added two optional workshops. [Check the rules](lessons/en/08-skill-consistency.md) follows two edits in a single file. [Choose a skill](lessons/en/09-skill-collaboration.md) covers requests that neither skill should take. Both include bilingual activities. The progress tracker still counts the seven core lessons.
+- [Skill Coach](docs/en/coach.md) now pairs rules with evidence in a read-only review and two extra exercises. Three new scenarios test missing checks, overlapping scope and false alarms.
+- Collected sources for Lessons 4–7, added text alternatives to README illustrations and reduced the lesson tables to two columns.
+
+## First edition
 
 - Expanded three sets of development notes into seven lessons. Preserved the original Git skill and first observations. Added isolated trials for Case D, mixed changes in one file, and Case E, no changes.
 - Added offline labs for Git grading, commit review, six blind decisions and a controlled comparison. Kept historical and provisional rubrics separate.

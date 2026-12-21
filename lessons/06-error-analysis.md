@@ -62,6 +62,11 @@ python3 evals/receipt/experiment.py challenge
 
 **下次只要記五行**　看到了什麼、希望看到什麼、還缺哪一份證據、最小修改、哪一題可以推翻我的猜測。
 
-[Hamel Husain 與 Shreya Shankar 的實務問答](https://hamel.dev/blog/posts/evals-faq/)適合延伸閱讀，特別是如何從具體錯誤整理分類。
+## 來源與延伸閱讀
+
+把[首次試跑的 A 題](../evals/git-commit/first-run.json)和[回報實驗](../evals/receipt/README.md)放在一起讀。哪一份能證明 Git 真的有新增提交？
+
+- [Hamel Husain 與 Shreya Shankar 的實務問答](https://hamel.dev/blog/posts/evals-faq/)談如何從具體錯誤整理分類。
+- 選讀[延伸一](08-skill-consistency.md)。如果 AI 照著範例做就會出錯，你會先改哪一句？
 
 [下一課，把這次學到的留下來 →](07-continuous-evaluation.md)

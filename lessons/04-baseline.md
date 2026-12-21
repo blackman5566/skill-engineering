@@ -77,6 +77,11 @@ python3 evals/receipt/experiment.py report
 
 **帶走一張便條**　這次只改＿＿。兩版都用＿＿當輸入。我要比較＿＿。即使分數變好，仍不能推論＿＿。
 
-[OpenAI 的 Skills 評測實例](https://developers.openai.com/blog/eval-skills)示範從小題庫和可觀察行為開始。這裡的三題、三輪與門檻是本課選的練習規模。
+## 來源與延伸閱讀
+
+從 [A 題的原始回報](../evals/git-commit/first-run.json)追到[比較用的題本](../evals/receipt/protocol.json)，看看哪些字是從 Git 讀回來的、哪一句是後來才加的。
+
+- [OpenAI 的 Skills 評測實例](https://developers.openai.com/blog/eval-skills)示範從小題庫和可觀察行為開始。這裡的三題、三輪與門檻是本課選的練習規模。
+- [兩版的完整回答](../evals/receipt/runs.json)與[實驗限制](../evals/receipt/README.md)
 
 [下一課，同一題再跑兩遍 →](05-reliability.md)

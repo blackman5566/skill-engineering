@@ -25,6 +25,17 @@ const units = {
     ["Continuous evaluation","Will the next model keep getting it right?","Turn a real failure into a check for the next release."]
   ]
 };
+// Optional workshops have inline challenges, not standalone lab directories.
+const extras = {
+  "08": {
+    zh:["延伸一","檢查規則","哪些錯誤會被你的檢查清單放過？","試著改一份驗收清單，看看五筆 Git 紀錄會怎麼判。"],
+    en:["Extra 1","Check the rules","What slips through your checklist?","Change the checks and see which of five Git results get through."]
+  },
+  "09": {
+    zh:["延伸二","分清職責","同一張設計圖，該叫哪個 Skill？","換一句要求，決定要做預覽、修改 App，還是兩個都不用。"],
+    en:["Extra 2","Choose a skill","One design, two skills. Who takes the job?","Change the request. Should the agent make a preview, edit the app or do neither?"]
+  }
+};
 const fmt=n=>String(n).padStart(2,"0");
 const addr=(lang,page)=>"#"+lang+"/"+page;
 const lab=(lang,n)=>"labs/"+slugs[n]+"/"+(lang==="en"?"en/":"")+"index.html"+(n>=4?"#"+sections[n-4]:"");
@@ -62,6 +73,16 @@ function judge(){
  t("工作區如果完全乾淨，得回頭查筆數是不是也被交出去，或是被丟掉了。再選一次。","A clean tree could mean the limit was committed or discarded. Which edit should you still see?");
  answer.reveal=true;
 }
+function electiveLinks(sidebar=false){
+ return Object.entries(extras).map(([id,labels])=>{
+  const [tag,label,title,description]=labels[lang];
+  if(sidebar)return `<a class="extra-link ${id===page?"on":""}" ${id===page?'aria-current="page"':""} href="${dest(id)}"><span class="num">${tag}</span>${label}</a>`;
+  return `<a class="workshop" href="${dest(id)}">
+    ${chapterArt(id)}
+    <span><span class="tag">${tag}　/　${label}</span><strong>${title}</strong>
+    <small>${description}</small></span>${arrow}</a>`;
+ }).join("");
+}
 function listing(practice=false, warmup=false){
  return `<div class="topline"><h2>${practice?t("離線實驗室","Hands-on labs"):t("七堂課","Seven lessons")}</h2><a class="mini" href="labs/notebook/${t("","en/")}index.html">${t("速查筆記","Quick reference")} ↗</a></div>
  <div class="${warmup?"shelf":"catalog"}"><div class="lesson-list">
@@ -69,6 +90,9 @@ function listing(practice=false, warmup=false){
  ${units[lang].slice(1).map(([label,title,desc],i)=>`<div class="row"><a href="${practice?lab(lang,i+1):dest(fmt(i+1))}">${chapterArt(i+1)}<span class="listed"><span class="chapter-name"><span class="num">${fmt(i+1)}</span> ${label} <span data-badge="${i+1}"></span></span>
  <span>${title}</span>${warmup?"":"<small>"+desc+"</small>"}</span></a><a class="mini" href="${lab(lang,i+1)}">${t("練習","Lab")} ↗</a></div>`).join("")}
  </div>${warmup?card():""}</div>
+ <section class="optional" aria-labelledby="optional-title">
+ <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("自由選讀，不影響七堂主課的進度。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
+ <div class="workshops">${electiveLinks()}</div></section>
  <section class="join"><div><h3>${t("輪到你的工作了","Bring a problem from your work")}</h3>
  <p>${t("從一次沒做對的經驗開始，讓教練陪你問出驗收標準。","Tell the coach about a failure. Work out how to catch it next time.")}</p></div><a class="btn" href="${dest("coach")}">${t("認識教練","Meet the coach")} ${arrow}</a></section>`;
 }
@@ -102,20 +126,24 @@ function home(){
 function read(){
  const num=Number(page);
  const unit=units[lang][num];
+ const workshop=extras[page]?.[lang];
  const data=info[lang+"/"+page];
  const back=Number.isInteger(num)&&num>0?fmt(num-1):"lessons";
- const next=unit&&num<7?fmt(num+1):page==="coach"?"redesign":"coach";
+ const next=unit&&num<7?fmt(num+1):page==="08"?"09":page==="coach"?"redesign":"coach";
+ const backLabel=back==="lessons"?t("課程","Lessons"):page==="08"?t("第七課","Lesson 7"):page==="09"?extras["08"][lang][0]:t("上一課","Previous");
+ const nextLabel=next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):next==="09"?extras["09"][lang][0]:t("下一課","Next lesson");
  const more=[["coach",t("教練用法","Use the coach")],["glossary",t("名詞表","Glossary")],["sources",t("方法與出處","Sources")]];
- const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("用八個劇本驗收教練","Eight coach scenarios")}</a></p>`:"";
+ const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("試教劇本與判準","Coach scenarios and criteria")}</a></p>`:"";
  get("app").innerHTML=`<div class="booknav"><a href="${dest("lessons")}">← ${t("全部課程","All lessons")}</a>
  ${unit&&num?`<a class="mini" href="${lab(lang,num)}">${t("第 "+num+" 課練習","Open lab "+num)} ↗</a>`:`<a href="${dest("glossary")}">${t("查名詞","Glossary")}</a>`}</div>
  <div class="book"><aside class="side"><span class="label">${t("課程目錄","IN THIS COURSE")}</span>
- ${units[lang].map(([label],i)=>`<a class="${num===i?"on":""}" href="${dest(fmt(i))}"><span class="num">${fmt(i)}</span>${label}</a>`).join("")}
+ ${units[lang].map(([label],i)=>`<a data-core class="${num===i?"on":""}" href="${dest(fmt(i))}"><span class="num">${fmt(i)}</span>${label}</a>`).join("")}
+ <div class="extra-links">${electiveLinks(true)}</div>
  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
  ${more.map(([r,label])=>`<a class="${r===page?"on":""}" href="${dest(r)}">${label}</a>`).join("")}</aside>
- <article class="reader"><div class="eyebrow">${unit?page+"　/　"+unit[0]:t("學習資源","RESOURCES")}</div>
- ${data.html}${extra}<div class="next"><a href="${dest(back)}">← ${t(back==="lessons"?"課程":"上一課",back==="lessons"?"Lessons":"Previous")}</a>
- <a class="btn" href="${dest(next)}">${next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):t("下一課","Next lesson")} ${arrow}</a></div></article></div>`;
+ <article class="reader"><div class="eyebrow">${unit?page+"　/　"+unit[0]:workshop?workshop.slice(0,2).join("　/　"):t("學習資源","RESOURCES")}</div>
+ ${data.html}${extra}<div class="next"><a href="${dest(back)}">← ${backLabel}</a>
+ <a class="btn" href="${dest(next)}">${nextLabel} ${arrow}</a></div></article></div>`;
  const reader=document.querySelector(".reader");
  const p=reader.querySelector(":scope > p:last-of-type");
  if (p && p.nextElementSibling?.classList.contains("next")) {
@@ -125,7 +153,7 @@ function read(){
    if(links.length && !/[a-z0-9\u4e00-\u9fff]/i.test(plain.textContent)
     && links.every(a=>[dest("home"),dest(next)].includes(a.hash)))p.remove();
  }
- if(unit)courseActivities.mount(reader,num,lang);
+ if(unit||workshop)courseActivities.mount(reader,num,lang);
 }
 function render(){
  const [requested,slug]=location.hash.slice(1).split("/");
@@ -137,7 +165,7 @@ function render(){
  current=lang+"/"+page;
  document.documentElement.lang=t("zh-Hant-TW","en");
  nav();
- document.body.classList.toggle("is-reading",/^0[0-7]$/.test(page));
+ document.body.classList.toggle("is-reading",/^0\d$/.test(page));
  if(page==="home")home();
  else if(["lessons","practice"].includes(page)){
    get("app").innerHTML=`<section style="padding-top:42px">${listing(page==="practice")}</section>`;

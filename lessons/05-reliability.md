@@ -64,4 +64,11 @@ python3 evals/receipt/experiment.py report
 
 **記住這句話**　哪一種錯只要發生一次，你就會收回 AI 的執行權？那一項應該獨立列出。
 
+## 來源與延伸閱讀
+
+開頭的成績表是紙筆練習。要自己算一次實際結果，請用[保存的回答](../evals/receipt/runs.json)，先按題號分組，再看每一輪。
+
+- [Anthropic 談多次嘗試與可靠度](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [本課實驗怎麼分輪，哪些結果不能推論](../evals/receipt/README.md)
+
 [下一課，回頭找出錯在哪裡 →](06-error-analysis.md)

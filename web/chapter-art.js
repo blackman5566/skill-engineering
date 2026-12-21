@@ -175,6 +175,9 @@
 
   const drawings = [notebook, branch, scales, sliders, race, dice, inspection, gate];
   window.chapterArt = function (n) {
+    if (Number(n) === 8 || Number(n) === 9) {
+      return `<img class="chapter-art" src="docs/readme/0${Number(n)}.svg" alt="" width="50" height="40">`;
+    }
     return `<svg class="chapter-art" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${drawings[Number(n)]()}</svg>`;
   };
 })();

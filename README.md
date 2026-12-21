@@ -59,17 +59,26 @@ AI 回報已提交。你跑了 `git status --short`，看到這一行。
 
 點課名看講義，或直接做右邊的練習。瀏覽器就能玩，不需要 API 金鑰。
 
-| | 文字講義 | 線上練習 |
-| :---: | --- | --- |
-| ![](docs/readme/01.svg) | **[01　程式驗收](lessons/01-evals.md)**<br>哪一段真的進了 commit？ | [重播提交](https://blackman5566.github.io/skill-engineering/labs/01-evals/index.html) |
-| ![](docs/readme/02.svg) | **[02　AI 裁判](lessons/02-llm-as-judge.md)**<br>標題裡哪句話缺少證據？ | [審 12 個標題](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/index.html) |
-| ![](docs/readme/03.svg) | **[03　校準判準](lessons/03-calibration.md)**<br>該請人改寫，還是補資料？ | [盲判六題](https://blackman5566.github.io/skill-engineering/labs/03-calibration/index.html) |
-| ![](docs/readme/04.svg) | **[04　比較基準](lessons/04-baseline.md)**<br>同一批題，多加一句有差嗎？ | [預測結果](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#baseline) |
-| ![](docs/readme/05.svg) | **[05　可靠度](lessons/05-reliability.md)**<br>只看平均會漏掉哪些錯？ | [換個算法](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#reliability) |
-| ![](docs/readme/06.svg) | **[06　錯誤分析](lessons/06-error-analysis.md)**<br>第一個錯誤出現在哪一步？ | [找線索](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
-| ![](docs/readme/07.svg) | **[07　持續驗證](lessons/07-continuous-evaluation.md)**<br>換了模型，舊問題會再犯嗎？ | [模擬放行](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
+| 文字講義 | 線上練習 |
+| --- | :---: |
+| **[01　程式驗收](lessons/01-evals.md)**<br>哪一段真的進了 commit？ | [![01　程式驗收](docs/readme/01.svg)<br>重播提交](https://blackman5566.github.io/skill-engineering/labs/01-evals/index.html) |
+| **[02　AI 裁判](lessons/02-llm-as-judge.md)**<br>標題裡哪句話缺少證據？ | [![02　AI 裁判](docs/readme/02.svg)<br>審 12 個標題](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/index.html) |
+| **[03　校準判準](lessons/03-calibration.md)**<br>該請人改寫，還是補資料？ | [![03　校準判準](docs/readme/03.svg)<br>盲判六題](https://blackman5566.github.io/skill-engineering/labs/03-calibration/index.html) |
+| **[04　比較基準](lessons/04-baseline.md)**<br>同一批題，多加一句有差嗎？ | [![04　比較基準](docs/readme/04.svg)<br>預測結果](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#baseline) |
+| **[05　可靠度](lessons/05-reliability.md)**<br>只看平均會漏掉哪些錯？ | [![05　可靠度](docs/readme/05.svg)<br>換個算法](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#reliability) |
+| **[06　錯誤分析](lessons/06-error-analysis.md)**<br>第一個錯誤出現在哪一步？ | [![06　錯誤分析](docs/readme/06.svg)<br>找線索](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
+| **[07　持續驗證](lessons/07-continuous-evaluation.md)**<br>換了模型，舊問題會再犯嗎？ | [![07　持續驗證](docs/readme/07.svg)<br>模擬放行](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
 
 [看七課地圖](https://blackman5566.github.io/skill-engineering/#zh/lessons)　·　[打開互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)
+
+## 延伸課，幫自己的 Skill 做健檢
+
+你寫了「只改這一句」，驗收時卻只看檔名。這樣連改錯段落都能通過。挑一題試試，兩堂都能單獨玩，不影響七堂主課的進度。
+
+| 文字講義 | 互動練習 |
+| --- | :---: |
+| **[延伸一　檢查規則](lessons/08-skill-consistency.md)**<br>少查了什麼，才讓錯的提交過關？ | [![延伸一　檢查規則](docs/readme/08.svg)<br>試改清單](https://blackman5566.github.io/skill-engineering/#zh/08) |
+| **[延伸二　分清職責](lessons/09-skill-collaboration.md)**<br>同一張設計圖，哪個 Skill 該接手？ | [![延伸二　分清職責](docs/readme/09.svg)<br>換句話試](https://blackman5566.github.io/skill-engineering/#zh/09) |
 
 ## 如果換成你的工作呢？
 
@@ -84,6 +93,8 @@ AI 就把他列成負責人了。
 ```
 
 等你確認什麼情況才算做對，再把規則和驗收案例整理成自己的 Skill。
+
+已經寫好一份 Skill 了？貼上規則，試著問「$skill-coach 只讀健檢。哪個錯誤能通過我現在的檢查？給我一個反例，只在對話回報。」想檢查分工，就一起附上另一份 Skill 的描述。
 
 [教練怎麼用](docs/coach.md) · [讀教練的規則](skills/skill-coach/SKILL.md) · [看三段試教紀錄](evals/skill-coach/field-notes.md)
 

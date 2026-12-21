@@ -1,0 +1,110 @@
+/* Optional exercises share the lesson challenge frame and its responsive container. */
+.elective svg {
+  display:block; fill:none; stroke:var(--ink); stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.elective button {min-height:44px}
+.ev-order,.ev-request {
+  display:flex; gap:18px; align-items:center;
+  background:#f6f1dc; border:1px solid #d9cda5; border-radius:9px; padding:12px 18px;
+}
+.ev-order small {display:block; font-size:14px; margin-top:5px; color:#505f51}
+.ev-printer {flex:none; width:96px}
+.ev-printer circle {fill:#fffdf3}
+.ev-printer .ev-paper :is(.ev-a,.ev-b) {opacity:.14; stroke-width:3}
+.ev-show circle.ev-a,.ev-diff circle.ev-b {fill:#53ca84}
+.ev-show .ev-paper .ev-a,.ev-diff .ev-paper .ev-b {opacity:1}
+.ev-checks {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0}
+.ev-checks button {
+  display:flex; align-items:center; gap:11px; text-align:left; font-size:14px;
+  padding:10px 14px; font-weight:500;
+}
+.ev-checks b {display:block; font:600 14px/1.6 var(--mono)}
+.ev-switch {
+  flex:none; display:block; width:35px; height:21px; padding:2px;
+  border:1px solid #84978d; border-radius:12px; background:#e8ece6;
+}
+.ev-switch::after {
+  content:""; display:block; width:15px; height:15px;
+  border-radius:50%; background:var(--soft);
+}
+[aria-pressed=true] .ev-switch {background:var(--green); border-color:var(--green)}
+[aria-pressed=true] .ev-switch::after {transform:translateX(14px); background:var(--paper)}
+.ev-records {
+  border-spacing:0; width:100%; table-layout:fixed; font-size:15px; line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.ev-records :is(th,td) {
+  padding:6px 9px; text-align:center; vertical-align:middle; white-space:normal;
+}
+.ev-records th {background:transparent; color:var(--soft); font-size:14px}
+.ev-records th:first-child {font-family:var(--mono); width:9%}
+.ev-records th:last-child {width:24%}
+.ev-show .ev-records :is(th,td):nth-child(2),.ev-diff .ev-records :is(th,td):nth-child(3) {
+  background:#e7f2e68c; color:#145444;
+}
+.ev-records span {
+  display:inline-block; padding:3px 7px; border-radius:5px; background:#e4f1e6;
+  color:var(--green); font-weight:600; font-size:14px; white-space:nowrap;
+}
+.ev-records span::before {content:"✓ "; font-family:var(--mono)}
+.ev-records [data-verdict="fail"] {background:#fff0df; color:var(--rust)}
+.ev-records [data-verdict="fail"]::before {content:"× "}
+.ev-records [data-verdict="hold"] {background:#fff2bc; color:#76530b}
+.ev-records [data-verdict="hold"]::before {content:"? "}
+
+.ev-screen {width:70px; flex:none}
+.ev-round {font:600 13px/1.4 var(--mono); color:#695338; margin-bottom:6px}
+.ev-request strong {font-size:17px; font-weight:600}
+.elective .ev-wire {width:100%; height:42px; stroke:#97ad9d; stroke-width:1.6}
+.ev-wire path {stroke-dasharray:.025 .06}
+.ev-wire :is(.ev-hit,.ev-miss) {stroke-width:3; stroke-dasharray:1; stroke:var(--green)}
+.ev-wire .ev-miss {stroke:var(--rust)}
+.ev-choices {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+.ev-choices button {
+  display:flex; align-items:center; justify-content:center; gap:10px; margin:0 4px;
+  min-height:68px; box-shadow:0 3px 0 #e3e9e2;
+}
+.ev-choices svg {width:38px; flex:none}
+.ev-choices button[aria-pressed=true] {box-shadow:0 3px 0 var(--green)}
+.ev-choices button.no {box-shadow:0 3px 0 var(--rust)}
+.elective .ev-next {
+  float:right; background:var(--ink); color:var(--paper);
+  margin:16px 0 6px 14px; font-size:15px; padding-inline:18px; border-color:var(--ink);
+}
+.elective .ev-next:hover {background:var(--green)}
+.elective .response {line-height:1.65}
+@container (max-width:520px) {
+  .ev-order,.ev-request {gap:10px; padding:12px; font-size:15px}
+  .ev-printer {width:74px}
+  .ev-screen {width:51px}
+  .ev-request strong {font-size:16px}
+  .ev-checks {grid-template-columns:1fr; gap:8px}
+  .ev-checks button {padding:8px 12px}
+  .ev-records :is(th,td) {padding:6px 2px; font-size:13px}
+  .ev-records th:first-child {width:7%}
+  .ev-records th:last-child {width:26%}
+  .ev-records span {font-size:13px; padding:4px}
+  .ev-choices button {margin:0 3px; padding:9px 2px; flex-direction:column; gap:5px}
+  .ev-choices svg {width:34px}
+  .elective .ev-next {width:100%; float:none; margin:16px 0 0}
+  .elective .ev-wire {height:33px}
+}
+@container (max-width:330px) {
+  .ev-order {display:block}
+  .ev-printer {float:left; margin:0 9px 5px 0; width:58px}
+  .ev-order small {clear:both}
+  .ev-choices button {font-size:13px; margin:0 2px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ev-switch::after {transition:transform .19s}
+  .ev-printer circle,.ev-records :is(td,th) {transition:background-color .2s,fill .2s}
+  .ev-printer .ev-paper :is(.ev-a,.ev-b) {transition:opacity .2s}
+  .ev-records :is([data-verdict="fail"],[data-verdict="hold"]) {animation:ev-stamp .25s ease-out}
+  .ev-wire :is(.ev-hit,.ev-miss) {animation:ev-route .28s ease-out}
+  .ev-choices button[aria-pressed=true] svg {animation:ev-stamp .23s .16s ease-out}
+  .ev-choices svg {transition:transform .2s}
+  .ev-choices button:is(:hover,:focus-visible) svg {transform:translateY(-3px)}
+}
+@keyframes ev-stamp {from{opacity:.5; transform:scale(1.14) rotate(-5deg)}}
+@keyframes ev-route {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

@@ -77,6 +77,11 @@ Cases you pick after seeing the results are useful for debugging. Save fresh, un
 
 **Keep a note.** I changed ___. Both versions get ___. I'll compare ___. Even a better score would leave ___ unanswered.
 
-[OpenAI's guide to testing agent skills](https://developers.openai.com/blog/eval-skills) shows how to start small and inspect observable behavior. The three cases, three rounds and decision rule here are choices for this exercise.
+## Sources and further reading
+
+Follow the [original reply to Case A](../../evals/git-commit/first-run.json) into the [comparison protocol](../../evals/receipt/protocol.json). Which words came from Git? Which instruction did we add later?
+
+- [OpenAI's guide to testing agent skills](https://developers.openai.com/blog/eval-skills) shows how to start small and inspect observable behavior. The three cases, three rounds and decision rule here are choices for this exercise.
+- [Complete replies from both versions](../../evals/receipt/runs.json) and [limits of the experiment](../../evals/receipt/README.en.md)
 
 [Next, try the same task twice more →](05-reliability.md)

@@ -10,6 +10,8 @@
 
 請保留整個資料夾的結構。解壓後直接開 `index.html`。右上角「繁中／EN」可切換語言。兩套講義和練習都可離線使用。讀到第五課時切語言，同樣停在第五課。若正填寫實驗題，請先複製需要的內容，切換頁面可能清掉當頁答案。
 
+課程地圖在七堂主課下方另列兩堂延伸課。用 [檢查規則](../index.html#zh/08) 試改一份清單，再到 [分清職責](../index.html#zh/09) 試著換一句需求。這兩題直接在課文裡操作，不會多算兩堂進度，也不需要連線或模型金鑰。
+
 ## 第一次放上 GitHub
 
 1. [建立空白儲存庫](https://github.com/new?name=skill-engineering&visibility=private)，核對擁有者和能見度。專案自備 README 與忽略規則，建立時讓 README、.gitignore、License 三項維持空白。[GitHub 的匯入說明](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
@@ -52,3 +54,14 @@ python3 -m unittest discover -s tests -v
 ```
 
 把 Markdown 和新的 `web/pages.js` 一起提交。若調整互動實驗，請同步檢查兩種語言的頁面。`labs/bench/record.js` 由[回報實驗](../evals/receipt/README.md)單獨產生。
+
+### 改了延伸課，怎麼知道原本的進度還在？
+
+可以選跑[互動測試](../tests/workshops.cjs)。它在記憶體裡模擬一位完成第三課的讀者，試完四種開關組合和四句登入頁需求，再切換語言、重試。最後仍要看到 1 / 7。這不會動到你的瀏覽器紀錄。
+
+```sh
+npm install --no-save --package-lock=false --ignore-scripts marked@17.0.5 jsdom@26.1.0
+node tests/workshops.cjs
+```
+
+這項測試只能看內容和操作結果。排版還要在桌機和手機寬度實際看一次。

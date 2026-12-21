@@ -66,4 +66,11 @@ I'd prioritize the failure that affects another person's work. Prepare a fresh C
 
 **Keep this question.** Which single mistake would make you take away the agent's permission to act? Report that measure separately.
 
+## Sources and further reading
+
+The opening scores are made up for practice. To calculate the observed results, group the [saved replies](../../evals/receipt/runs.json) by case and then look at each round.
+
+- [Anthropic on repeated attempts and reliability](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [How we grouped the trials and what the results leave open](../../evals/receipt/README.en.md)
+
 [Next, locate the first thing that went wrong →](06-error-analysis.md)

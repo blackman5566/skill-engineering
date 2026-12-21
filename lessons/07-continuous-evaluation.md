@@ -77,4 +77,11 @@ $skill-coach 我想把這次踩到的坑變成 Skill。一次問我一件事，�
 
 [教練使用方式](../docs/coach.md) · [Git Skill 重做前的第一題](../examples/allen-git-commit-message/README.md) · [方法與出處](../docs/sources.md)
 
-[OpenAI 評測建議](https://developers.openai.com/api/docs/guides/evaluation-best-practices)也談到持續評測與擴充題庫。這份教學裡的阻擋條件由案例的風險決定。
+## 來源與延伸閱讀
+
+對照[自動檢查清單](../.github/workflows/checks.yml)和[實驗的放行條件](../evals/receipt/protocol.json)，圈出還需要真人或新對話驗證的地方。
+
+- [OpenAI 評測建議](https://developers.openai.com/api/docs/guides/evaluation-best-practices)談到持續評測與擴充題庫。這份教學裡的阻擋條件由案例的風險決定。
+- [用新對話試教，逐項核對教練的表現](../evals/skill-coach/README.md)
+
+七堂課到這裡。想替手上的 Skill 做健檢，可以選讀[延伸一，檢查規則和範例](08-skill-consistency.md)，或[延伸二，測試多個 Skill 怎麼分工](09-skill-collaboration.md)。

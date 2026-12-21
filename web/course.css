@@ -84,3 +84,34 @@ h3{font-size:1.12em;line-height:1.45}
   .topline{flex-wrap:wrap;gap:8px}.row,.row>a:first-child{gap:12px}.row>a:first-child{font-size:17px;align-items:baseline}.row .num{font-size:14px;padding:0}.row small{font-size:13px}.mini{font-size:13px;padding:6px 10px;gap:6px}.join{padding:22px}#foot{display:block;margin-top:40px}#foot a{margin:0 12px 0 0}
 }
 @media(max-width:380px){.brand{font-size:18px;gap:6px}.langs a{min-width:38px;padding:4px 8px}.desk{padding:12px 5px}.ticket{padding:13px}.codebox{font-size:12px}.hero h1,:lang(en) .hero h1{font-size:34px}.reader{font-size:16px}}
+
+/* The two optional workshops never occupy a spot in the progress track. */
+.optional {margin:40px 0 32px}
+.workshops {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.workshop {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:16px;padding:22px 20px;background:#e6efe2;border-radius:10px;
+  text-decoration:none;line-height:1.45
+}
+.workshop:nth-child(2) {background:#f6ebd5}
+.workshop .chapter-art {width:clamp(68px,7vw,100px);height:auto}
+.workshop strong {display:block;margin:5px 0 7px;font-size:19px;text-wrap:pretty}
+.workshop small {display:block;color:#38564b;line-height:1.6}
+.workshop .arr {font-size:22px}
+.workshop:hover strong {text-decoration:underline}
+.extra-links {margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-link .num {white-space:nowrap;font-size:12px;letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){
+ .workshop:hover .chapter-art {transform:translateY(-3px) rotate(-5deg)}
+}
+@media (max-width:960px){
+ .workshops {grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:540px){
+ .workshop {padding:16px 12px;gap:10px;grid-template-columns:50px minmax(0,1fr)}
+ .workshop .chapter-art {width:100%;align-self:start;margin-top:5px}
+ .workshop .arr {display:none}
+ .workshop strong {font-size:17px}
+ .optional .topline {display:grid}
+}
+.reader img.chapter-art {height:auto}

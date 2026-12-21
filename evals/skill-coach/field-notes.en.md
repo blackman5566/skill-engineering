@@ -2,7 +2,7 @@
 
 # Three conversations with the original coach
 
-[Try the English coach](../../docs/en/coach.md) · [Eight scenarios](README.en.md)
+[Try the English coach](../../docs/en/coach.md) · [Eleven scenarios](README.en.md)
 
 **These notes describe trials of the [Traditional Chinese coach](../../skills/skill-coach/SKILL.md).** The dialogue and examples below are English translations of excerpts and summaries from those trials. A separate two-turn check of `$skill-coach-en` appears at the end.
 

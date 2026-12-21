@@ -55,4 +55,31 @@ Before drafting, the coach recaps what’s confirmed, what it’s assuming, and 
 
 Progress stays in chat by default. Say “Let’s pause here” to get a summary. The [local progress tool](../../skills/skill-coach-en/references/progress.md) saves an anonymized summary only after you approve the text and destination. In another project, first check that version control ignores `.skill-coach-en/`. The English coach uses a separate folder from the Traditional Chinese coach. A read-only review never writes files.
 
-You can test the coach too. The [eight scenarios and review criteria](../../evals/skill-coach/README.en.md) cover learner mistakes, corrections, ordinary requests that should skip coaching, and the limits of read-only reviews.
+## Try a read-only review
+
+Already have an older coach installed? Start a conversation at the project root and paste this prompt to try the local version without overwriting the old one.
+
+```text
+Read skills/skill-coach-en/SKILL.md and references/review.md in the same package.
+Review these complete instructions in chat only. Don’t write files.
+“Put meeting decisions in a three-column table. Use Unassigned when nobody
+takes a task. Before delivery, check only the column count.”
+Show one row that breaks a rule but passes the existing check.
+```
+
+<details>
+<summary>What can a single row reveal?</summary>
+
+Suppose the notes say “We agreed to organize photos. Nobody took the task.” The row “Organize photos, Lin, TBD” has three columns and an invented owner. Add the missing check to the [skill template](../../skills/skill-coach-en/assets/skill-template.md) and carry its ID over to the [test cases](../../skills/skill-coach-en/assets/cases-template.json).
+
+| Rule | Evidence | Pass condition | If evidence is missing |
+| --- | --- | --- | --- |
+| R2 Nobody took the task | Original notes and the photo task row | If nobody took the task, the owner must be “Unassigned” | Ask for the notes and leave the verdict open |
+
+Code can check that R2 has a matching check and compare the owner field for this example. If the next transcript only says “I could probably help,” you’ll need your team’s criteria to decide whether it counts as a commitment.
+
+</details>
+
+Ask for Extra 1 to practice [checking the rules](../../lessons/en/08-skill-consistency.md) or Extra 2 to practice [dividing work between skills](../../lessons/en/09-skill-collaboration.md). Both exercises ship with the coach. In chat alone, include the [review checklist](../../skills/skill-coach-en/references/review.md) and [exercises](../../skills/skill-coach-en/references/lessons.md).
+
+If you supply one skill, the coach won’t go looking for others. Two descriptions can reveal a possible overlap. You need an activity record to know which skill actually ran. Test the coach with [eleven scenarios and review criteria](../../evals/skill-coach/README.en.md) covering mistakes, corrections, ordinary requests that should skip coaching, read-only limits, missed checks, and false alarms.

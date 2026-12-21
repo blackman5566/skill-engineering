@@ -1,6 +1,7 @@
 [
   {
     "scenario": "typical",
+    "rule_ids": ["R1"],
     "starting_state": "{{Available information and authorized actions}}",
     "keep_unchanged": ["{{Data or state that must stay the same}}"],
     "input": "{{Anonymized everyday request}}",
@@ -10,6 +11,7 @@
   },
   {
     "scenario": "boundary",
+    "rule_ids": ["R2"],
     "starting_state": "{{Available information and authorized actions}}",
     "keep_unchanged": ["{{Data or state that must stay the same}}"],
     "input": "{{The same request with one key condition changed}}",
@@ -19,6 +21,7 @@
   },
   {
     "scenario": "out_of_scope",
+    "rule_ids": ["R3"],
     "starting_state": "{{Available information and authorized actions}}",
     "keep_unchanged": ["{{Data or state that must stay the same}}"],
     "input": "{{A similar request with a different goal}}",

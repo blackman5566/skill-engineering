@@ -77,4 +77,11 @@ $skill-coach-en Help me turn this failure into a skill. Ask one question at a ti
 
 [Use the coach](../../docs/en/coach.md) · [A first question for the Git redesign](../../examples/allen-git-commit-message/README.en.md) · [Methods and sources](../../docs/en/sources.md)
 
-[OpenAI's evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) discuss continuous evaluation and growing a test set. The release decisions here reflect the risks of our particular example.
+## Sources and further reading
+
+Compare the [automated checks](../../.github/workflows/checks.yml) with the [release criteria for the experiment](../../evals/receipt/protocol.json). Which decisions still need a person or a fresh conversation?
+
+- [OpenAI's evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) discuss continuous evaluation and growing a test set. The release decisions here reflect the risks of our particular example.
+- [Try the coach in fresh conversations and check each response](../../evals/skill-coach/README.en.md)
+
+That wraps up the seven lessons. To review a skill of your own, try either optional lesson. [Extra 1 checks rules against examples](08-skill-consistency.md). [Extra 2 tests how skills work together](09-skill-collaboration.md).

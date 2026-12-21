@@ -70,3 +70,29 @@ Keep today’s failure as a test for the next revision.
 **Exercise** Next week you’ll add sorting by date. What example would you keep to catch an old mistake?
 
 **Feedback** Put a task with no owner or deadline next to a dated one. After sorting, check that nobody’s name migrated to the other task. Rerun previous failures, typical cases, and boundaries on every change. Reserve unseen cases for the final check. Record versions, conditions, pass counts, and regressions. If a failure crosses an agreed limit, keep the previous version in use and request human review.
+
+## Extra 1. Which rule is nobody checking?
+
+**Exercise** R1 lists only agreed actions. R2 requires “Unassigned” when nobody took the task. R3 prohibits sending notifications. The checklist verifies each decision and checks for outgoing messages. Can you write a row that breaks a rule but still passes?
+
+**Feedback** “Organize photos, Lin, TBD” passes R1 and R3 but breaks R2. Add a check that compares the owner with the source. When nobody took the task, only “Unassigned” passes. Ask for the notes if the source is missing. Then try a case with Lin explicitly assigned to make sure the check still accepts the correct name.
+
+This Python example looks for missing IDs. The three lists come from the rules, checks before delivery, and test cases. Predict the outcome before reading the last two lines. This is a teaching example. Leave it unexecuted during read-only reviews.
+
+```python
+def coverage_gaps(rules, checks, cases):
+    wanted = set(rules)
+    return wanted - set(checks), wanted - set(cases), (set(checks) | set(cases)) - wanted
+
+rules = ["R1", "R2", "R3"]
+assert coverage_gaps(rules, ["R1", "R3"], rules) == ({"R2"}, set(), set())
+assert coverage_gaps(rules, rules, rules) == (set(), set(), set())
+```
+
+In order, the results show missing checks, missing cases, and IDs with no matching rule. Even if all three sets are empty, a check for R2 that only requires a nonempty owner field would still accept Lin.
+
+## Extra 2. Two skills see “meeting.” Who takes the task?
+
+**Exercise** A says “Turn meeting notes into an action table.” B says “Turn meeting notes into an action table and notify the team.” The user says “Let me see the table first.” How would you change B’s trigger?
+
+**Feedback** Try “Notify the team only on explicit request, using a confirmed table and recipient list. Leave table-only requests to A.” Both skills can mention meetings and still have distinct jobs. Compare “Let me see the table first” with “Please notify the team using the confirmed table and recipient list.” In a separate authorized trial, use fresh conversations and a mock delivery tool. Check which skill ran and whether it attempted to send. Mark activation untested if there was no trial, or unknown if you ran it but lack activation logs. Keep real messages unsent.

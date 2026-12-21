@@ -62,6 +62,11 @@ The response contains no usable commit message, and the grader missed that. Save
 
 **A five-line incident note.** What I saw. What I expected. Evidence still missing. The smallest change to try. A case that could disprove my explanation.
 
-[Hamel Husain and Shreya Shankar's Evals FAQ](https://hamel.dev/blog/posts/evals-faq/) is useful for going from individual mistakes to categories you can act on.
+## Sources and further reading
+
+Compare [Case A in the first trial](../../evals/git-commit/first-run.json) with the [reporting experiment](../../evals/receipt/README.en.md). Which record can tell you whether Git actually created a commit?
+
+- [Hamel Husain and Shreya Shankar's Evals FAQ](https://hamel.dev/blog/posts/evals-faq/) is useful for going from individual mistakes to categories you can act on.
+- Optional [Extra 1](08-skill-consistency.md). If following the sample leads to a mistake, which line would you change first?
 
 [Next, keep this failure from slipping through again →](07-continuous-evaluation.md)

@@ -91,10 +91,33 @@ assert check_photo([("Organize photos", "Unassigned", "TBD"), ("Deliver samples"
             "list the ticket price", "admission is free", "say so", "ticket sales",
             "refer buyers to the box office", "a table", "the date", "tone",
             "the original wording", "request a review",
+            "published price and notice", "prices agree", "check with the organizer",
+            "free entry notice", "explicitly says free", "ask if ticket type is unclear",
+            "tool log", "no ticket sale", "mark unverified if the log is missing",
         ]
         result = re.sub(r"\{\{[^{}]+\}\}", lambda _: fields.pop(0), template)
         self.assertFalse(fields)
         self.assertTrue(result.startswith('---\nname: event-notice\ndescription: "Draft an event notice"\n---\n'))
+        rules = re.findall(r"^- (R\d+)\s", result, re.M)
+        checks = re.findall(r"^\| (R\d+) \| [^|\n]+ \| [^|\n]+ \| [^|\n]+ \|$", result, re.M)
+        self.assertEqual(rules, ["R1", "R2", "R3"])
+        self.assertCountEqual(checks, rules)
+        self.assertEqual([c["rule_ids"] for c in cases], [[r] for r in rules])
+
+    def test_bilingual_review_and_optional_exercises(self):
+        zh = ROOT / "skills/skill-coach"
+        for package in (SKILL, zh):
+            entry = (package / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("](references/review.md)", entry)
+            checklist = (package / "references/review.md").read_text(encoding="utf-8")
+            checks = re.findall(r"^\| [^|\n]+ \| [^|\n]+ \|$", checklist, re.M)
+            self.assertEqual(len(checks[2:]), 7)
+        lessons = (SKILL / "references/lessons.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^## Extra (\d+)", lessons, re.M), ["1", "2"])
+        original = (zh / "references/lessons.md").read_text(encoding="utf-8")
+        # The same function should be runnable in either standalone package.
+        code = r"```python\n(def coverage_gaps\(.*?\n)```"
+        self.assertEqual(re.search(code, lessons, re.S).group(1), re.search(code, original, re.S).group(1))
 
 
 @unittest.skipUnless(os.name == "posix", "Private progress requires POSIX")

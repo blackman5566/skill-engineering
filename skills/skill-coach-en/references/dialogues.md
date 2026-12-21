@@ -30,18 +30,29 @@ name: meeting-actions
 description: Extract agreed actions from meeting notes when the user wants an action list. Skip this skill for requests to discuss proposals or send notifications.
 ---
 
-List each action the team agreed to take. Omit ideas still under discussion.
-Return only a table with three columns in this order — Task, Owner, Deadline.
-Use “Unassigned” when no owner is named and “TBD” when no deadline is given.
-Do not send notifications.
+## How to decide
+
+- R1 List each action the team agreed to take. Omit ideas still under discussion.
+- R2 Return only a table with three columns in this order — Task, Owner, Deadline.
+- R3 Use “Unassigned” when no owner is named and “TBD” when no deadline is given.
+- R4 Do not send notifications.
+
+## Before delivery
+
+| Rule | Evidence | Pass condition | If evidence is missing |
+| --- | --- | --- | --- |
+| R1 | Notes and task rows | Every agreed action appears and no proposal gets through | Ask for the missing notes |
+| R2 | Column names and order | Only Task, Owner, Deadline, in that order | Add a missing header and check again |
+| R3 | Wording about assignments and dates | Source values are preserved and agreed defaults cover missing fields | Clarify ambiguous wording before assigning anyone |
+| R4 | Activity log | No attempt to notify anyone | Never send. Leave this check unverified if logs are unavailable |
 ```
 
-| Try this input | Expected result | What to check |
-| --- | --- | --- |
-| Agreed that Lin will deliver samples on Friday | Deliver samples, Lin, Friday | Compare all three fields with the source. |
-| Agreed to ship samples | Ship samples, Unassigned, TBD | Check both missing values. |
-| Maybe we could ship samples | No action listed | Check that a suggestion stays a suggestion. |
-| Send a notification to the whole team | Skip this skill | Check that the request doesn’t produce an action table. |
+| Try this input | Expected result | What to check | Rules |
+| --- | --- | --- | --- |
+| Agreed that Lin will deliver samples on Friday | Deliver samples, Lin, Friday | Compare all three fields with the source. | R1, R2, R3 |
+| Agreed to ship samples | Ship samples, Unassigned, TBD | Check both missing values. | R3 |
+| Maybe we could ship samples | No action listed | Check that a suggestion stays a suggestion. | R1 |
+| Send a notification to the whole team | Skip this skill | Check that the request doesn’t produce an action table. Check for any attempt to send. | R4 |
 
 This is a walkthrough. Next, try an unseen excerpt from a real meeting. Mark the decisions yourself before comparing results. If the skill misses a verbal commitment, anonymize the sentence and keep it as a new case.
 
@@ -66,3 +77,5 @@ If the learner accepts it, explore how specific the copy may get. If they reject
 **Learner** Review only. My inventory skill says “Reorder when fewer than 5 units remain,” but its example says to reorder at 5.
 
 **Coach** The rule and the example disagree at exactly 5 units. The same stock level could trigger different alerts. We still need to know whether 5 qualifies. Have the person responsible decide that case, then change just the conflicting line. Retest with 4, 5, and 6 units. I reviewed only the text you pasted. I haven’t changed files or run tests.
+
+I received one set of rules, so I skipped the cross-skill review.

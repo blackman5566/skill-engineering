@@ -6,8 +6,12 @@ const {createHash} = require("node:crypto");
 const top = path.resolve(__dirname, "..");
 const pages = {};
 const routes = {"README.md":"zh/home","README.en.md":"en/home"};
-const lessons = fs.readdirSync(path.join(top,"lessons")).filter(f=>/^0[0-7]-.+\.md$/.test(f)).sort();
-if (lessons.length !== 8) throw Error("Expected an introduction and seven lessons");
+// 00 is the introduction, 01–07 are the core course. The two optional pages
+// have their own routes and don't extend the seven-step progress tracker.
+const lessons = fs.readdirSync(path.join(top,"lessons")).filter(f=>/^0\d-.+\.md$/.test(f)).sort();
+if (lessons.map(file=>file.slice(0,2)).join(",") !== "00,01,02,03,04,05,06,07,08,09") {
+  throw Error("Expected one bilingual lesson for each route from 00 through 09");
+}
 for (const lang of ["zh","en"]) {
   const dir = lang==="zh"?"":"en/";
   const ext = lang==="zh"?".md":".en.md";
@@ -21,7 +25,7 @@ for (const lang of ["zh","en"]) {
 for(const [file,route] of Object.entries(routes)) {
   if(route.endsWith("/home")) continue;
   const raw=fs.readFileSync(path.resolve(top,file),"utf8");
-  const md=raw.slice(raw.search(/^# /m)).replace(/^# 0\d[　 ·]+/,"# ");
+  const md=raw.slice(raw.search(/^# /m)).replace(/^# (?:0\d|延伸[一二]|Extra [12])[　 ·]+/,"# ");
   if (!md.startsWith("# ")) throw Error("Missing title in "+file);
   const html=marked.parse(md,{gfm:true}).replace(/href="([^"]+)"/g, (_,href)=>{
     if(/^https?:\/\//.test(href)) return 'href="'+href+'" target="_blank" rel="noopener noreferrer"';

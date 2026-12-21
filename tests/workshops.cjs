@@ -1,0 +1,101 @@
+// Optional UI regression test. Run from the repository root with jsdom installed.
+// Load the same local scripts as a reader. Layout and scrolling need a real browser.
+const { JSDOM } = require("jsdom");
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const { window } = new JSDOM(fs.readFileSync("index.html", "utf8"), {
+  url: "https://example.test/index.html#zh/lessons",
+  runScripts: "outside-only",
+  pretendToBeVisual: true
+});
+const { document, localStorage } = window;
+const all = selector => Array.from(document.querySelectorAll(selector));
+const one = selector => document.querySelector(selector);
+Object.defineProperty(window.HTMLElement.prototype, "innerText", { get() { return this.textContent; } });
+window.matchMedia = () => ({ matches: false });
+window.ResizeObserver = class { observe() {} };
+window.scrollTo = () => {};
+const saved = "skill-engineering:exercise-v1:3";
+localStorage.setItem(saved, "1");
+for (const script of all("script[src]")) {
+  window.eval(fs.readFileSync(script.getAttribute("src"), "utf8"));
+}
+
+function visit(route) {
+  window.history.replaceState(null, "", "#" + route);
+  window.dispatchEvent(new window.HashChangeEvent("hashchange"));
+  assert.ok(one("main h1,main h2"), route);
+  assert.equal(all('a[href*="undefined"]').length, 0, route);
+  const ids = all("[id]").map(element => element.id);
+  assert.equal(ids.length, new Set(ids).size, route);
+  assert.equal(localStorage.getItem(saved), "1", route);
+  assert.equal(localStorage.length, 1, route);
+}
+
+function checkReceipt() {
+  const [commit, worktree] = all(".ev-checks button");
+  const verdicts = () => all("[data-verdict]").map(row => row.dataset.verdict);
+  assert.deepEqual(verdicts(), Array(5).fill("pass"));
+  commit.click();
+  assert.deepEqual(verdicts(), ["pass", "fail", "fail", "pass", "pass"]);
+  commit.click();
+  worktree.click();
+  assert.deepEqual(verdicts(), ["pass", "fail", "pass", "fail", "hold"]);
+  commit.click();
+  assert.deepEqual(verdicts(), ["pass", "fail", "fail", "fail", "hold"]);
+}
+
+function checkHandoff() {
+  const answers = [0, 1, 2, 2]; // Preview, edit, compare only, ask first.
+  for (const [round, answer] of answers.entries()) {
+    const buttons = all(".ev-choices button");
+    buttons[(answer + 1) % 3].click();
+    assert.ok(one(".response.wrong"));
+    assert.ok(one(".ev-next").hidden);
+    buttons[answer].click();
+    assert.ok(one(".response.correct"));
+    const last = round === answers.length - 1;
+    assert.equal(one(".ev-next").hidden, last);
+    if (!last) one(".ev-next").click();
+  }
+}
+
+for (const lang of ["zh", "en"]) {
+  for (const screen of ["home", "lessons", "practice"]) {
+    visit(lang + "/" + screen);
+    assert.equal(all(".row").length, 7);
+    assert.deepEqual(all(".workshop").map(link => link.hash), ["#" + lang + "/08", "#" + lang + "/09"]);
+    assert.equal(one("[data-count]").textContent, "1 / 7");
+  }
+  for (const route of Object.keys(window.coursePages).filter(key => key.startsWith(lang + "/"))) {
+    visit(route);
+    assert.ok(one(".reader h1"), route);
+    if (!/\/0\d$/.test(route)) continue;
+    assert.equal(all(".station-link").length, 8); // Introduction and seven core lessons.
+    assert.equal(all(".extra-link").length, 2);
+    assert.equal(one("[data-count]").textContent, "1 / 7");
+    if (!route.endsWith("00")) assert.ok(one(".activity"), route);
+    if (!/\/0[89]$/.test(route)) continue;
+    assert.equal(one(".extra-link.on").hash, "#" + route);
+    const first = route.endsWith("08");
+    assert.equal(one(".next .btn").hash, "#" + lang + (first ? "/09" : "/coach"));
+    one(".map-toggle").click();
+    assert.equal(one(".map-toggle").getAttribute("aria-expanded"), "true");
+    one(".reading-jump button").click();
+    assert.equal(one("#chapter-sections").hidden, false);
+    one(".retry").click();
+    if (first) checkReceipt();
+    else checkHandoff();
+
+    one(".reader details").open = true;
+    visit((lang === "zh" ? "en" : "zh") + route.slice(2));
+    assert.ok(one(".reader details").open);
+    assert.ok(one(".response.correct"));
+    one(".retry").click();
+    assert.ok(!one(".response.correct"));
+    assert.equal(one("[data-count]").textContent, "1 / 7");
+  }
+}
+window.close();
+console.log("Both workshops passed in both languages. Saved core progress stayed at 1 / 7.");

@@ -317,7 +317,7 @@
     const side=document.querySelector(".side");
     // The map works without a sign-in, and no lesson requires clearing another.
     side.classList.add("course-map");
-    const entries=Array.from(side.querySelectorAll("a")).slice(0,8);
+    const entries=side.querySelectorAll("a[data-core]");
     entries.forEach((link,i)=>{
       link.classList.add("station-link");
       const station=link.querySelector(".num");
@@ -339,7 +339,8 @@
     const heading=reader.querySelector("h1");
     heading.insertAdjacentHTML("beforebegin",`<div class="chapter-drawing">${chapterArt(n)}</div>`);
     const heads=Array.from(reader.querySelectorAll(":scope > h2"));
-    if(n){
+    if(n===8||n===9)window.electiveActivities.mount(reader,n,lang);
+    else if(n){
       const task=activity(n,lang);
       const firstTable=reader.querySelector(":scope > .table");
       const lessonSummaries=reader.querySelectorAll(":scope > details > summary");
@@ -358,6 +359,16 @@
         firstTable.before(task,answer);
         answer.append(label,firstTable);
       }
+      if(n===1||n===2)experiment(reader,n,lang);
+      if([3,4,5].includes(n)){
+        const summary=lessonSummaries[n===3?1:0];
+        const host=document.createElement("div");
+        summary.append(document.createTextNode(t(" · 互動圖表"," · Interactive chart")));
+        summary.after(host);
+        window.mountScoreFigure(host,n,lang);
+      }
+    }
+    if(n){
       const jump=document.createElement("button");
       jump.type="button";
       jump.className="jump-task";
@@ -368,14 +379,6 @@
         task.tabIndex=-1;task.focus({preventScroll:true});
         task.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
       };
-      if(n===1||n===2)experiment(reader,n,lang);
-      if([3,4,5].includes(n)){
-        const summary=lessonSummaries[n===3?1:0];
-        const host=document.createElement("div");
-        summary.append(document.createTextNode(t(" · 互動圖表"," · Interactive chart")));
-        summary.after(host);
-        window.mountScoreFigure(host,n,lang);
-      }
     }
     window.readingTools.mount(reader,lang);
   }

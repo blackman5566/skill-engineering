@@ -59,17 +59,26 @@ For your next task, write down both sides of the decision. **What must change? W
 
 Open a lesson to read it, or jump straight into a lab. You only need a browser. No API key required.
 
-| | Reading | Online lab |
-| :---: | --- | --- |
-| ![](docs/readme/01.svg) | **[01 · Code graders](lessons/en/01-evals.md)**<br>How can you prove what got committed? | [Replay a commit](https://blackman5566.github.io/skill-engineering/labs/01-evals/en/index.html) |
-| ![](docs/readme/02.svg) | **[02 · AI judges](lessons/en/02-llm-as-judge.md)**<br>Which claims can the diff support? | [Review 12 titles](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/en/index.html) |
-| ![](docs/readme/03.svg) | **[03 · Calibration](lessons/en/03-calibration.md)**<br>Should the author rewrite or gather evidence? | [Judge 6 cases](https://blackman5566.github.io/skill-engineering/labs/03-calibration/en/index.html) |
-| ![](docs/readme/04.svg) | **[04 · Baselines](lessons/en/04-baseline.md)**<br>Does the extra rule help on the same cases? | [Predict the result](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#baseline) |
-| ![](docs/readme/05.svg) | **[05 · Reliability](lessons/en/05-reliability.md)**<br>What does the average hide? | [Try 3 metrics](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#reliability) |
-| ![](docs/readme/06.svg) | **[06 · Error analysis](lessons/en/06-error-analysis.md)**<br>Where did the first mistake happen? | [Trace a failure](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#diagnosis) |
-| ![](docs/readme/07.svg) | **[07 · Continuous evaluation](lessons/en/07-continuous-evaluation.md)**<br>Would the next model repeat that mistake? | [Test a release](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#release) |
+| Reading | Online lab |
+| --- | :---: |
+| **[01 · Code graders](lessons/en/01-evals.md)**<br>How can you prove what got committed? | [![01 · Code graders](docs/readme/01.svg)<br>Replay a commit](https://blackman5566.github.io/skill-engineering/labs/01-evals/en/index.html) |
+| **[02 · AI judges](lessons/en/02-llm-as-judge.md)**<br>Which claims can the diff support? | [![02 · AI judges](docs/readme/02.svg)<br>Review 12 titles](https://blackman5566.github.io/skill-engineering/labs/02-llm-as-judge/en/index.html) |
+| **[03 · Calibration](lessons/en/03-calibration.md)**<br>Should the author rewrite or gather evidence? | [![03 · Calibration](docs/readme/03.svg)<br>Judge 6 cases](https://blackman5566.github.io/skill-engineering/labs/03-calibration/en/index.html) |
+| **[04 · Baselines](lessons/en/04-baseline.md)**<br>Does the extra rule help on the same cases? | [![04 · Baselines](docs/readme/04.svg)<br>Predict the result](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#baseline) |
+| **[05 · Reliability](lessons/en/05-reliability.md)**<br>What does the average hide? | [![05 · Reliability](docs/readme/05.svg)<br>Try 3 metrics](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#reliability) |
+| **[06 · Error analysis](lessons/en/06-error-analysis.md)**<br>Where did the first mistake happen? | [![06 · Error analysis](docs/readme/06.svg)<br>Trace a failure](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#diagnosis) |
+| **[07 · Continuous evaluation](lessons/en/07-continuous-evaluation.md)**<br>Would the next model repeat that mistake? | [![07 · Continuous evaluation](docs/readme/07.svg)<br>Test a release](https://blackman5566.github.io/skill-engineering/labs/bench/en/index.html#release) |
 
 [Course map](https://blackman5566.github.io/skill-engineering/#en/lessons) · [Interactive notebook](https://blackman5566.github.io/skill-engineering/labs/notebook/en/)
+
+## Optional workshops for your own skills
+
+You asked for one line to change. If your checklist only checks the filename, a change to the wrong line can pass. Try either workshop. Your progress through the seven core lessons stays the same.
+
+| Reading | Workshop |
+| --- | :---: |
+| **[Extra 1 · Check the rules](lessons/en/08-skill-consistency.md)**<br>Which check would catch the wrong commit? | [![Extra 1 · Check the rules](docs/readme/08.svg)<br>Test a checklist](https://blackman5566.github.io/skill-engineering/#en/08) |
+| **[Extra 2 · Choose a skill](lessons/en/09-skill-collaboration.md)**<br>One design, two skills. Which one should act? | [![Extra 2 · Choose a skill](docs/readme/09.svg)<br>Change the request](https://blackman5566.github.io/skill-engineering/#en/09) |
 
 ## Bring a case from your work
 
@@ -85,6 +94,8 @@ Ask one question at a time.
 ```
 
 Once you agree on what a good result looks like, the coach helps you write the skill and its acceptance tests.
+
+Already have a skill? Paste the rules and try “$skill-coach-en Give this a read-only review. Show me a wrong result that would pass my checks. Reply in chat only.” Include a second description to check how the skills divide the work.
 
 [Use the coach](docs/en/coach.md) · [Read its instructions](skills/skill-coach-en/SKILL.md) · [See three trial conversations](evals/skill-coach/field-notes.en.md)
 

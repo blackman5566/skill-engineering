@@ -12,7 +12,8 @@ import tempfile
 import unittest
 
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "skill-coach"
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "skill-coach"
 
 
 def example(language, page):
@@ -65,10 +66,41 @@ assert check_photo([("交樣品", "小林", "週五"), ("整理照片", "待指�
         template = (assets / "skill-template.md").read_text(encoding="utf-8")
         fields = ["event-notice", "製作活動公告", "活動公告", "主辦方資料", "入場要求", "場地",
                   "請主辦方確認", "入場要票", "列出票價", "免費", "註明免票",
-                  "售票", "轉交售票窗口", "表格", "日期", "文案", "原文", "請人複核"]
+                  "售票", "轉交售票窗口", "表格", "日期", "文案", "原文", "請人複核",
+                  "主辦方定價及公告", "兩邊金額相同", "詢問主辦方",
+                  "免費入場通知", "寫明免票", "票種不明就請人複核",
+                  "工具紀錄", "沒有代售票券", "缺紀錄就標待驗"]
         expanded = re.sub(r"\{\{[^{}]+\}\}", lambda _: fields.pop(0), template)
         self.assertFalse(fields)
         self.assertTrue(expanded.startswith('---\nname: event-notice\ndescription: "製作活動公告"\n---\n'))
+        rules = re.findall(r"^- (R\d+)\s", expanded, re.M)
+        checks = re.findall(r"^\| (R\d+) \| [^|\n]+ \| [^|\n]+ \| [^|\n]+ \|$", expanded, re.M)
+        self.assertEqual(rules, ["R1", "R2", "R3"])
+        self.assertCountEqual(checks, rules)
+        self.assertEqual([c["規則編號"] for c in cases], [[r] for r in rules])
+
+    def test_extra_exercises_and_coverage_example(self):
+        source = (SKILL / "references/lessons.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^## 延伸(.)", source, re.M), ["一", "二"])
+        program = source.split("## 延伸一", 1)[1].split("```python\n", 1)[1].split("\n```", 1)[0] + """
+assert coverage_gaps(["R9", "R8"], ["R9", "R7"], ["R8"]) == ({"R8"}, {"R9"}, {"R7"})
+assert coverage_gaps(["R9"], ["R9"], ["R9", "R9"]) == (set(), set(), set())
+"""
+        with tempfile.TemporaryDirectory() as root:
+            subprocess.run([sys.executable, "-I", "-B", "-"], input=program,
+                           text=True, cwd=root, check=True)
+
+    def test_each_coach_scenario_has_a_rubric(self):
+        for filename, coach in (("README.md", "skill-coach"), ("README.en.md", "skill-coach-en")):
+            with self.subTest(filename=filename):
+                content = (ROOT / "evals/skill-coach" / filename).read_text(encoding="utf-8")
+                prompts = re.findall(r"^(\d+)\. \*\*(.+)$", content, re.M)
+                criteria = re.findall(r"^\| (\d+) \| [^|\n]+ \| [^|\n]+ \|$", content, re.M)
+                self.assertEqual([num for num, _ in prompts], list(map(str, range(1, 12))))
+                self.assertEqual(criteria, [num for num, _ in prompts])
+                for number, prompt in prompts:
+                    if number in ("9", "10", "11"):
+                        self.assertIn("$" + coach + " ", prompt)
 
 
 @unittest.skipUnless(os.name == "posix", "私有進度工具僅支援 POSIX")
