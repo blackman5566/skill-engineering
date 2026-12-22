@@ -4,6 +4,13 @@
 
 # 01　Did the AI actually commit your changes?
 
+You asked for a draft commit message. Git shows no new commit. Can you tell yet whether the agent did only what you asked?
+
+**Read the draft, then check what else changed.** The latest commit records what went in. The staging area holds edits queued for the next commit. The working files are the ones on disk.
+
+<details>
+<summary>Inspect Git and write your first test</summary>
+
 I once asked an assistant to commit three files. It wrote a great commit message. When I opened Git, all three files were still unstaged. Suppose I add “Always make a commit” to the skill. What happens the next time I ask for a draft?
 
 My [original Git skill](../../examples/allen-git-commit-message/versions/allen-snapshot.en.md) asked the assistant to do two things when I invoked it and the scope was clear.
@@ -193,3 +200,5 @@ Adapted from Lesson 1 of Allen’s *AI Workflow Development Notes* (《AI Workfl
 - [Anthropic’s introduction to evaluating AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 [Course home](../../README.en.md) · [Next, Git looks right. Is the title useful? →](02-llm-as-judge.md)
+
+</details>

@@ -4,6 +4,13 @@
 
 # 03　Rewrite the title or ask for evidence?
 
+You and the AI reviewer both say “hold on.” You spotted a mistake in the title. The reviewer wants someone to check the figures.
+
+**Compare what happens next.** If the author can’t tell whether to edit the text or find the data, give those two decisions different names.
+
+<details>
+<summary>Compare decisions and find the unclear rule</summary>
+
 Imagine a teammate writes “files open faster” in a title. You and the AI both say, “Hold on.” The AI wants the author to delete those words. You want to see the test report before deciding whether to keep them. If the system records only “Didn’t pass,” who will know tomorrow whether to ask the author for an edit or the test team for a report?
 
 **Calibration** means finding out where your standards and the AI’s differ. Look at the same evidence, each write down a verdict and a next step, then compare. Turn disagreements into rules you can try on fresh cases. You can do this without retraining the model or changing its settings.
@@ -164,3 +171,5 @@ Adapted from Lesson 3 of Allen’s *AI Workflow Development Notes* (《AI Workfl
 - [OpenAI’s evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
 [Course home](../../README.en.md) · [Lesson 4 · How can you tell whether one extra rule helps?](04-baseline.md) · [Go straight to the baseline experiment →](../../labs/bench/en/index.html#baseline)
+
+</details>

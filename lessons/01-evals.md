@@ -4,6 +4,13 @@
 
 # 01　AI 說提交了，怎麼查？
 
+你只請 AI 寫一份提交訊息。打開 Git，沒有新提交，這樣就能放心嗎？
+
+**看完草稿，再查 AI 有沒有多做事。** Git 裡有三個地方可以看。最新提交記下已交出去的內容，暫存區放著下次要交的修改，工作檔就是你手上的檔案。
+
+<details>
+<summary>展開看 Git 怎麼查，以及怎麼寫第一個測試</summary>
+
 我曾經請 AI 幫忙提交三個檔案。它把提交訊息寫好了，打開 Git 一看，三個檔案連暫存都還沒做。假如我在 Skill 裡加一句「每次都要提交」，下次只想請 AI 擬個草稿，會發生什麼事？
 
 我在 [Git Skill](../examples/allen-git-commit-message/versions/allen-snapshot.md) 裡寫的規則很簡單。只要我輸入 Skill 名稱，AI 也能確定這次該提交哪些修改，它就要做兩件事。
@@ -189,3 +196,5 @@ Git 原標題　自選股：將空畫面提示改為「尚未加入自選股」
 - [Anthropic 的代理程式評估入門](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 [回課程首頁](../README.md) · [下一課｜Git 都對了，標題好用嗎？](02-llm-as-judge.md)
+
+</details>

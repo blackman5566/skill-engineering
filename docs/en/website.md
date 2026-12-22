@@ -10,6 +10,8 @@ Uploading a repository and publishing a website are separate decisions. You can 
 
 Extract the whole folder. Open `index.html` and select **EN** in the upper right. Lessons and labs work offline. Switch language during Lesson 5 and you stay on Lesson 5. If you are typing a lab answer, copy anything you want to keep before switching pages. Temporary inputs may reset.
 
+Start with [a draft](../../index.html#en/lightweight), [a commit check](../../index.html#en/engineering) or [a simulated release](../../index.html#en/high-risk). Follow the coach link at the end to carry that choice into your own task.
+
 Pick a level on the [coach page](../../index.html#en/coach) to copy a starter. The choice follows you across language switches and clears on refresh. The website never runs Git commands.
 
 Find the optional workshops below the seven core lessons. Try different checks in [Check the rules](../../index.html#en/08) and change the request in [Choose a skill](../../index.html#en/09). Both activities run in the article, offline, without a model key. They do not count toward the seven core lessons.
@@ -59,7 +61,9 @@ Commit both Markdown and `web/pages.js`. When a lab changes, check each language
 
 ### Does an update preserve progress?
 
-The optional [interaction test](../../tests/workshops.cjs) simulates a reader who finished Lesson 3. It tries the three coaching levels, all four switch combinations and all four login requests, switches languages and resets each workshop. The counter must still read 1 / 7. It uses in-memory storage and leaves your browser data alone.
+When editing any of the nine lessons, follow the title with two short paragraphs. Introduce the situation, then explain the main idea. Put the walkthrough in the first `<details>` element. The site inserts the challenge just above it.
+
+The optional [interaction test](../../tests/workshops.cjs) simulates a reader who finished Lesson 3. It checks the three paths, the handoff to the coach, the nine expandable lessons, all four switch combinations and all four login requests, switches languages and resets each workshop. The counter must still read 1 / 7. It uses in-memory storage and leaves your browser data alone.
 
 ```sh
 npm install --no-save --package-lock=false --ignore-scripts marked@17.0.5 jsdom@26.1.0

@@ -338,17 +338,19 @@
 
     const heading=reader.querySelector("h1");
     heading.insertAdjacentHTML("beforebegin",`<div class="chapter-drawing">${chapterArt(n)}</div>`);
-    const heads=Array.from(reader.querySelectorAll(":scope > h2"));
-    if(n===8||n===9)window.electiveActivities.mount(reader,n,lang);
-    else if(n){
-      const task=activity(n,lang);
-      const firstTable=reader.querySelector(":scope > .table");
-      const lessonSummaries=reader.querySelectorAll(":scope > details > summary");
-      // Use existing text to set up the challenge before its explanation.
-      if(n===1)reader.querySelector(":scope > details").after(task);
-      if(n===2)firstTable.after(task);
-      if(n===4)reader.querySelector(":scope > pre").after(task);
-      if(n===5||n===7)heads[0].before(task);
+    // Each lesson opens with one idea and a challenge. The longer walkthrough
+    // is a native disclosure that also works when reading the Markdown on GitHub.
+    if(!n){
+      window.readingTools.mount(reader,lang);
+      return;
+    }
+    const full=reader.querySelector(":scope > details");
+    full.classList.add("full-lesson");
+    if(n===8||n===9)full.before(window.electiveActivities.create(n,lang));
+    else {
+      full.before(activity(n,lang));
+      const firstTable=full.querySelector(":scope > .table");
+      const lessonSummaries=full.querySelectorAll(":scope > details > summary");
       if(n===3||n===6){
         // Keep the worked answer nearby without giving it away on a tall screen.
         const answer=document.createElement("details");
@@ -356,10 +358,10 @@
         label.textContent=n===3
           ? t("看解答，每個判決對應哪個行動？","Check your answers. What happens after each verdict?")
           : t("看解答，怎麼分辨事實、猜測和決定？","Check your answers. Which clues are facts, guesses or decisions?");
-        firstTable.before(task,answer);
+        firstTable.before(answer);
         answer.append(label,firstTable);
       }
-      if(n===1||n===2)experiment(reader,n,lang);
+      if(n===1||n===2)experiment(full,n,lang);
       if([3,4,5].includes(n)){
         const summary=lessonSummaries[n===3?1:0];
         const host=document.createElement("div");
@@ -367,18 +369,6 @@
         summary.after(host);
         window.mountScoreFigure(host,n,lang);
       }
-    }
-    if(n){
-      const jump=document.createElement("button");
-      jump.type="button";
-      jump.className="jump-task";
-      jump.innerHTML=t("動手挑戰","Try a challenge")+' <span aria-hidden="true">↓</span>';
-      reader.querySelector(".eyebrow").append(jump);
-      jump.onclick=()=>{
-        const task=reader.querySelector(":scope > .activity");
-        task.tabIndex=-1;task.focus({preventScroll:true});
-        task.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-      };
     }
     window.readingTools.mount(reader,lang);
   }

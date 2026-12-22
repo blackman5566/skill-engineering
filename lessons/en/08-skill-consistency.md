@@ -4,6 +4,13 @@
 
 # Extra 1　The filenames match. How did the wrong edit get in?
 
+You changed the watchlist message and raised the limit from 10 to 20 in the same file. Only the message should go into this commit.
+
+**The filename alone can’t tell you which edit went in.** Check what changed in the commit and where the experimental value of 20 ended up.
+
+<details>
+<summary>Compare the rules, examples and checks</summary>
+
 Imagine you made two edits in `Watchlist.swift`. You changed the empty watchlist message from “No stocks” to “You haven’t added any stocks to your watchlist yet.” You also raised the display limit from 10 to 20. Today you want to commit the new message, its test and the snapshot. You’re still experimenting with the limit on your computer.
 
 The last line of your skill says, “Check that the only files in the commit are the watchlist, the test and the snapshot.” All three names match. The agent ticks the box. The next morning a teammate asks why they can suddenly see 20 stocks.
@@ -141,3 +148,5 @@ Now change just the request to “Looks good. Commit the specified message, test
 - [Try a read-only review with the coach](../../docs/en/coach.md). Give it the exercise above. Which problems did it find? Which still need your judgment?
 
 [Extra 2 · Which skill should take this request? →](09-skill-collaboration.md)
+
+</details>

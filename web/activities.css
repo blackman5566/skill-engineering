@@ -78,8 +78,6 @@
 .reader .chapter-drawing{float:right;width:clamp(104px,12vw,155px);margin:10px 0 10px 20px;transform:rotate(4deg)}
 .reader .chapter-art{display:block;width:100%}
 .reader h1+p,.reader h2{clear:both}
-.reader .jump-task{border:0;border-left:1px solid #c6cfbe;line-height:1.4;color:var(--green);font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;padding:3px 0 3px 12px}
-.jump-task:hover{text-decoration:underline;text-underline-offset:4px}
 .is-reading .reader :is(h2,details,.activity){scroll-margin-top:76px}
 .is-reading .reader>h2{position:relative}
 .is-reading .reader>h2::before{content:"";position:absolute;top:-2px;left:0;width:42px;height:3px;background:#ee9456}
@@ -103,7 +101,6 @@
 @media(max-width:420px){
  .reader .eyebrow:before{width:15px}
  .reader .chapter-drawing{width:70px}
- .reader .jump-task{font-size:12px;padding-left:8px}
 }
 
 /* In-line challenges */

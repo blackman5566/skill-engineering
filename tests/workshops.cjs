@@ -64,6 +64,13 @@ function checkHandoff() {
 for (const lang of ["zh", "en"]) {
   for (const screen of ["home", "lessons", "practice"]) {
     visit(lang + "/" + screen);
+    if (screen !== "practice") {
+      assert.deepEqual(all(".paths a").map(a=>a.hash),["lightweight","engineering","high-risk"].map(id=>"#"+lang+"/"+id));
+    }
+    if (screen === "home") {
+      assert.equal(one(".library").open, false);
+      assert.ok(!one(".paths").closest("details"));
+    }
     assert.equal(all(".row").length, 7);
     assert.deepEqual(all(".workshop").map(link => link.hash), ["#" + lang + "/08", "#" + lang + "/09"]);
     assert.equal(one("[data-count]").textContent, "1 / 7");
@@ -75,7 +82,18 @@ for (const lang of ["zh", "en"]) {
     assert.equal(all(".station-link").length, 8); // Introduction and seven core lessons.
     assert.equal(all(".extra-link").length, 2);
     assert.equal(one("[data-count]").textContent, "1 / 7");
-    if (!route.endsWith("00")) assert.ok(one(".activity"), route);
+    if (!route.endsWith("00")) {
+      const walkthrough = one(".reader > details.full-lesson");
+      assert.equal(walkthrough.open, false, route);
+      assert.ok(walkthrough.previousElementSibling.matches(".activity"), route);
+      assert.equal(all(".reader > p").length, 2, route);
+      assert.ok(walkthrough.querySelector("h2"), route);
+      one(".reading-jump button").click();
+      all("#chapter-sections button")[2].click();
+      assert.equal(walkthrough.open, true, route);
+      assert.equal(document.activeElement, walkthrough.querySelector("h2"), route);
+      walkthrough.open = false;
+    }
     if (!/\/0[89]$/.test(route)) continue;
     assert.equal(one(".extra-link.on").hash, "#" + route);
     const first = route.endsWith("08");
@@ -121,7 +139,33 @@ for (const [id, zh, en] of [
     assert.equal(copied, prompt);
   }
 }
+for (const lang of ["zh","en"]) {
+  for (const level of ["lightweight","engineering","high-risk"]) {
+    visit(lang+"/"+level);
+    assert.ok(!one("[data-count]"), level);
+    if (level === "lightweight") {
+      let text;
+      window.navigator.clipboard = {writeText(value) { text=value; }};
+      one("#copy-example").click();
+      assert.equal(text, one(".reader pre").textContent.trim());
+      assert.equal(text.split("\n\n")[0].split("\n").length, 3);
+    } else {
+      const answer = one(".path-reader details");
+      assert.equal(answer.open, false);
+      answer.open = true;
+      visit((lang === "zh" ? "en" : "zh")+"/"+level);
+      assert.equal(one(".path-reader details").open, true);
+      visit(lang+"/"+level);
+    }
+    const coach = one(".path-reader .next .btn");
+    assert.equal(coach.hash, "#"+lang+"/coach");
+    coach.onclick();
+    visit(lang+"/coach");
+    assert.equal(one(".coach-options input:checked").value, level);
+    assert.equal(one(".coach-example").hidden, false);
+  }
+}
 visit("zh/lessons");
 assert.equal(one("[data-count]").textContent, "1 / 7");
 window.close();
-console.log("Both workshops and three coaching levels passed in both languages. Saved core progress stayed at 1 / 7.");
+console.log("Three paths, nine challenges and coach handoff passed in both languages. Saved core progress stayed at 1 / 7.");

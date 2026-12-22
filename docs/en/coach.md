@@ -4,7 +4,7 @@
 
 # Build a skill with the coach
 
-Think of a task you often give AI. If it got one thing wrong, would you notice? Could you undo it? Who would it affect? Use those answers to pick a level. On the website, select a level, copy the prompt and replace the words in brackets with your task.
+Pick a task you often give AI. Choose how closely it needs checking. On the website, copy the prompt, replace the words in brackets and send it to the coach.
 
 ## Choose a level
 
@@ -14,9 +14,10 @@ Think of a task you often give AI. If it got one thing wrong, would you notice? 
 | Engineering | You repeat the job and small omissions are hard to spot, as when updating colors and icons across several apps. | Start with the icon you missed last time and build a check you can run after every update. |
 | High-risk | A mistake could affect money, permissions or live data, as with a customer refund. | Use sample data to work out who can act, who approves, when to stop and what to record. |
 
-The level determines how closely the coach checks the work. Even at the high-risk level, the coach only simulates the task. The actual refund system must block unapproved requests.
+**A local commit can fit either level.** You can review one small change yourself. If the whole team relies on the skill every day, save a few test cases so you can catch an extra edit. For high-risk work, only simulate the action. The live system must enforce approval.
 
-## Unsure which level fits?
+<details>
+<summary>Unsure which level fits?</summary>
 
 Try describing a task like this one. If you leave out the level, the coach gives examples and asks just one question in the first round. “What level does this skill need?” Reply 1, 2, 3 or “I’m not sure.” If you’re unsure, the coach recommends a level based on what could go wrong and explains why.
 
@@ -29,12 +30,18 @@ Already decided? Include “Lightweight” or your chosen level in the request. 
 
 **Will this prompt create a commit?** The prompt above asks the coach to design a skill. Once you separately install the [lightweight Git skill](../../examples/allen-git-commit-message/README.en.md), typing `$allen-git-commit-message` on its own will make a local commit when the scope is clear. Say “draft only” when you just want the text.
 
-## Try the coach without installing it
+</details>
+
+<details>
+<summary>Try the coach without installing it</summary>
 
 - **If your assistant can read project files**, start a conversation at the project root and say “Read `skills/skill-coach-en/SKILL.md` and coach me through an example in English.”
 - **If you can only paste text**, paste the [coach instructions](../../skills/skill-coach-en/SKILL.md) and mention that file access is unavailable. Include the relevant [exercise](../../skills/skill-coach-en/references/lessons.md) if needed.
 
-## Install the English coach in Codex
+</details>
+
+<details>
+<summary>Install the English coach in Codex</summary>
 
 On macOS or Linux, run this from the project root. It copies the whole English package and stops if the destination already exists. You can keep the Traditional Chinese coach installed alongside it.
 
@@ -52,7 +59,10 @@ PY
 
 Open a new conversation and look for `$skill-coach-en`. The skill works on its own. The Git snapshot in `examples/` stays in the course folder. Other tools may use different skill directories or invocation methods. If they can read files, point them to [the English coach](../../skills/skill-coach-en/SKILL.md).
 
-## Four ways to start
+</details>
+
+<details>
+<summary>Four ways to start</summary>
 
 | Goal | Try saying |
 | --- | --- |
@@ -63,7 +73,10 @@ Open a new conversation and look for `$skill-coach-en`. The skill works on its o
 
 Say “step by step” or “quickly” to change the pace. The same checks still apply. You can say “Show me once,” “Try a different case,” or “Let’s go back to the last decision.” When you practice grading, the coach lets you decide first so its answer won’t influence yours. Then you compare reasons.
 
-## What if you change your mind?
+</details>
+
+<details>
+<summary>What if you change your mind?</summary>
 
 Suppose you start with “Only list tasks that have an owner,” then correct yourself with “Include unassigned work too.” The coach should update the rule and keep unassigned tasks in the table. Now suppose Lin says “I can help.” Should the owner field say “Lin” or “Unassigned”? That’s worth asking because your answer changes what goes in the table.
 
@@ -73,7 +86,10 @@ For a clear lightweight request, you get a short draft and an example right away
 - **Pausing.** Say “Let’s pause here” for a summary. Progress stays in chat unless you approve saving an anonymized summary with the [local progress tool](../../skills/skill-coach-en/references/progress.md). In another project, first check that Git ignores `.skill-coach-en/`. The Chinese coach uses a separate folder.
 - **Read-only reviews.** The coach reports problems and evidence in chat. It writes no files, including reports and progress notes.
 
-## Try a read-only review
+</details>
+
+<details>
+<summary>Try a read-only review</summary>
 
 Start a conversation at the project root and paste this prompt. You can try the copy in this project and keep any older installation intact.
 
@@ -100,7 +116,10 @@ Code can tell you whether R2 has a matching check and whether this row says “U
 
 </details>
 
-## Try your own skill
+</details>
+
+<details>
+<summary>Try your own skill</summary>
 
 - Give the coach one skill and it will review just that one. Ask for Extra 1 to [find rules your checklist misses](../../lessons/en/08-skill-consistency.md).
 - Give it two descriptions and ask for Extra 2 to [spot requests that could match both](../../lessons/en/09-skill-collaboration.md). To find out which skill actually ran, you’ll need an activity record from that run.
@@ -108,3 +127,5 @@ Code can tell you whether R2 has a matching check and whether this row says “U
 Both exercises come with the coach. In a text-only chat, paste the [review checklist](../../skills/skill-coach-en/references/review.md) and [exercises](../../skills/skill-coach-en/references/lessons.md).
 
 Want to test the coach itself? [Eleven scenarios and review criteria](../../evals/skill-coach/README.en.md) cover wrong answers, corrections, requests that should skip coaching, writes during read-only reviews, missed checks and false alarms.
+
+</details>

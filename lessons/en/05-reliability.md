@@ -4,6 +4,13 @@
 
 # 05　It worked once. Can I rely on it?
 
+When you ask for three titles, you can use the best one. With automatic commits, a good third run won’t undo a bad second one.
+
+**Try the same task several times.** Start each trial with the same files and check what went into each commit.
+
+<details>
+<summary>Read the results of three trials</summary>
+
 The first time you ask for a watchlist commit, the agent gets it right. The second time, it includes someone else's settings change. The third time, it gets it right again.
 
 You could choose the best of three written answers. Who fixes that second commit?
@@ -79,3 +86,5 @@ The opening scores are made up for practice. To calculate the observed results, 
 - [How we grouped the trials and what the results leave open](../../evals/receipt/README.en.md)
 
 [Next, locate the first thing that went wrong →](06-error-analysis.md)
+
+</details>

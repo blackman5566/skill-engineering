@@ -4,6 +4,13 @@
 
 # 02　Will this title make sense in six months?
 
+You tell a teammate the checkout button has a new label. They ask if fewer people tap it by mistake.
+
+**Each question needs its own evidence.** You can compare the old and new screens to check the label. To check the effect, you need to know how often mistakes happened before and after.
+
+<details>
+<summary>Review 12 titles with an AI judge</summary>
+
 Six months later, a teammate asks, “Which version first showed ‘No stocks added to your watchlist yet’?” You open the Git history. Each line shows a commit ID and a title. Which words would help you spot the right commit at a glance?
 
 Now it’s your turn to review a title. The [Git diff for case A in Lesson 1](../../evals/git-commit/first-run.json) shows the files before and after the edits. In `Watchlist.swift`, the message changed from `尚無股票` (“No stocks yet”) to `尚未加入自選股` (“No stocks added to your watchlist yet”). The snapshot and the text the unit test expects changed too. You have no report from the testing tool, XCTest.
@@ -164,3 +171,5 @@ Adapted from Lesson 2 of Allen’s *AI Workflow Development Notes* (《AI Workfl
 - [Anthropic’s grader instructions for Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/grader.md)
 
 [Course home](../../README.en.md) · [Next, judge six cases before you compare answers →](03-calibration.md)
+
+</details>

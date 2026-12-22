@@ -47,7 +47,7 @@
     nav.insertBefore(menu, nav.lastElementChild);
     const [toggle, panel] = menu.children;
     // A challenge replaces its DOM node on retry. Resolve the current targets as needed.
-    const sections = () => Array.from(reader.querySelectorAll(":scope > h1, :scope > h2, :scope > .activity"));
+    const sections = () => Array.from(reader.querySelectorAll(":scope > h1, :scope > h2, :scope > .activity, :scope > .full-lesson > h2"));
     const buttons = [];
 
     function setOpen(open) {
@@ -55,7 +55,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       if (open) {
         const items = sections();
-        const section = items.filter(el => el.getBoundingClientRect().top <= nav.offsetHeight + 28).pop() || items[0];
+        const section = items.filter(el => !el.closest("details:not([open])") && el.getBoundingClientRect().top <= nav.offsetHeight + 28).pop() || items[0];
         buttons.forEach((button, i) => {
           if (items[i] === section) button.setAttribute("aria-current", "location");
           else button.removeAttribute("aria-current");
@@ -70,6 +70,8 @@
       button.onclick = () => {
         setOpen(false);
         const target = sections()[index];
+        const walkthrough = target.closest("details.full-lesson");
+        if (walkthrough) walkthrough.open = true;
         target.tabIndex = -1;
         target.focus({preventScroll:true});
         window.scrollTo(0, index === 0 ? 0 : window.scrollY + target.getBoundingClientRect().top - nav.offsetHeight - 12);

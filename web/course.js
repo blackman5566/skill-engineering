@@ -5,7 +5,7 @@ const slugs = ["","01-evals","02-llm-as-judge","03-calibration","bench","bench",
 const sections = ["baseline","reliability","diagnosis","release"];
 const units = {
   zh:[
-    ["導讀","我請 AI 幫忙提交，怎麼還得自己按「提交」？"],
+    ["導讀","只寫好提交訊息，算做完了嗎？"],
     ["檢查結果","AI 說提交了，為什麼 Git 還顯示有修改？","同一個檔案改了兩處，只想提交一處。打開 Git，看看另一處還在不在。"],
     ["AI 審標題","「修正問題」這個標題，半年後你看得懂嗎？","拿 12 個標題練習，分辨哪些寫得太含糊，哪些多說了沒證據的效果。"],
     ["比對判斷","標題沒通過，該改字還是補證據？","你想等測試數據，AI 卻叫作者重寫。用六道題找出你們的標準差在哪。"],
@@ -15,7 +15,7 @@ const units = {
     ["改版後重測","換了模型，怎麼知道老問題有沒有再出現？","把「多提交了設定頁」寫成測試。下次改版時再跑一次。"]
   ],
   en:[
-    ["Introduction","I wrote a skill. Why am I still clicking Commit?"],
+    ["Introduction","The commit message is ready. Is the job done?"],
     ["Check the result","Why does Git still show changes after a commit?","One file has two edits. Check whether the agent committed the right one and left the other alone."],
     ["Review titles","Will “Fix issue” make sense in six months?","Review 12 titles. Spot vague wording and claims that go beyond the evidence."],
     ["Compare decisions","You both said “hold on.” Do you agree on what happens next?","You want test results. The judge wants a rewrite. Compare six decisions to find out where your standards differ."],
@@ -43,10 +43,29 @@ const arrow='<span class="arr" aria-hidden="true">→</span>';
 let current, lang, page, answer={copy:false,limit:false,reveal:false};
 const t=(zh,en)=>lang==="en"?en:zh;
 const dest=id=>addr(lang,id);
+// One set of choices for the course, the practice pages and the coach.
+function levels(){
+ return [
+  ["lightweight",0,t("輕量型","Lightweight"),
+   t("幫我寫提交訊息，我自己檢查","Draft a message for me to review"),
+   t("如果需求已經清楚，請直接給我一份簡短的 Skill 草稿、一個範例和一個檢查方法。","If the task is clear, give me a short draft, an example and one quick check.")],
+  ["engineering",3,t("工程型","Engineering"),
+   t("團隊每天都要提交，怕多交一段","Check every team commit for extra edits"),
+   t("依照實際步驟找出容易出錯的地方，幫我設計改版後能重跑的測試。","Walk through the steps where things can go wrong and design tests I can repeat after changes.")],
+  ["high-risk",7,t("高風險型","High-risk"),
+   t("正式發版前，擋下沒核准的版本","Block a release without approval"),
+   t("先釐清誰能核准、何時要停下、要留哪些紀錄。只做模擬，不操作正式環境。","Identify who can approve actions, when to stop and what to record. Simulate the workflow without touching production.")]
+ ];
+}
+function pathLinks(){
+ return `<nav class="paths" aria-label="${t("挑一個例子試試","Choose one example")}">
+  ${levels().map(([id,,label,job])=>`<a href="${dest(id)}"><strong>${label}</strong><span>${job}</span>${arrow}</a>`).join("")}
+ </nav>`;
+}
 function nav(){
  const links=[["lessons","課程","Lessons"],["practice","實驗室","Labs"],["coach","教練","Coach"],["sources","參考資料","Sources"]];
  get("bar").innerHTML=`<a class="brand" href="${dest("home")}"><img src="web/mark.svg" alt="">Skill Engineering</a>
- <nav class="nav" aria-label="${t("主選單","Main menu")}">${links.map(([key,zh,en])=>`<a class="${key===page||key==="lessons"&&/^0\d$/.test(page)?"on":""}" href="${dest(key)}">${t(zh,en)}</a>`).join("")}</nav>
+ <nav class="nav" aria-label="${t("主選單","Main menu")}">${links.map(([key,zh,en])=>`<a class="${key===page||key==="lessons"&&(/^0\d$/.test(page)||levels().some(([id])=>id===page))?"on":""}" href="${dest(key)}">${t(zh,en)}</a>`).join("")}</nav>
  <div class="langs" aria-label="Language"><a lang="zh-Hant" class="${t("on","")}" href="${addr("zh",page)}">繁中</a><a lang="en" class="${t("","on")}" href="${addr("en",page)}">EN</a></div>`;
  get("foot").innerHTML=`<span>Allen　/　${t("AI 工作流開發筆記","AI workflow field notes")}</span>
  <div><a href="${dest("glossary")}">${t("名詞表","Glossary")}</a><a href="${dest("redesign")}">${t("Git Skill 改版練習","Git redesign")}</a><a href="${dest("home")}">${t("首頁","Home")} ↑</a></div>`;
@@ -84,14 +103,14 @@ function electiveLinks(sidebar=false){
  }).join("");
 }
 function listing(practice=false, warmup=false){
- return `<div class="topline"><h2>${practice?t("離線實驗室","Hands-on labs"):t("七堂課","Seven lessons")}</h2><a class="mini" href="labs/notebook/${t("","en/")}index.html">${t("速查筆記","Quick reference")} ↗</a></div>
+ return `<div class="topline"><h2>${practice?t("離線實驗室","Hands-on labs"):t("工程型選讀","Engineering lessons")}</h2><a class="mini" href="labs/notebook/${t("","en/")}index.html">${t("速查筆記","Quick reference")} ↗</a></div>
  <div class="${warmup?"shelf":"catalog"}"><div class="lesson-list">
  ${courseActivities.progress(lang)}
  ${units[lang].slice(1).map(([label,title,desc],i)=>`<div class="row"><a href="${practice?lab(lang,i+1):dest(fmt(i+1))}">${chapterArt(i+1)}<span class="listed"><span class="chapter-name"><span class="num">${fmt(i+1)}</span> ${label} <span data-badge="${i+1}"></span></span>
  <span>${title}</span>${warmup?"":"<small>"+desc+"</small>"}</span></a><a class="mini" href="${lab(lang,i+1)}">${t("練習","Lab")} ↗</a></div>`).join("")}
  </div>${warmup?card():""}</div>
  <section class="optional" aria-labelledby="optional-title">
- <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("自由選讀，不影響七堂主課的進度。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
+ <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("挑你想試的練習，進度分開算。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
  <div class="workshops">${electiveLinks()}</div></section>
  <section class="join"><div><h3>${t("你想把哪件事交給 AI？","What would you like AI to do for you?")}</h3>
  <p>${t("從每天都會做的一件事開始。選好等級，教練會帶你寫出做法，再一起想怎麼檢查。","Pick a task you do often. Choose a level, then work with the coach to write the steps and decide how to check the result.")}</p></div><a class="btn" href="${dest("coach")}">${t("選擇 Skill 等級","Choose a skill level")} ${arrow}</a></section>`;
@@ -99,12 +118,13 @@ function listing(practice=false, warmup=false){
 function home(){
  get("app").innerHTML=`<section class="hero"><div class="lede">
  <div class="eyebrow">${t("ALLEN 的工程筆記　／　AI 工作流","ALLEN’S FIELD NOTES　/　AI SKILLS")}</div>
- <h1>${t("AI 說做完了，<br><em>你會怎麼驗？</em>","Your agent says<br>it’s done.<br><em>How do you know?</em>")}</h1>
- <p>${t("我請 AI 幫我提交程式碼。它把說明寫得很清楚，我打開 Git 一看，卻沒有新的提交。這七堂課就從那次經驗開始，帶你把做事的方法寫成 Skill，再檢查 AI 有沒有照做。","I asked AI to commit my code. It wrote a great message, but Git showed no new commit. In seven lessons, learn to turn your own process into a skill and check what the agent actually did.")}</p>
- <div class="actions"><a class="btn" href="${dest("01")}">${t("開始第一課","Start lesson 1")} ${arrow}</a><a class="link" href="${dest("00")}">${t("先看我的經驗","Read the story")}</a></div></div>
+ <h1>${t("你想讓 AI<br><em>幫到哪一步？</em>","What should<br><em>AI do for you?</em>")}</h1>
+ <p>${t("把你平常做事的方法寫下來，讓 AI 下次照著做，這就是 Skill。選一個你用得到的例子就好，不用三種都學。","A skill tells AI how you like a job done. Pick the one task you need. You can stop after that exercise.")}</p>
+ ${pathLinks()}</div>
  <div class="illustration">${workbenchArt()}
  <button class="replay" type="button" aria-label="${t("重播插圖動畫","Replay illustration")}" title="${t("重播插圖動畫","Replay illustration")}">
- <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></svg></button></div></section>${listing(false,true)}`;
+ <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></svg></button></div></section>
+ <details class="library"><summary>${t("想自己設計測試？挑一堂課看","Want to design tests? Browse the lessons")}</summary>${listing(false,true)}</details>`;
  const stage=document.querySelector(".illustration");
  if(matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches){
   stage.onpointermove=event=>{
@@ -129,20 +149,16 @@ function mountCoachLevels(reader){
  const title=reader.querySelector(":scope > h2");
  const table=title?.nextElementSibling;
  if(title?.textContent!==t("先選等級","Choose a level")||!table?.matches(".table"))return;
- const levels=[
-  ["lightweight",0,t("輕量型","Lightweight"),t("如果需求已經清楚，請直接給我一份簡短的 Skill 草稿、一個範例和一個檢查方法。","If the task is clear, give me a short draft, an example and one quick check.")],
-  ["engineering",3,t("工程型","Engineering"),t("依照實際步驟找出容易出錯的地方，幫我設計改版後能重跑的測試。","Walk through the steps where things can go wrong and design tests I can repeat after changes.")],
-  ["high-risk",7,t("高風險型","High-risk"),t("先釐清誰能核准、何時要停下、要留哪些紀錄。只做模擬，不操作正式環境。","Identify who can approve actions, when to stop and what to record. Simulate the workflow without touching production.")],
- ];
+ const choices=levels();
  // Use the same examples and explanations as the Markdown guide.
  const rows=Array.from(table.querySelectorAll("tbody tr"));
- if(rows.length!==levels.length||rows.some((row,i)=>row.cells.length!==3||row.cells[0].textContent.trim()!==levels[i][2]))return;
+ if(rows.length!==choices.length||rows.some((row,i)=>row.cells.length!==3||row.cells[0].textContent.trim()!==choices[i][2]))return;
  title.id="coach-level-title";
  title.textContent=t("你希望這個 Skill 做到哪個等級？","What level does this skill need?");
  const box=document.createElement("div");
  box.className="coach-levels";
  box.innerHTML=`<div class="coach-options" role="radiogroup" aria-labelledby="coach-level-title">
-   ${levels.map(([value,art,label],i)=>`<label>
+   ${choices.map(([value,art,label],i)=>`<label>
      ${chapterArt(art)}<strong>${label}</strong>
      <input type="radio" name="coach-level" value="${value}" aria-label="${label}" aria-describedby="level-${value}"${value===coachLevel?" checked":""}>
      <span id="level-${value}">${rows[i].cells[1].innerHTML}<small>${rows[i].cells[2].innerHTML}</small></span>
@@ -158,24 +174,58 @@ function mountCoachLevels(reader){
  const starter=get("coach-starter"), feedback=get("coach-feedback");
  function showPrompt(value){
   coachLevel=value;
-  const [, ,label,steps]=levels.find(([id])=>id===value);
+  const [,,label,,steps]=choices.find(([id])=>id===value);
   starter.parentElement.hidden=false;
   starter.textContent=t(`$skill-coach 我選${label}。我想做一個 Skill，幫我【工作內容】。`,`$skill-coach-en I choose ${label}. Help me build a skill to [describe the task]. `)+steps;
   feedback.textContent=t("把【工作內容】換成你的任務，再貼給教練。","Replace the brackets with your task and send it to the coach.");
  }
  box.onchange=event=>showPrompt(event.target.value);
  if(coachLevel)showPrompt(coachLevel);
- get("coach-copy").onclick=async()=>{
-  const text=starter.textContent;
+ copyText(get("coach-copy"),starter,feedback,t("已複製。記得換掉【工作內容】。","Copied. Remember to replace the bracketed text."));
+}
+function copyText(button,source,feedback,success){
+ button.onclick=async()=>{
+  const text=source.textContent.trim();
   try{
    await navigator.clipboard.writeText(text);
-   if(starter.textContent===text)feedback.textContent=t("已複製。記得換掉【工作內容】。","Copied. Remember to replace the bracketed text.");
+   if(source.textContent.trim()===text)feedback.textContent=success;
   }catch{
-   if(!starter.isConnected||starter.textContent!==text)return;
-   window.getSelection().selectAllChildren(starter);
-   feedback.textContent=t("請手動複製選取的文字。","Copy the selected prompt manually.");
+   if(!source.isConnected||source.textContent.trim()!==text)return;
+   window.getSelection().selectAllChildren(source);
+   feedback.textContent=t("請手動複製選取的文字。","Copy the selected text manually.");
   }
  };
+}
+function readPath(){
+ const [,art,label]=levels().find(([id])=>id===page);
+ get("app").innerHTML=`<article class="reader path-reader">
+  <div class="eyebrow"><a href="${dest("home")}">← ${t("換個練習","Choose a different task")}</a>　/　${label}</div>
+  <div class="chapter-drawing">${chapterArt(art)}</div>
+  ${info[lang+"/"+page].html}
+  <div class="next"><a href="${dest("home")}">← ${t("回首頁","Home")}</a>
+   <a class="btn" href="${dest("coach")}">${t("用教練做自己的 Skill","Try your own task with the coach")} ${arrow}</a></div>
+ </article>`;
+ const reader=document.querySelector(".path-reader");
+ reader.querySelector(".next .btn").onclick=()=>{coachLevel=page};
+ if(page==="lightweight"){
+  const example=reader.querySelector("pre");
+  example.insertAdjacentHTML("beforebegin",`<div class="copy-line">
+   <span id="copy-result" role="status"></span>
+   <button class="mini" type="button" id="copy-example">${t("複製規則和範例","Copy rules and example")}</button></div>`);
+  copyText(get("copy-example"),example,get("copy-result"),t("複製好了，貼到新對話試試。","Copied. Try it in a new chat."));
+ }
+ if(page==="high-risk"){
+  // Let readers decide before showing each answer. The Markdown has both columns.
+  const table=reader.querySelector(".table");
+  table.previousElementSibling.textContent=t("先看第一列。接下來每次只換一個條件，想想該不該放行，再點開看答案。","Start with the first row. Change one condition at a time. Would you allow the release? Reveal each decision to check.");
+  for(const cell of table.querySelectorAll("tbody tr:not(:first-child) td:last-child")){
+   const answer=document.createElement("details");
+   const summary=document.createElement("summary");
+   summary.textContent=t("看答案","Reveal");
+   answer.append(summary,...cell.childNodes);
+   cell.append(answer);
+  }
+ }
 }
 function read(){
  const num=Number(page);
@@ -183,9 +233,9 @@ function read(){
  const workshop=extras[page]?.[lang];
  const data=info[lang+"/"+page];
  const back=Number.isInteger(num)&&num>0?fmt(num-1):"lessons";
- const next=unit&&num<7?fmt(num+1):page==="08"?"09":page==="coach"?"redesign":"coach";
+ const next=page==="00"?"lightweight":unit&&num<7?fmt(num+1):page==="08"?"09":page==="coach"?"redesign":"coach";
  const backLabel=back==="lessons"?t("課程","Lessons"):page==="08"?t("第七課","Lesson 7"):page==="09"?extras["08"][lang][0]:t("上一課","Previous");
- const nextLabel=next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):next==="09"?extras["09"][lang][0]:t("下一課","Next lesson");
+ const nextLabel=next==="lightweight"?t("試寫一份草稿","Try a draft"):next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):next==="09"?extras["09"][lang][0]:t("選讀下一課","Next lesson");
  const more=[["coach",t("教練用法","Use the coach")],["glossary",t("名詞表","Glossary")],["sources",t("方法與出處","Sources")]];
  const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("教練怎麼測、怎樣算通過","Coach scenarios and criteria")}</a></p>`:"";
  get("app").innerHTML=`<div class="booknav"><a href="${dest("lessons")}">← ${t("全部課程","All lessons")}</a>
@@ -199,8 +249,9 @@ function read(){
  ${data.html}${extra}<div class="next"><a href="${dest(back)}">← ${backLabel}</a>
  <a class="btn" href="${dest(next)}">${nextLabel} ${arrow}</a></div></article></div>`;
  const reader=document.querySelector(".reader");
- const p=reader.querySelector(":scope > p:last-of-type");
- if (p && p.nextElementSibling?.classList.contains("next")) {
+ const walkthrough=reader.querySelector(":scope > details");
+ const p=(num>0?walkthrough:reader)?.querySelector(":scope > p:last-of-type");
+ if (p && (p.nextElementSibling?.classList.contains("next")||!p.nextElementSibling)) {
    const links=Array.from(p.querySelectorAll("a"));
    const plain=p.cloneNode(true);
    plain.querySelectorAll("a").forEach(a=>a.remove());
@@ -214,7 +265,7 @@ function render(){
  const [requested,slug]=location.hash.slice(1).split("/");
  const samePage=current&&page===slug&&requested!==lang;
  const rel=window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
- const open=Array.from(document.querySelectorAll(".reader details")).map(d=>d.open);
+ const open=Array.from(document.querySelectorAll("#app details")).map(d=>d.open);
  lang=(requested==="en"||(!requested&&location.pathname.endsWith("/index.en.html")))?"en":"zh";
  page=["home","practice","lessons"].includes(slug)||Object.hasOwn(info,lang+"/"+slug)?slug:"home";
  current=lang+"/"+page;
@@ -222,12 +273,15 @@ function render(){
  nav();
  document.body.classList.toggle("is-reading",/^0\d$/.test(page));
  if(page==="home")home();
+ else if(levels().some(([id])=>id===page))readPath();
  else if(["lessons","practice"].includes(page)){
-   get("app").innerHTML=`<section style="padding-top:42px">${listing(page==="practice")}</section>`;
+   get("app").innerHTML=`<section class="catalog-start">${page==="lessons"?`<h1>${t("今天想做哪件事？","What do you want to do today?")}</h1>
+    <p>${t("挑一個練習就好。下面的七堂課和兩堂延伸課，有需要再看。","Pick one exercise. The seven lessons and two workshops below are optional.")}
+    <a href="${dest("00")}">${t("先看我的經驗","Read the story")}</a></p>${pathLinks()}`:""}${listing(page==="practice")}</section>`;
  }else read();
  courseActivities.update(lang);
  document.title=(document.querySelector("main h1,main h2")?.innerText.replaceAll("\n"," ")||"Skill Engineering")+" · Allen";
- if(samePage)document.querySelectorAll(".reader details").forEach((d,i)=>d.open=!!open[i]);
+ if(samePage)document.querySelectorAll("#app details").forEach((d,i)=>d.open=!!open[i]);
  window.scrollTo(0,samePage?rel*(document.documentElement.scrollHeight-window.innerHeight):0);
 }
 window.addEventListener("hashchange",render);

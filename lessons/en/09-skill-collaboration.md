@@ -4,6 +4,13 @@
 
 # Extra 2　Which skill should take this request?
 
+“Show me a preview” and “Build this in the app” can come with exactly the same login screen design.
+
+**Choose a skill based on the requested result.** The image alone doesn’t tell you whether you can edit the project files.
+
+<details>
+<summary>Test which skill handles each request</summary>
+
 Imagine you attach a mockup and say, “Make the login screen look like this. Don't commit yet.” The screen looks good. Then you open Git. There’s a new commit, and it includes a shortcut developers use to skip login and preview the screen.
 
 You have two skills installed, Feature Delivery and Design Preview. Did Design Preview add that shortcut? Think about what you can tell from Git alone.
@@ -134,3 +141,5 @@ For each attempt, record the request, available skills and versions, which skill
 - [Git skill redesign exercise](../../examples/allen-git-commit-message/README.en.md). What would you do if the staging area and the conversation pointed to different tasks?
 
 [Work with the coach on your own case →](../../docs/en/coach.md)
+
+</details>

@@ -4,6 +4,13 @@
 
 # 04　我多寫了一條規則，怎麼知道有沒有用？
 
+你在 Skill 裡加了一句「回報時照抄 Git 標題」。這次 AI 抄對了。原本那一版也做得到嗎？
+
+**讓新舊兩版抄同一批標題。** 再拿每份回覆跟 Git 原文逐字比，連標點都要看。
+
+<details>
+<summary>看新舊兩版怎麼用同一批題目比較</summary>
+
 同事想把這次修改的標題貼進發版紀錄。這是第一課的 [A 題紀錄](../evals/git-commit/first-run.json)。如果直接從 AI 的回覆複製標題，貼出來會跟 Git 裡的一模一樣嗎？
 
 ```text
@@ -97,3 +104,5 @@ python3 evals/receipt/experiment.py report
 - [兩版的完整回答](../evals/receipt/runs.json)與[實驗限制](../evals/receipt/README.md)
 
 [下一課，同一題再跑兩遍 →](05-reliability.md)
+
+</details>

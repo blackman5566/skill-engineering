@@ -4,6 +4,8 @@
 
 ## 待發佈
 
+- 首頁可以直接選[寫草稿](docs/lightweight.md)、[檢查提交](docs/engineering.md)或[模擬發版](docs/high-risk.md)。原本九堂課都先講一個重點，想看完整步驟再展開。
+
 - [教練](docs/coach.md) 先說明輕量型、工程型和高風險型。已選過就不重問。中英文網頁能選等級、複製開場白。
 - [Git 改版練習](examples/allen-git-commit-message/README.md) 補上輕量版，單獨叫用時提交到本機，標題下方逐檔編號。原始快照和試跑紀錄保留。
 

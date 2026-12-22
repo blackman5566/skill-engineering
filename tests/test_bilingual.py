@@ -27,6 +27,7 @@ class Bilingual(unittest.TestCase):
         source = (ROOT/"web/pages.js").read_text(encoding="utf-8")
         pages = json.loads(source.split("=", 1)[1].strip().rstrip(";"))
         expected = {f"{lang}/{i:02}" for lang in ("zh", "en") for i in range(10)}
+        expected.update(f"{lang}/{level}" for lang in ("zh", "en") for level in ("lightweight", "engineering", "high-risk"))
         self.assertTrue(expected.issubset(pages))
         for route, data in pages.items():
             lang, chapter = route.split("/")
@@ -35,6 +36,10 @@ class Bilingual(unittest.TestCase):
             original = (ROOT/data["file"]).read_bytes()
             self.assertEqual(sha256(original).hexdigest(), data["hash"], "Rebuild pages for "+route)
             self.assertIn("<h1>", data["html"])
+            if chapter.isdigit() and int(chapter):
+                brief, full = data["html"].split("<details>", 1)
+                self.assertEqual(brief.count("<p>"), 2, route)
+                self.assertIn("<h2>", full, route)
             for link in Links(data["html"]).targets:
                 if link.startswith("#"):
                     self.assertTrue(link[1:] in pages or link[1:] in {"zh/home", "en/home"}, link)

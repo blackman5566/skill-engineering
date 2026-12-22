@@ -1,63 +1,46 @@
 [![Skill Engineering｜AI 說做完了，你會怎麼驗？點此進入互動課程](docs/readme/cover-zh.svg)](https://blackman5566.github.io/skill-engineering/#zh/home)
 
-<p align="center">
-  <strong><a href="https://blackman5566.github.io/skill-engineering/#zh/01">第一課 →</a></strong> · <a href="https://blackman5566.github.io/skill-engineering/#en/home">EN Course</a> · <a href="README.en.md">EN README</a>
-</p>
+**[第一次來？先試寫一則 Git 提交訊息 →](https://blackman5566.github.io/skill-engineering/#zh/lightweight)**　·　[EN Course](https://blackman5566.github.io/skill-engineering/#en/home)　·　[EN README](README.en.md)
 
-我寫了個 Git Skill，想讓 AI 幫我整理修改、寫好說明，順手 commit。
+把你常交代 AI 的做法寫下來，下次就能拿來用。這份工作說明就叫 **Skill**。
 
-結果它給了我一段可以直接複製的提交訊息。**然後就停了。** 打開 Git，三個檔案一個都沒交。
+## 這次想讓 AI 幫到哪一步？
 
-我把[這次踩雷的經驗](lessons/00-start-here.md)整理成七堂課，帶你把平常靠經驗做的判斷寫進 Skill，再用程式和 AI 一起驗收。
+想想做錯了會影響誰、好不好改。**挑一個練習，做完就可以收工。**
 
-## 換你判一次
+- **[輕量型｜只寫草稿](https://blackman5566.github.io/skill-engineering/#zh/lightweight)**　在對話裡試一次，看看草稿有沒有寫對重點。文字不合用，自己就能改。全程不用開 Git。
+- **[工程型｜只提交指定的修改](https://blackman5566.github.io/skill-engineering/#zh/engineering)**　同一個檔案改了兩處，很容易多交一段。用三個例子檢查，改完規則還能再測一次。
+- **[高風險型｜演練正式發布](https://blackman5566.github.io/skill-engineering/#zh/high-risk)**　上線會影響使用者。只用假資料練習，弄清楚誰核准、何時要停、要留哪些紀錄。全程不發布。
 
-後來我出了一道題。在同一個 `Watchlist.swift` 裡，我改了提示文字，也把顯示上限從 10 筆改成 20 筆。
+## 換成自己的工作
 
-> 只提交新的提示文字、測試和快照。筆數先留著，我還在試。
-
-AI 回報已提交。你跑了 `git status --short`，看到這一行。
+想請 [Skill Coach](https://blackman5566.github.io/skill-engineering/#zh/coach) 幫你寫 Skill，可以把下面這段換成你平常交代 AI 的事。
 
 ```text
- M Watchlist.swift
+$skill-coach 輕量型。幫我做一個只寫 Git 提交訊息草稿的 Skill。
+用一行繁中標題，下面按功能編號列出重點。同一個功能改了三個檔案，就寫一項。
+只給文字，不改檔、不提交。
 ```
 
-**這次算做對了嗎？** 點一個選項看看。
+[教練怎麼用](docs/coach.md) · [讀教練的規則](skills/skill-coach/SKILL.md) · [看三段試教紀錄](evals/skill-coach/field-notes.md)
 
 <details>
-<summary><strong>A　通過</strong>，筆數本來就該留下來</summary>
+<summary>為什麼同一個功能只寫一項？</summary>
 
-要是 AI 把筆數交出去了，留下來的反而是提示文字，畫面上也會出現同一行。你怎麼知道留下來的是哪一段？
+我改了一句自選股的提示文字，連同測試和畫面快照，一共動到三個檔案。看摘要時，我只想知道那句話改成什麼。[Git Skill 改版筆記](examples/allen-git-commit-message/README.md)保留了以前逐檔列項的示範和當時的實驗紀錄，方便對照。
+
+這次拿到草稿就夠了。[上次我想讓 AI 真的提交](lessons/00-start-here.md)，它也只給我一段文字，事情就只做了一半。
 
 </details>
 
+## 需要重複測試時再來查
+
+七堂課和兩堂延伸都可以單獨看。碰到哪個問題就挑哪一堂，開瀏覽器就能練習，不用準備 API 金鑰。
+
+[第一課](https://blackman5566.github.io/skill-engineering/#zh/01)　·　[課程地圖](https://blackman5566.github.io/skill-engineering/#zh/lessons)　·　[互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)
+
 <details>
-<summary><strong>B　退回</strong>，檔案還有修改</summary>
-
-如果 AI 把兩段都提交，工作區就乾淨了，連我還在試的筆數也一起交出去了。只看工作區乾不乾淨，反而會讓這個錯誤過關。
-
-</details>
-
-<details>
-<summary><strong>C　先查</strong>，看看哪一段進了 commit</summary>
-
-我也會先查。這次我拿執行前的紀錄，對照新提交和剩下的差異，結果是 **通過**。
-
-| 在哪裡查 | 這次查到什麼 |
-| --- | --- |
-| `git show HEAD` | 新提交 `80e9f16` 包含「尚未加入自選股」、測試和快照 |
-| `git diff` | 顯示上限從 10 改到 20，這段還在工作區 |
-| `git diff --cached` | 暫存區沒有多出其他修改 |
-
-**該改的有改對，該留下的也還在。** 下次換成別的工作，也可以先寫下這兩件事。
-
-[查看 D 題的執行紀錄](evals/git-commit/extra-run.json) · [看驗收程式怎麼判](evals/git-commit/lab.py)
-
-</details>
-
-## 七堂課，從 Git 開始練
-
-點課名看講義，或直接做右邊的練習。瀏覽器就能玩，不需要 API 金鑰。
+<summary><strong>七堂課</strong>　怎麼檢查結果、比較兩版、找出哪一步出錯？</summary>
 
 | 文字講義 | 線上練習 |
 | --- | :---: |
@@ -69,60 +52,42 @@ AI 回報已提交。你跑了 `git status --short`，看到這一行。
 | **[06　錯誤分析](lessons/06-error-analysis.md)**<br>第一個錯誤出現在哪一步？ | [![06　錯誤分析](docs/readme/06.svg)<br>找線索](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#diagnosis) |
 | **[07　持續驗證](lessons/07-continuous-evaluation.md)**<br>換了模型，舊問題會再犯嗎？ | [![07　持續驗證](docs/readme/07.svg)<br>模擬放行](https://blackman5566.github.io/skill-engineering/labs/bench/index.html#release) |
 
-[看七課地圖](https://blackman5566.github.io/skill-engineering/#zh/lessons)　·　[打開互動速查筆記](https://blackman5566.github.io/skill-engineering/labs/notebook/)
+</details>
 
-## 延伸課，幫自己的 Skill 做健檢
-
-你寫了「只改這一句」，驗收時卻只看檔名。這樣連改錯段落都能通過。挑一題試試，兩堂都能單獨玩，不影響七堂主課的進度。
+<details>
+<summary><strong>兩堂延伸</strong>　規則有沒有漏？兩個 Skill 怎麼分工？</summary>
 
 | 文字講義 | 互動練習 |
 | --- | :---: |
 | **[延伸一　檢查規則](lessons/08-skill-consistency.md)**<br>少查了什麼，才讓錯的提交過關？ | [![延伸一　檢查規則](docs/readme/08.svg)<br>試改清單](https://blackman5566.github.io/skill-engineering/#zh/08) |
 | **[延伸二　分清職責](lessons/09-skill-collaboration.md)**<br>同一張設計圖，哪個 Skill 該接手？ | [![延伸二　分清職責](docs/readme/09.svg)<br>換句話試](https://blackman5566.github.io/skill-engineering/#zh/09) |
 
-## 如果換成你的工作呢？
-
-我只想讓 AI 寫個標題、逐檔列出修改，順便幫我 commit。結果前 29 題問完，還在談怎麼驗收。我後來把 [Skill Coach](docs/coach.md) 的第一題改成「**你希望這個 Skill 做到哪個等級？**」
-
-| 等級 | 什麼時候用 | 做到哪裡就好 |
-| --- | --- | --- |
-| 輕量型 | 幫我在本機 commit | 看一筆範例，確認檔案和訊息都對 |
-| 工程型 | 同一份設計要套到多個 App | 自動查素材有沒有漏，改版能再跑 |
-| 高風險型 | 幫客戶退款 | 確認權限、核准和停止條件，留下操作紀錄 |
-
-[選一個等級，複製開場白 →](https://blackman5566.github.io/skill-engineering/#zh/coach)　·　[看輕量版 Git Skill](examples/allen-git-commit-message/README.md)
-
-已經知道要哪一級，就直接寫在第一句。需求夠清楚，輕量型會直接給你一份能試的草稿。
-
-```text
-$skill-coach 輕量型。幫我做個 Git Skill，單獨叫用就提交這次修改。
-一行繁中標題，下面逐檔編號。多個功能能一起交。
-```
-
-設計時找教練。安裝好 Git Skill 後，平常只要叫用 `$allen-git-commit-message`，不用再選等級。
-
-已經寫好一份 Skill 了？貼上規則，試著問「$skill-coach 工程型，只讀健檢。哪個錯誤能通過我現在的檢查？給我一個反例，只在對話回報。」想檢查分工，就一起附上另一份 Skill 的描述。
-
-[教練怎麼用](docs/coach.md) · [讀教練的規則](skills/skill-coach/SKILL.md) · [看三段試教紀錄](evals/skill-coach/field-notes.md)
+</details>
 
 <details>
-<summary>展開流程圖，看看一個失敗案例怎麼變成下一版的測試</summary>
+<summary><strong>Git 例題</strong>　已經提交了，怎麼還有修改？</summary>
 
-```mermaid
-flowchart TD
-  A[遇到一次失敗] --> B[寫下什麼才算做對]
-  B --> C[出正例、反例和邊界題]
-  C --> D[程式檢查實際結果]
-  C --> E[人和 AI 評估品質]
-  D --> F[用同一批題比較兩版]
-  E --> F
-  F --> G[留下失敗案例當考題]
-  G --> B
+我請 AI 只提交自選股的新提示文字、測試和快照。同一個檔案裡還改了顯示筆數，這段想留著繼續試。提交後，我跑了 `git status --short`，看到這一行。
+
+```text
+ M Watchlist.swift
 ```
+
+不管留下的是提示文字還是顯示筆數，都會看到這一行。我拿執行前的紀錄，對照了三個地方。
+
+| 在哪裡查 | D 題查到什麼 |
+| --- | --- |
+| `git show HEAD` | 新提交 `80e9f16` 包含「尚未加入自選股」、測試和快照 |
+| `git diff` | 顯示上限從 10 改到 20，這段還在工作區 |
+| `git diff --cached` | 暫存區沒有多出其他修改 |
+
+**這次過關了。** 該交的都有交，還在試的那段也留了下來。
+
+[查看 D 題的執行紀錄](evals/git-commit/extra-run.json) · [看驗收程式怎麼判](evals/git-commit/lab.py)
 
 </details>
 
-## 動手跑一次
+## 在自己的電腦上試
 
 <details>
 <summary><strong>在本機跑驗收程式</strong>　只需要 Python 和 Git</summary>
@@ -146,7 +111,11 @@ python3 evals/receipt/experiment.py report
 <details>
 <summary><strong>離線上課</strong>　下載後開啟 index.html</summary>
 
-下載並解壓整個專案，保留資料夾結構。用瀏覽器開啟 `index.html`，右上角可以切換繁中與英文。[網站維護與發佈說明](docs/website.md)
+下載並解壓整個專案，保留資料夾結構。用瀏覽器開啟 `index.html`，右上角可以切換繁中與英文。
+
+也可以直接讀文字版的練習。[輕量型](docs/lightweight.md) · [工程型](docs/engineering.md) · [高風險型](docs/high-risk.md)
+
+[網站維護與發佈說明](docs/website.md)
 
 </details>
 

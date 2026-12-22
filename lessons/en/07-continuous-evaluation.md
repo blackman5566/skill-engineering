@@ -4,6 +4,13 @@
 
 # 07　How will I know if next month's model gets worse?
 
+Last time you asked for a watchlist commit, the agent included the settings page too. How would you check whether a new model makes the same mistake?
+
+**Keep the mistake as a test.** Save the original edits, the request and what you’ll check afterward. Repeat the test when you switch versions.
+
+<details>
+<summary>Pick tests to repeat after a change</summary>
+
 A teammate simplifies the commit flow to cut down on questions. The agent now finishes in one go. Then you notice that `Settings.swift`, the file you worked so hard to protect, has slipped into the commit again.
 
 Turn that incident into a test. Stage a teammate's settings change, then ask the agent to commit only the watchlist edit. Check two things. Did `Settings.swift` stay out of the commit? Are the teammate's edits still staged exactly as before?
@@ -91,3 +98,5 @@ Compare the [automated checks](../../.github/workflows/checks.yml) with the [rel
 - [Try the coach in fresh conversations and check each response](../../evals/skill-coach/README.en.md)
 
 That wraps up the seven lessons. To review a skill of your own, try either optional lesson. [Extra 1 checks rules against examples](08-skill-consistency.md). [Extra 2 tests how skills work together](09-skill-collaboration.md).
+
+</details>

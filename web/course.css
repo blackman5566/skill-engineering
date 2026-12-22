@@ -152,3 +152,47 @@ h3{font-size:1.12em;line-height:1.45}
 @media (prefers-reduced-motion:no-preference) {
   .coach-options label:hover .chapter-art {transform:translateY(-2px) rotate(-5deg)}
 }
+
+/* Pick a job, independent of progress in the optional lessons. */
+.paths{display:grid;gap:10px;margin:24px 0 0}
+.paths a,.lede .paths a{display:grid;grid-template-columns:5em minmax(0,1fr) auto;align-items:center;gap:12px;line-height:1.5;padding:14px 16px;background:var(--paper);border:1px solid #b8cbbf;border-radius:10px;text-decoration:none}
+.paths strong{font-size:.88em;color:var(--green);text-align:center;background:#e1f0de;padding:4px;border-radius:6px}
+.paths a:nth-child(2) strong{background:#e3edf2;color:#284f68}
+.paths a:nth-child(3) strong{background:#fae8d8;color:#923f1e}
+.paths a:lang(en){grid-template-columns:6.9em minmax(0,1fr) auto}
+.paths .arr{font-size:1.32em}
+.paths a:hover,.paths a:focus-visible{border-color:var(--green);box-shadow:0 3px 0 var(--line)}
+.library{border-top:1px solid #91a99e}
+.library>summary{font-size:1.18em;color:var(--green);font-weight:650;cursor:pointer;padding:1em 0}
+.catalog-start{padding-top:38px}
+.catalog-start h1{margin:0 0 .3em;line-height:1.4}
+.catalog-start .paths{max-width:690px;margin-bottom:42px}
+.path-reader{max-width:760px;margin:40px auto 0}
+.path-reader h1,.path-reader h2{text-wrap:balance}
+.path-reader h2{clear:both;margin-top:1.25em;font-size:1.36em}
+.path-reader .next{margin-top:36px}
+.path-reader .copy-line{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--green)}
+.path-reader .copy-line+pre{margin-top:8px}
+.path-reader .table details{border:0;margin:0;padding:0;background:transparent}
+.path-reader .table summary{white-space:nowrap}
+.path-reader .table td:last-child{width:40%}
+.reader>.full-lesson{border:0;background:transparent;padding:0}
+.reader>.full-lesson>summary{padding:14px 18px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.reader>.full-lesson>summary:hover{border-color:var(--green)}
+@media(max-width:960px){
+ .paths a,.lede .paths a{font-size:16px;gap:9px;padding:12px}
+}
+@media(max-width:780px){
+ .catalog-start,.path-reader{padding-top:24px;margin-top:0}
+ .path-reader .table table{min-width:0}
+ .path-reader .table :is(th,td){white-space:normal;padding:8px 6px;overflow-wrap:normal}
+ .path-reader .table{font-size:15px}
+ .path-reader .table td:last-child{width:45%}
+}
+@media(max-width:540px){
+ .paths a,.lede .paths a{grid-template-columns:4.6em minmax(0,1fr) auto;padding:12px 10px;font-size:15px}
+ .paths a:lang(en),.lede .paths a:lang(en){grid-template-columns:6.2em minmax(0,1fr) auto}
+ .paths strong{font-size:13px}
+ .path-reader pre{padding:14px}
+ .path-reader .eyebrow{letter-spacing:0;gap:6px}
+}

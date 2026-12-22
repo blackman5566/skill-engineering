@@ -170,7 +170,7 @@
     show();
   }
 
-  function mount(reader, n, lang) {
+  function create(n, lang) {
     if (n !== 8 && n !== 9) return;
     const t = (zh, en) => lang === "en" ? en : zh;
     const root = document.createElement("section");
@@ -201,7 +201,7 @@
       scene.querySelector("button").focus({preventScroll:true});
     };
     start();
-    reader.querySelector(":scope > h2").before(root);
+    return root;
   }
-  window.electiveActivities = {mount};
+  window.electiveActivities = {create};
 })();

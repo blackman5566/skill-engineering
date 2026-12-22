@@ -4,6 +4,13 @@
 
 # 04　Did that extra instruction help?
 
+You added “Copy the title exactly from Git” to your skill. It worked this time. Would the old version have done just as well?
+
+**Give both versions the same titles.** Compare each reply with the original in Git, including the punctuation.
+
+<details>
+<summary>Compare both versions on the same examples</summary>
+
 Pull up [Case A from the first run](../../evals/git-commit/first-run.json). Can you spot a tiny difference between the title Git stored and the one the agent quoted?
 
 ```text
@@ -97,3 +104,5 @@ Follow the [original reply to Case A](../../evals/git-commit/first-run.json) int
 - [Complete replies from both versions](../../evals/receipt/runs.json) and [limits of the experiment](../../evals/receipt/README.en.md)
 
 [Next, try the same task twice more →](05-reliability.md)
+
+</details>

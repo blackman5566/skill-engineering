@@ -4,6 +4,13 @@
 
 # 06　A check failed. Where do I look first?
 
+The title in Git is right, but it looks different in chat. Someone says the AI changed it. Can you prove that from the records?
+
+**Write down the difference first.** List possible causes separately, then choose one to test.
+
+<details>
+<summary>Trace a mistake through the records</summary>
+
 You're about to add “Double-check before committing.” Pause for a moment. In Case A, the commit itself was correct. Would checking the file list one more time fix the quotation marks in the reply?
 
 ## Work backward from one failure
@@ -76,3 +83,5 @@ Compare [Case A in the first trial](../../evals/git-commit/first-run.json) with 
 - Optional [Extra 1](08-skill-consistency.md). If following the sample leads to a mistake, which line would you change first?
 
 [Next, keep this failure from slipping through again →](07-continuous-evaluation.md)
+
+</details>

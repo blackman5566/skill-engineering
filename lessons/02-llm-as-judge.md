@@ -4,6 +4,13 @@
 
 # 02　半年後只看標題，還知道改了什麼嗎？
 
+同事問你「這次結帳頁改了什麼？」你說「改了按鈕上的字」。他接著問「那大家還會按錯嗎？」
+
+**這兩個問題要分開查。** 看修改前後的畫面，就知道文字改了什麼。至於有沒有人少按錯，還得看使用紀錄。
+
+<details>
+<summary>看 12 個標題，練習請 AI 幫你審</summary>
+
 半年後，同事問你「自選股從哪一版開始顯示『尚未加入自選股』？」你打開 Git 的提交清單，一行只有一個編號和標題。你希望看到哪些字，才能一眼找到那筆提交？
 
 現在換你審標題。第一課 A 題的 [Git 差異（diff）](../evals/git-commit/first-run.json)列出檔案修改前後的內容。`Watchlist.swift` 把「尚無股票」改成「尚未加入自選股」。畫面快照和單元測試預期的文字也跟著改了。手上沒有測試工具 XCTest 的執行報告。
@@ -145,3 +152,5 @@ Allen 偏好 A，因為一眼看得出前後數字。可是 `-` 那行只告訴�
 - [Anthropic Skill Creator 的評審指令](https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/grader.md)
 
 [回首頁](../README.md)　／　[下一課，先盲判六題再比對 →](03-calibration.md)
+
+</details>
