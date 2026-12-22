@@ -4,6 +4,8 @@
 
 [Try the English coach](../../docs/en/coach.md) · [Eleven scenarios](README.en.md)
 
+Someone says “I can help” in a meeting. Does the coach immediately put them in charge, or ask how you decide who owns a task? Watch where the coach stops to ask a question in these three conversations.
+
 **These notes describe trials of the [Traditional Chinese coach](../../skills/skill-coach/SKILL.md).** The dialogue and examples below are English translations of excerpts and summaries from those trials. A separate two-turn check of `$skill-coach-en` appears at the end.
 
 The tester copied the skill into a disposable folder. A different Codex subagent coached each of three conversations without access to the original thread. Each coach kept the context of its own conversation across turns. The tester played the learner and withheld the expected answers and scoring sheet. The tester selected the skill explicitly, so these spot checks tell us little about automatic selection or future performance.

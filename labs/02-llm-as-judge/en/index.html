@@ -19,7 +19,7 @@ nav{display:flex;flex-wrap:wrap;gap:.5em 1.2em}select{display:block;margin:.3em 
 <nav><a href="../../../index.html#en/home">Course home</a><a href="../../../index.html#en/02">Lesson 02</a><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
 <div class="k">ALLEN / AI WORKFLOW LAB 02</div>
 <h1>Can you use this commit message as written?</h1>
-<p>Review one change in several ways. Predict which checks will change when you edit a single sentence or add a line of evidence. Vote before you look at the sample verdict.</p>
+<p>Start with the evidence in section 01. A minus sign shows the old line and a plus sign shows the new one. Read the proposed message in section 02 and choose a verdict to see the sample review and reasons.</p>
 <small>Case 1 uses the title and diff from commit <code>00f5051</code> in Lesson 01. The rest are teaching examples. The sample reviews come from the AI in the original lesson conversation. This page works offline and sends no data.</small>
 <section id="refresh">
 <div class="k">01 / READ THE EVIDENCE</div><h2>What changed?</h2>
@@ -40,13 +40,13 @@ nav{display:flex;flex-wrap:wrap;gap:.5em 1.2em}select{display:block;margin:.3em 
 <pre id="candidate" lang="zh-Hant"></pre>
 <pre id="gloss" aria-label="English translation"></pre></div>
 <div id="vote" class="row" role="group" aria-label="Your verdict"><button>Use as is</button><button>Return for revision</button><button>Need more evidence</button></div>
-<small id="help">Choose a verdict to reveal the sample review. Your choice stays on this page.</small>
+<small id="help">If you can point to a problem, choose Return for revision. If you need more information to decide, choose Need more evidence. Your choice stays on this page.</small>
 <div hidden id="reveal" aria-live="polite"><p id="verdict"></p><div id="scores"></div><p id="compare"></p><button id="next">Next case</button></div></div>
 <p>Try case 3 under both title rules. Cases 9 and 10 have identical titles. Which line of evidence changes the verdict?</p>
 </section>
 <section><div class="k">03 / TRY AN AI JUDGE</div><h2>Give another judge the same evidence</h2>
-<p>The prompt includes the rules, evidence and candidate for this case. It leaves out the sample verdict. Copy it into a fresh chat and paste the JSON reply below. To stay offline, vote above and select <b>Load sample JSON</b>.</p>
-<p>The English text under the candidate is a reading aid. The judge quotes the original Chinese. Keep <code>candidate_title</code> and each <code>quote</code> in the original wording so the checker can find the exact text.</p>
+<p>Try the offline example first. Vote above, then select <b>Load sample JSON</b>. The second box fills with a review organized into fields. Select “Check and combine” to see how three verdicts lead to one recommendation.</p>
+<p>To try another judge, select “Copy prompt” and paste it into a fresh chat. It includes the evidence and proposed message but leaves out the sample verdict. Paste the JSON reply in the second box and select “Check and combine” again. The English translation is a reading aid. The judge quotes the original Chinese. Keep <code>candidate_title</code> and each <code>quote</code> in the original wording so the checker can find the exact text.</p>
 <textarea readonly id="prompt" aria-label="Complete judge prompt for this case"></textarea>
 <button id="copy">Copy prompt</button> <small id="notice" role="status"></small>
 <textarea id="model" aria-label="Judge’s JSON reply" spellcheck="false" placeholder="Paste the judge’s JSON here"></textarea>

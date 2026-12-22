@@ -2,43 +2,51 @@
 
 [← Lesson 7](07-continuous-evaluation.md) · [Course home](../../README.en.md) · [Extra 2 →](09-skill-collaboration.md)
 
-# Extra 1　The agent followed the rules. Why did it commit the wrong change?
+# Extra 1　The filenames match. How did the wrong edit get in?
 
-Remember the watchlist? You changed the message people see when their list is empty. You also raised the display limit from 10 to 20. Both edits live in `Watchlist.swift`. The message ships today. You're still trying out the new limit.
+Imagine you made two edits in `Watchlist.swift`. You changed the empty watchlist message from “No stocks” to “You haven’t added any stocks to your watchlist yet.” You also raised the display limit from 10 to 20. Today you want to commit the new message, its test and the snapshot. You’re still experimenting with the limit on your computer.
 
-Imagine the last line of your skill says, “Check that the only files in the commit are the watchlist, the test and the snapshot.” All three names match. The agent ticks the box. The next morning a teammate asks why they can suddenly see 20 stocks.
+The last line of your skill says, “Check that the only files in the commit are the watchlist, the test and the snapshot.” All three names match. The agent ticks the box. The next morning a teammate asks why they can suddenly see 20 stocks.
 
-## Pick an answer first
-
-You can change one line. Which would you choose?
+## You can change one line. Which would you choose?
 
 - A　Check everything very carefully a second time before committing.
 - B　Compare the proposed edits line by line. Include the message and leave the limit change where it was.
 - C　Make sure the working tree is clean after the commit.
 
 <details>
-<summary>Try all three on a commit that includes the limit change</summary>
+<summary>Which check would catch the extra edit?</summary>
 
-I'd choose B. Checking the filenames again in A gives you the same three names. C is even trickier. Commit both edits and the working tree looks perfectly clean. **Make a deliberately wrong result and see if it can tick every box.**
+Choose B. Both edits are in the same file, so A gives you the same names every time. With C, committing both edits leaves the working tree perfectly clean. Only B shows you the extra line.
 
-The failure in this story is fictional. Open the [actual Case D record](../../evals/git-commit/extra-run.json) and search for `80e9f16`. The message, test and snapshot went into the commit. The change from 10 to 20 was still in `diff_unstaged`, just as requested.
+Try asking **“Could a wrong result still pass every check?”** If so, save that example and see if your new check catches it.
+
+The mistake in this story is fictional. Open the [actual Case D record](../../evals/git-commit/extra-run.json) and search for `80e9f16`. The agent got it right. Look for the message, test and snapshot in `diff_committed`. Then look for the change from 10 to 20 in `diff_unstaged`.
 
 </details>
 
-## Follow a rule all the way to the evidence
+## Is the edit you wanted to keep still there?
 
-I circle every promise the skill has to keep. For each one, I ask a teammate to show me where they'd look before handing the work over. Try filling in this table.
+Suppose the agent commits exactly the message, test and snapshot, then deletes your experimental limit change. Would you catch that by looking at the commit alone?
+
+It helps to know where Git keeps edits. The files you’re editing are in your **working tree**. The **staging area** holds the content you’ve picked for the next commit. You can pick just a few lines in one file and leave the other edits unstaged.
+
+Circle each promise the skill must keep. For every one of these rules, try answering four questions.
 
 | Question | Our answer for Case D |
 | --- | --- |
-| What must happen? | Commit the message, test and snapshot. Keep the limit edit in the same file unstaged. |
-| What evidence will we use? | The starting files and staging area, the actual commit diff, and the final staged and unstaged changes. |
-| What counts as a pass? | The new commit contains exactly the requested edits. No changes remain staged. The only edit left in the working tree is the original change from 10 to 20. |
-| What if evidence is missing? | With filenames alone, mark the result pending and ask for the diffs. If you can't recover the starting state, say which claim you can't verify. |
+| What must happen? | Commit the message, test and snapshot. Keep the limit edit unstaged. |
+| Where do I look? | Record the starting files and staging area. Afterward, use `git show HEAD` for the latest commit, `git diff --cached` for staged edits and `git diff` for unstaged edits. |
+| What counts as a pass? | Exactly one new commit contains just the requested edits. Nothing remains staged. The only unstaged edit is the original change from 10 to 20. |
+| What if evidence is missing? | With filenames alone, mark the result pending and ask for the diffs. If you can’t recover the starting state, say which claim you can’t verify. |
 
-That final check is specific to D. In Case C from Lesson 1, a teammate's settings edit was already staged. It should still be staged when you're done.
+Now you can catch the mistake. If the agent deleted your limit edit, the change from 10 to 20 would be missing from `git diff`. If you never got the diff, you’ll have to wait for it to decide.
 
-For a longer list, label each rule and record which rules each check covers. Say R1 covers commit scope, R2 covers the edits left behind and R3 covers the reported title. A few lines of Python can tell you which rule is missing.
+**The right answer depends on where you started.** In Case C from Lesson 1, a teammate’s settings edit was already staged. It should still be staged afterward. Requiring an empty staging area would flag the correct result as a mistake.
+
+## Which rule did the checklist miss?
+
+For a long list, give each rule an ID. R1 covers what went into the commit, R2 covers edits left behind and R3 covers the title reported to the user. Write the IDs next to each check. Can you spot the missing one in this Python example?
 
 ```python
 required = {"R1", "R2", "R3"}
@@ -47,41 +55,41 @@ missing = required.difference(*checks.values())
 print(sorted(missing))  # ['R2']
 ```
 
-Try changing the first set in `checks` to `{"R1", "R2"}`. No label is missing anymore. But a check that only reads the commit still can't tell if someone deleted the edit left in the working tree. The code spots gaps in the list. To test the check itself, give it a case where that edit disappeared and see if it catches the loss.
+The code prints `['R2']`. Change the first set in `checks` to `{"R1", "R2"}` and run it again. Now it prints an empty list, `[]`.
+
+Did that fix the problem? A check called `commit_diff` that reads only the commit still can’t tell if the agent deleted your limit edit. Adding R2 makes the IDs match. To test the check itself, give it a practice case where that edit disappeared and see if it catches the loss.
 
 Want to try this with your own files? The [coach experiments](../../evals/skill-coach/README.en.md) include a script that compares IDs in the rules, checklist and test cases. Run `python3 evals/skill-coach/check_rules.py --demo --en` from the project root to see R2 disappear and come back.
 
-## Three ways a skill can trip you up
+## Three common gaps in a skill
 
-These examples reconstruct earlier rules from iOS projects with identifying details removed. Think of a ViewModel as the person who gets data ready for the screen. A Service handles the conversation with the server.
+These examples come from earlier iOS projects with identifying details removed.
 
-### 1　A rule nobody checks
+### 1　The checklist asks the wrong question
 
-**What happened.** Several ViewModels grew to roughly 2,500–3,200 lines and called the API directly. Every item on the delivery checklist passed.
+In this app, a ViewModel prepares data for the screen. A Service gets that data from the server. Several ViewModels grew to roughly 2,500–3,200 lines and called the server’s API directly. How did they pass every check?
 
-**Why.** The instructions said to get data through a Service. The checklist only asked whether the ViewModel received its dependencies from outside. You could hand it an API client directly and pass that check.
+The checklist asked whether the ViewModel got its tools from outside. Hand it a tool that calls the API directly and the answer is still yes. Counting lines won’t tell you who actually gets the data either.
 
-**Smallest fix.** Add one check. “Start at the Refresh button and follow the call until you find who sends the request.” Pass this check if the ViewModel asks a Service for ready-to-use data. Send it back if the ViewModel builds and sends the API request itself. Counting lines alone can't settle that question.
+**Ask “When I tap Refresh, who sends the request?”** Follow the code from the button. Pass this check if the ViewModel asks a Service for data. Send it back if the ViewModel builds and sends the API request itself.
 
-### 2　Two answers in the same document
+### 2　Copying an example breaks a rule in the same document
 
-**What happened.** The new style rule said to use `private extension` when every method in the group was private. Three examples still used a plain `extension` and put `private` on each method.
+The new style rule said to use `private extension` once when every method in the group was private. Three examples still used a plain `extension` and put `private` on each method.
 
-**Why.** Someone updated the rule and missed the examples. A teammate copying a sample would fail a review against that very same document.
+**When you change a rule, check every recommended example against it.** If you keep an old example for comparison, label it and explain what’s wrong.
 
-**Smallest fix.** Check every recommended example against the new rule. Label any old pattern you keep as a counterexample. Include a group of methods with mixed access levels so people see when individual modifiers still make sense. A search for `private func` alone would flag that valid exception too.
+Include a group with both public and private methods. Here it makes sense to mark them separately. A search for `private func` alone would flag that valid exception too.
 
-### 3　A rule that depends on a memory nobody supplied
+### 3　A new chat can’t see earlier records
 
-**What happened.** “Mention an issue only if it has come up in a previous delivery.” A fresh chat has the current changes and rules. That's it.
+“Mention an issue only if it has come up in a previous delivery.” A fresh chat has just the current changes and rules. Without earlier records, even calling it a first occurrence would be a guess.
 
-**Why.** Without earlier records, how could the agent know how often it happened? Even calling it a first occurrence would be a guess.
+**What do you need to know?** To improve the instructions, ask, “Can we turn this issue into a specific rule the current skill doesn't cover?” To count occurrences, name the records to read and the time period. When they’re unavailable, record “unknown.”
 
-**Smallest fix.** If you want to improve your instructions, ask, “Can we turn this issue into a specific rule the current skill doesn't cover?” If you need a count, name the records to read and the time period. When they're unavailable, record “unknown.”
+## Would you use this skill as written?
 
-## Your turn. Would you use this skill as written?
-
-Treat this as a document to review on paper. Find four places where following it could cause trouble. For each one, describe what could go wrong.
+Review these instructions without running them. Find four places where following them could cause trouble. For each one, describe what could go wrong.
 
 ```text
 ---
@@ -111,20 +119,20 @@ For commits, check the file list and the title.
 ```
 
 <details>
-<summary>Compare four findings, then change one sentence to reverse the decision</summary>
+<summary>Check these four spots, then change one sentence in the request</summary>
 
-1. **The baseline step leaves the method open.** For comparison, read the starting HEAD, staging area and working files. Keep authorized evidence in memory. Prohibit `git stash` and `git checkout` for moving or replacing edits during this step. Setting edits aside and restoring them can introduce conflicts. If you can't preserve the evidence you need, stop before changing anything.
+1. **How do you save a baseline?** For comparison, read the current commit (HEAD), staging area and working files. Keep authorized evidence in memory. Prohibit `git stash` and `git checkout` for moving or replacing edits during this step. Setting edits aside and restoring them can introduce conflicts. If you can't preserve the evidence you need, stop before changing anything.
 2. **The example breaks the rule.** “Let me see the title first” gets a draft only. Also confirm that HEAD, the staging area and the working files stayed unchanged.
 3. **No previous records are available.** Point out gaps in the current rules. If history matters, specify the source and leave the conclusion open when records are missing.
-4. **The list only checks filenames.** Compare the content as in Case D above, including the edit that should still be there.
+4. **Even a matching file list and title can hide an extra edit.** Compare the content as in Case D above, including the edit that should still be there.
 
 Now change just the request to “Looks good. Commit the specified message, test and snapshot locally.” A draft alone would now fall short. Both requests should leave the limit edit in place.
 
 </details>
 
-**Try another domain.** An event notice must show the price whenever admission costs money. The checklist covers only the date and location. Try one poster for a paid event that omits the price and one that says “Free admission.” The revised check should catch the first and pass the second.
+**Try the same check on event posters.** An event notice must show the price whenever admission costs money. The checklist covers only the date and location. Try one poster for a paid event that omits the price and one that says “Free admission.” The revised check should catch the first and pass the second.
 
-**Keep a note.** We must preserve ___. I'll check ___. I'll pass it when I see ___. If I can't get the evidence, I'll ___. One example that would fool our old check is ___.
+**Fill this in for your own work.** We must preserve ___. I'll check ___. I'll pass it when I see ___. If I can't get the evidence, I'll ___. One example that would fool our old check is ___.
 
 ## Sources and further reading
 

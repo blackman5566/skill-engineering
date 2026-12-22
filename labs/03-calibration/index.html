@@ -13,7 +13,7 @@ textarea{font:inherit;width:100%;min-height:4em;border:1px solid #83a499;border-
 <p>這裡有六則 Git 提交訊息。你是最後一位審稿人，能直接採用嗎？先獨立決定，再看 Allen 和當時的 AI 怎麼判。</p>
 <section id="blind">
 <div class="k">盲判　／　先留一份自己的答案</div>
-<p>只用每題附的資料，檢查事實依據、主要變更、標題辨識度。保留你原本的標準，答完六題才看歷史結果。</p>
+<p>先看證據，再讀標題。每句話都查得到依據嗎？有沒有漏掉最重要的改動？光看標題清楚嗎？只用題目附的資料，照自己的標準選一個答案，再按「下一題」。第六題按「交卷並比對六題」。</p>
 <p><strong>通過</strong>就直接採用。<strong>退回</strong>請作者修改或重新交付。<strong>待確認</strong>先暫停，指定要補查的資料。</p>
 <div class="paper">
 <div aria-live="polite"><strong id="step"></strong><p id="fact"></p><p id="question"></p></div>
@@ -28,7 +28,7 @@ textarea{font:inherit;width:100%;min-height:4em;border:1px solid #83a499;border-
 <div id="results" tabindex="-1" hidden>
 <section id="mine" hidden><div class="k">你的六題　／　逐題比對</div><h2>你會把哪些題目交給不同的人處理？</h2>
 <p id="personalStats"></p><div id="answers"></div>
-<small>你用了自己的判準，歷史 AI 分兩輪使用不同規則。這裡只列出對照，沒有標準分數。</small></section>
+<small>這裡數的是你和當時的 AI 有幾題選得一樣。你用自己的標準，AI 在兩輪用了不同規則，所以不能拿這個數字當答對題數。</small></section>
 <section>
 <div class="k">01　／　重播這次練習</div><h2>換一個問題，數字就變了</h2>
 <div class="row" id="round"><button>第一輪 · 原規則</button><button>第二輪 · 試行規則</button></div>
@@ -37,7 +37,7 @@ textarea{font:inherit;width:100%;min-height:4em;border:1px solid #83a499;border-
 <div class="row" id="mode"><button>只看是否放行</button><button>看三種判決</button></div>
 <div class="panel"><table><thead><tr><th>候選標題</th><th>Allen</th><th>AI</th><th>對照</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="types"></p>
-<small>對照以 Allen 的判斷為參考。兩輪的題目和規則都有變動，不能用分數升降判斷版本好壞。</small>
+<small>這張表比的是 Allen 和 AI。選第一輪，按「只看是否放行」，退回和待確認都算先攔下。再按「看三種判決」，看看第 3、4 題的對照欄怎麼變。第二輪連題目和規則都換了，不能用數字升降判斷版本好壞。</small>
 <h2>展開每題，回到當時的證據</h2>
 <div id="cases"></div>
 <p class="note" id="q2">重看第 2 題。字串告訴我們畫面寫了「密碼錯誤」，卻沒交代程式在哪些登入失敗情況顯示這句話。要確認觸發條件，請再看錯誤碼分支或相應測試。上表保留當時的判決。</p>
@@ -45,12 +45,12 @@ textarea{font:inherit;width:100%;min-height:4em;border:1px solid #83a499;border-
 <section>
 <div class="k">02　／　找出分歧的原因</div><h2>先看第 3 和第 6 題</h2>
 <p>一題把解碼移到背景，一題加入圖片快取。兩題都看得到程式改動，卻都沒量測宣稱的效能變化。第一輪的例子能讓我們提出假設，新題才讓我們看見假設能套用到哪裡。</p>
-<div class="paper" id="reflection"><strong>保留未知</strong><p>第 5、6 題都選通過。採用的理由尚未確認，先留下分歧。判斷文字是否清楚和判斷內容能否查證，是接下來可以分開詢問的兩件事。</p></div>
+<div class="paper" id="reflection"><strong>保留未知</strong><p>Allen 在第 5、6 題都選通過。當時沒記下理由，先別替他猜。判斷文字是否清楚和判斷內容能否查證，是接下來可以分開詢問的兩件事。</p></div>
 <p>再對照第 4、5 題。需求單和設計稿都能說明想做什麼，兩者單獨都無法證實已經實作。第 5 題另有語意風險，「清空未讀」可能指清除未讀標記，也可能指刪除訊息，得先釐清操作內容。</p>
 </section>
 <section>
 <div class="k">03　／　把問題問得更精準</div><h2>分開評文字與事實</h2>
-<p>試著評估「首頁：新增圖片快取，縮短首次啟動時間」。以下為額外教學練習，切換證據不會改寫前兩輪答案。</p>
+<p>試著評估「首頁：新增圖片快取，縮短首次啟動時間」。依序按三個按鈕，每次都問「我能說這是設計目的，還是能說真的變快了？」這段額外練習不會改寫前兩輪答案。</p>
 <div class="row" id="evidence"><button>只有程式差異</button><button>補上設計目的</button><button>補上可重現量測</button></div>
 <div class="paper"><strong id="given"></strong><p>標題可讀性　能辨認首頁、圖片快取和宣稱的效果。</p><p id="facts"></p><p id="action" class="note"></p></div>
 <p>文字清楚的評價可以保持不變，事實可否查證會跟著證據改變。若目標是讓 AI 自動提交，必須先約定遇到缺證據要做什麼。裁判只提供審查意見，不會操作 Git。</p>

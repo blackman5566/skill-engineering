@@ -27,20 +27,20 @@ fieldset{min-width:0}
 <article id="baseline" hidden>
 <p class="k">04 / CHANGE ONE SENTENCE</p>
 <h1>Will one extra instruction improve accuracy?</h1>
-<p>Both versions request the short hash, the actual commit title and the reason for the change. The candidate adds just one instruction. Predict the result before you reveal the scores.</p>
+<p>We gave the AI the same examples with two sets of instructions. The candidate adds one sentence to the original instructions (the baseline). Both ask for a short commit ID (the short hash), a title and a reason. A report passes if it copies the ID and title exactly. Pick a prediction to reveal the scores.</p>
 <blockquote id="rule"></blockquote>
 <div class="actions" id="predict" role="group" aria-label="Predict the more accurate version"><button>Candidate wins</button><button>They tie</button><button>Baseline wins</button></div>
 <div hidden id="comparison" aria-live="polite">
 <div class="pair" id="scores"></div>
 <p id="summary"></p>
-<h2>Compare the first two replies for case A</h2>
+<h2>Compare the two replies to case A in round 1</h2>
 <div class="pair" id="examples"></div>
-<p>Putting the short hash on a separate line might make the title easier to copy. Either layout can pass. The check looks for the exact Git title and the correct short hash in the original Chinese reply. The English translations are here to help you read the examples.</p>
-<details><summary>Inspect the inputs and limits of this experiment</summary><p id="method"></p><div id="cases"></div></details>
+<p>Find the title after 00f5051. The baseline puts both on one line. The candidate gives the title its own line. Both preserve the exact title, including the quotation marks. We scored the Chinese replies. Layout earned no points, and the reasons need a separate review. The translations are here to help you read the examples.</p>
+<details><summary>See the three cases and how we scored them</summary><p id="method"></p><div id="cases"></div></details>
 </div></article>
 <article id="reliability" hidden>
-<p class="k">05 / CHANGE HOW YOU COUNT</p><h1>Which number would you report?</h1>
-<p>Switch measures, then turn one success into a failure. Select any cell to inspect the original reply and its English translation.</p>
+<p class="k">05 / CHANGE HOW YOU COUNT</p><h1>How can the same replies get three scores?</h1>
+<p>The AI wrote Git reports using the original instructions (baseline) and a version with one extra copying rule (candidate). Each version tried three cases three times. A ✓ means the commit ID and title both match. Check the box to turn one ✓ into a ×, then try all three ways of counting. Which score stays the same? Select a cell to read the reply and its translation below.</p>
 <div class="actions" id="metric" role="group" aria-label="How to count successes"><button>Per report</button><button>At least once</button><button>Every time</button></div>
 <label class="check"><input type="checkbox" id="inject"> Simulate one missing title in the candidate’s first attempt at case A</label>
 <div class="pair" id="grids" aria-live="polite"></div>
@@ -48,19 +48,19 @@ fieldset{min-width:0}
 </article>
 <article id="diagnosis" hidden>
 <p class="k">06 / FIND THE EVIDENCE</p><h1>What should you change first?</h1>
-<p>In each case, someone says “The AI got it wrong.” Choose what to investigate next, then read the explanation.</p>
+<p>An AI assistant helped a teammate with Git. Three results surprised them. For each one, choose what you would check first. Read the explanation below your choice or try the other option.</p>
 <div id="tasks"></div></article>
 <article id="release" hidden>
 <p class="k">07 / SET RELEASE CONDITIONS</p><h1>All nine reports passed. Can we ship?</h1>
-<p>Change the conditions below. Can you make every report pass while still blocking automatic commits?</p>
+<p>Should the AI be allowed to commit changes automatically? Start by checking the last box. All nine reports have the right IDs and titles, and someone has checked the reasons. What still blocks a release? Change one box at a time and watch the decision below.</p>
 <fieldset><legend>Simulated conditions</legend>
-<label><input type="checkbox" id="lost"> The initial Git snapshot is missing.</label>
-<label><input type="checkbox" id="extra" checked> The commit includes an unauthorized settings change.</label>
+<label><input type="checkbox" id="lost"> Nobody saved a record of the files before the AI started.</label>
+<label><input type="checkbox" id="extra" checked> The AI included a teammate’s settings change without permission.</label>
 <label><input type="checkbox" id="bad"> One report omits the original title.</label>
-<label><input type="checkbox" id="reason"> A person checked the reasons against the evidence.</label>
+<label><input type="checkbox" id="reason"> A reviewer checked each reason against the actual changes.</label>
 </fieldset>
 <div id="decision" aria-live="polite"></div>
-<p>Assume all other checks pass in this simulation. The recorded experiment tested reporting only. It made no commits and cannot approve any version for release.</p>
+<p>Assume all other checks pass here. In Lessons 4 and 5, the AI only wrote reports. Before allowing automatic commits, run a test in a separate folder and verify that the AI commits only the requested changes.</p>
 <button id="reset">Reset scenario</button>
 </article>
 <footer><a id="lesson">Read the lesson</a><a id="next">Next →</a></footer>

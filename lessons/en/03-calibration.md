@@ -2,15 +2,15 @@
 
 [← Lesson 2](02-llm-as-judge.md) · [Course home](../../README.en.md) · [Lesson 4 →](04-baseline.md)
 
-# 03　You and the AI both say “hold on.” What happens next? (Calibration)
+# 03　Rewrite the title or ask for evidence?
 
-Imagine that every time you select **Return**, the system asks the author to rewrite the title. What you’re actually waiting for is a performance report. The author could rewrite the title ten times and you’d still be waiting.
+Imagine a teammate writes “files open faster” in a title. You and the AI both say, “Hold on.” The AI wants the author to delete those words. You want to see the test report before deciding whether to keep them. If the system records only “Didn’t pass,” who will know tomorrow whether to ask the author for an edit or the test team for a report?
 
-This lesson is about **calibration**. You and the AI record your judgments independently, compare them against the same evidence, work out where your standards differ, and test what you’ve learned on new cases. The model’s training and temperature settings stay unchanged.
+**Calibration** means finding out where your standards and the AI’s differ. Look at the same evidence, each write down a verdict and a next step, then compare. Turn disagreements into rules you can try on fresh cases. You can do this without retraining the model or changing its settings.
 
 ## Step 1. Judge six cases before you look at the answers
 
-Download the project and open the [Lesson 3 blind review](../../labs/03-calibration/en/index.html). Use only the evidence supplied with each case. Try to write down your reason and the next action before selecting **Next**. Leave the source records at the bottom of the page for later.
+Open the [Lesson 3 blind review](../../labs/03-calibration/en/index.html). “Blind” means you make your own call before seeing anyone else’s. Use only the evidence supplied with each case. Complete “I choose ___ because ___. Next, I’d ask ___ to ___” before selecting **Next**. Leave the source records at the bottom of the page for later.
 
 | Your verdict | What happens when you choose it? |
 | --- | --- |
@@ -52,6 +52,8 @@ In the replay, select **Round 1 · Original rules**. Switch from **Pass or hold*
 | 3 | Needs review | Return | Allen wrote `沒有做效能量測` (“No performance measurements were taken”). The AI wanted to remove `滑動更流暢` (“making scrolling smoother”). |
 | 4 | Return | Needs review | Allen wrote `沒有 diff、測試或其他實作證據` (“No diff, tests, or other evidence of implementation”). The AI wanted to see the diff before deciding. |
 
+Trace case 3 across the table. Needs review and Return both mean “Don’t use it yet,” so count that as a match. Now ask “Which button did each reviewer press?” They chose different buttons, so this time it’s a disagreement.
+
 **Can we use it now?** Group Return and Needs review together as “hold.” Both reviewers passed cases 1 and 2 and held cases 3 and 4. That’s **4 / 4**.
 
 **What should we do next?** Now all three verdicts count separately. Only cases 1 and 2 match. That’s **2 / 4**.
@@ -85,12 +87,12 @@ We spotted the gap while reviewing the course. Keeping the original two Pass ver
 
 ## Step 3. Form a hypothesis from two disagreements
 
-In case 3 you can see the main change, but the performance evidence is missing. In case 4 you can’t see the main change at all. Suppose that difference determines who needs to act next. Try these two rules.
+In case 3 you can see the code change, but nobody measured whether scrolling got smoother. In case 4 you have only a requirement. You can’t tell whether anyone built the search feature. Could **what’s missing** explain why Allen chose Return in one case and Needs review in the other? Try two rules.
 
 - **Only a requirement or plan is available.** If the author claims the work is complete and provides no evidence of the main implementation, choose **Return** and ask for the missing work or diff. If the evidence collection tool is known to have failed, choose **Needs review** and fix the tool first.
 - **The main change is verifiable.** If the only gap is an extra claim of improved performance without measurements, choose **Needs review**. Ask for measurements, or let the author remove the claim and resubmit the message.
 
-These [trial rules, v2](../../labs/03-calibration/calibration-v2.txt), are a hypothesis drawn from round 1. Predict how they’ll handle cases 5 and 6, then switch to **Round 2 · Trial rules**.
+These [trial rules, v2](../../labs/03-calibration/calibration-v2.txt), come from an educated guess about round 1. They change how we handle missing evidence. In Lesson 2 we sent an unverified performance claim back for revision. Here we try waiting for measurements. Predict how the rules will handle cases 5 and 6, then switch to **Round 2 · Trial rules**.
 
 <details>
 <summary>Look at two counterexamples and two questions only the reviewer can answer</summary>
@@ -138,7 +140,11 @@ Ask each reviewer to write down the action they want their decision to trigger. 
 
 </details>
 
-When you calibrate a judge for your own skill, separate the cases you’ll discuss from fresh cases you’ll hold back for testing. Keep the model version, prompt, visible evidence, and verdict definitions fixed for the review. Have the person and the AI complete their own entries before comparing them. When they disagree, check the evidence and the question first. Then decide whether to change how you collect evidence, revise the rubric, or revisit a human label.
+Try this with a skill of your own.
+
+1. Divide the cases into two groups. Discuss the first group as you write the rules. Save the second group, the **held-out cases**, until the rules are ready to test.
+2. Keep the model version, prompt, visible evidence, and verdict definitions fixed. Have the person and the AI complete their own entries before comparing them.
+3. When they disagree, ask “Did we see the same evidence? Were we answering the same question?” Then decide whether to gather more evidence, revise the rule, or ask the person to revisit a verdict.
 
 ```text
 Case ID and evidence visible to both reviewers
@@ -148,7 +154,7 @@ Direction of disagreement and open questions
 Trial rule and a new case that could disprove it
 ```
 
-After a revision, run the old and new versions on **the same held-out cases**. Count separately how often the AI passes something the person would hold, holds something the person would pass, or agrees to hold it but asks for a different action. Keep the six cases you’ve seen here as regression tests. Once you use a case to adjust the rules, it no longer counts as a fresh test.
+Change only the rule you’re comparing. Run the old and new versions on **the same held-out cases**. Count the three kinds of disagreement in the table above separately. Which became more or less common? Run these six familiar cases again later to catch old mistakes that come back. That’s **regression testing**. Once you use a case to adjust the rules, it no longer counts as a fresh test.
 
 ## Sources and further reading
 

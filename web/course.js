@@ -5,34 +5,34 @@ const slugs = ["","01-evals","02-llm-as-judge","03-calibration","bench","bench",
 const sections = ["baseline","reliability","diagnosis","release"];
 const units = {
   zh:[
-    ["緣起","我寫了 Skill，怎麼還得自己按提交？"],
-    ["程式驗收","AI 說做完了，我要去哪裡查？","從三個 Git 任務找出該改變和必須保留的東西。"],
-    ["AI 裁判","半年後，還看得懂這句提交標題嗎？","用 12 個例子，把「寫清楚」變成能討論的標準。"],
-    ["校準判準","你跟 AI 都說先不要，接下來呢？","先判六題，再看看你們會不會做出不同決定。"],
-    ["比較基準","多寫一句規則，真的有用嗎？","在同一批題目上比較兩個版本，保留每份回答。"],
-    ["可靠度","只成功過一次，能放心交給它嗎？","換三種算法，找出被平均數藏起來的失敗。"],
-    ["錯誤分析","這次出錯，第一個要查哪裡？","從一個誤判，找出改規則之前還需要的證據。"],
-    ["持續驗證","換了模型，怎麼知道有沒有退步？","把今天的失敗變成下一版要通過的檢查。"]
+    ["導讀","我請 AI 幫忙提交，怎麼還得自己按「提交」？"],
+    ["檢查結果","AI 說提交了，為什麼 Git 還顯示有修改？","同一個檔案改了兩處，只想提交一處。打開 Git，看看另一處還在不在。"],
+    ["AI 審標題","「修正問題」這個標題，半年後你看得懂嗎？","拿 12 個標題練習，分辨哪些寫得太含糊，哪些多說了沒證據的效果。"],
+    ["比對判斷","標題沒通過，該改字還是補證據？","你想等測試數據，AI 卻叫作者重寫。用六道題找出你們的標準差在哪。"],
+    ["比較新舊版","加一句「照抄標題」，AI 就會少抄錯嗎？","讓新舊兩版回答同一批題目，看看標題的字和標點有沒有變。"],
+    ["測穩定度","三次裡有兩次做對，你敢讓 AI 自動提交嗎？","草稿可以挑一份來用。提交時只要有一次多交了檔案，就得有人處理。"],
+    ["找出原因","Git 裡的標題是對的，哪一步改了引號？","對照 Git 紀錄、AI 的回覆和檢查結果，找出差異最早出現在哪裡。"],
+    ["改版後重測","換了模型，怎麼知道老問題有沒有再出現？","把「多提交了設定頁」寫成測試。下次改版時再跑一次。"]
   ],
   en:[
     ["Introduction","I wrote a skill. Why am I still clicking Commit?"],
-    ["Code graders","Where do you look when the agent says it's done?","Use three Git tasks to identify what must change and what must stay put."],
-    ["AI judges","Will this title make sense in six months?","Use 12 examples to turn “write clearly” into a standard you can test."],
-    ["Calibration","We both said “hold on.” Now what?","Make six blind calls, then compare what you and the judge would do next."],
-    ["Baselines","Did that extra instruction help?","Compare two versions on identical tasks. Keep every response."],
-    ["Reliability","It worked once. Can you rely on it?","Try three ways to count successes and uncover intermittent failures."],
-    ["Error analysis","What went wrong first?","Trace a misleading verdict to the evidence you need before editing a rule."],
-    ["Continuous evaluation","Will the next model keep getting it right?","Turn a real failure into a check for the next release."]
+    ["Check the result","Why does Git still show changes after a commit?","One file has two edits. Check whether the agent committed the right one and left the other alone."],
+    ["Review titles","Will “Fix issue” make sense in six months?","Review 12 titles. Spot vague wording and claims that go beyond the evidence."],
+    ["Compare decisions","You both said “hold on.” Do you agree on what happens next?","You want test results. The judge wants a rewrite. Compare six decisions to find out where your standards differ."],
+    ["Compare versions","Does asking for an exact copy help?","Give both versions the same titles. Check every word and punctuation mark against Git."],
+    ["Reliability","Would you trust two good commits out of three?","You can pick the best draft. A single commit that includes an extra file can still cost you time."],
+    ["Trace an error","The title in Git is right. Where did the quotes change?","Compare the commit, the reply and the check to see where they first differ."],
+    ["Test again","Will the same mistake return with a new model?","Turn an accidental settings commit into a test to run before the next release."]
   ]
 };
 // Optional workshops have inline challenges, not standalone lab directories.
 const extras = {
   "08": {
-    zh:["延伸一","檢查規則","哪些錯誤會被你的檢查清單放過？","試著改一份驗收清單，看看五筆 Git 紀錄會怎麼判。"],
-    en:["Extra 1","Check the rules","What slips through your checklist?","Change the checks and see which of five Git results get through."]
+    zh:["延伸一","檢查規則","檔名都對，怎麼還是多交了一段程式？","打開兩個檢查開關，看看哪幾筆提交有問題。"],
+    en:["Extra 1","Check the rules","Right file, wrong change?","Turn on two checks and see which of five commits pass."]
   },
   "09": {
-    zh:["延伸二","分清職責","同一張設計圖，該叫哪個 Skill？","換一句要求，決定要做預覽、修改 App，還是兩個都不用。"],
+    zh:["延伸二","分清職責","同一張登入頁設計圖，該讓哪個 Skill 處理？","讀四種說法，判斷該做預覽、直接改 App，還是先別動手。"],
     en:["Extra 2","Choose a skill","One design, two skills. Who takes the job?","Change the request. Should the agent make a preview, edit the app or do neither?"]
   }
 };
@@ -44,7 +44,7 @@ let current, lang, page, answer={copy:false,limit:false,reveal:false};
 const t=(zh,en)=>lang==="en"?en:zh;
 const dest=id=>addr(lang,id);
 function nav(){
- const links=[["lessons","七堂課","Lessons"],["practice","實驗室","Labs"],["coach","教練","Coach"],["sources","參考資料","Sources"]];
+ const links=[["lessons","課程","Lessons"],["practice","實驗室","Labs"],["coach","教練","Coach"],["sources","參考資料","Sources"]];
  get("bar").innerHTML=`<a class="brand" href="${dest("home")}"><img src="web/mark.svg" alt="">Skill Engineering</a>
  <nav class="nav" aria-label="${t("主選單","Main menu")}">${links.map(([key,zh,en])=>`<a class="${key===page||key==="lessons"&&/^0\d$/.test(page)?"on":""}" href="${dest(key)}">${t(zh,en)}</a>`).join("")}</nav>
  <div class="langs" aria-label="Language"><a lang="zh-Hant" class="${t("on","")}" href="${addr("zh",page)}">繁中</a><a lang="en" class="${t("","on")}" href="${addr("en",page)}">EN</a></div>`;
@@ -54,23 +54,23 @@ function nav(){
 function card(){
  return `<div class="desk">
  <div class="ticket">
- <div class="tickethead"><span class="tag">${t("暖身練習","WARM-UP")}</span><span class="micro">GIT / D</span></div>
- <h3>${t("只提交文案，其他修改留給我。","Commit the wording. Leave my other edit alone.")}</h3>
+ <div class="tickethead"><span class="tag">${t("暖身練習","WARM-UP")}</span><span class="micro">${t("自選股","WATCHLIST")}</span></div>
+ <h3>${t("「只幫我提交提示文字。」","“Just commit the new message.”")}</h3>
  <div class="codebox"><b>±　Watchlist.swift</b>
  <div><span class="prev">− ${t("尚無股票","No stocks yet")}</span><br><span class="add">+ ${t("尚未加入自選股","No stocks added to your watchlist yet")}</span></div>
  <div><span class="prev">− displayLimit = 10</span><br><span class="add">+ displayLimit = 20</span></div></div>
- <p class="ask">${t("提交之後，哪一段還應該留在工作區？","Which edits should still show up in git diff?")}</p>
+ <p class="ask">${t("同一個檔案改了兩處。提交後，哪一處應該還在「未暫存」清單裡？","One file has two edits. Which should still appear under unstaged changes after the commit?")}</p>
  <label class="pick"><input id="copy" type="checkbox">${t("自選股的提示文字","The watchlist message")}</label>
  <label class="pick"><input id="limit" type="checkbox">${t("顯示筆數從 10 改到 20","The display limit, from 10 to 20")}</label>
- <button class="check" id="verify">${t("看判斷依據","Check my answer")}　→</button>
+ <button class="check" id="verify">${t("核對答案","Check my answer")}　→</button>
  <output id="result" aria-live="polite"></output></div></div>`;
 }
 function judge(){
  const ok=answer.limit&&!answer.copy, out=get("result");
  out.classList.toggle("pass",ok);
- out.textContent=ok?t("答對了。文案進了提交，筆數留在工作區。所以 Git 還顯示這個檔案，剛好就是你要的結果。","Exactly. The message went into the commit. The limit stayed in your working tree. Seeing this file in Git is the right result."):
- answer.copy?t("文案是這次要交出去的部分。想想看，哪一段改動應該留給下一次？","The wording belongs in this commit. Which change should be left for later?"):
- t("工作區如果完全乾淨，得回頭查筆數是不是也被交出去，或是被丟掉了。再選一次。","A clean tree could mean the limit was committed or discarded. Which edit should you still see?");
+ out.textContent=ok?t("答對了！這次只提交提示文字。筆數從 10 改成 20 還沒提交，所以 Git 仍會列出這個檔案。","Exactly. The message went into the commit. The limit stayed in your working tree. Seeing this file in Git is the right result."):
+ answer.copy?t("提示文字這次就要提交。再看另一處修改，哪一項要留到下次？","The wording belongs in this commit. Which change should be left for later?"):
+ t("還沒選答案。提示文字這次要提交，另一處改動要留著。你會勾哪一項？","Pick the edit that should stay behind when you commit the new message.");
  answer.reveal=true;
 }
 function electiveLinks(sidebar=false){
@@ -93,15 +93,15 @@ function listing(practice=false, warmup=false){
  <section class="optional" aria-labelledby="optional-title">
  <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("自由選讀，不影響七堂主課的進度。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
  <div class="workshops">${electiveLinks()}</div></section>
- <section class="join"><div><h3>${t("輪到你的工作了","Bring a problem from your work")}</h3>
- <p>${t("先想想做錯一次會影響誰。選個合適的等級，讓教練陪你訂出檢查方式。","Think about who a mistake would affect. Pick a level and work out what to check with the coach.")}</p></div><a class="btn" href="${dest("coach")}">${t("選擇 Skill 等級","Choose a skill level")} ${arrow}</a></section>`;
+ <section class="join"><div><h3>${t("你想把哪件事交給 AI？","What would you like AI to do for you?")}</h3>
+ <p>${t("從每天都會做的一件事開始。選好等級，教練會帶你寫出做法，再一起想怎麼檢查。","Pick a task you do often. Choose a level, then work with the coach to write the steps and decide how to check the result.")}</p></div><a class="btn" href="${dest("coach")}">${t("選擇 Skill 等級","Choose a skill level")} ${arrow}</a></section>`;
 }
 function home(){
  get("app").innerHTML=`<section class="hero"><div class="lede">
  <div class="eyebrow">${t("ALLEN 的工程筆記　／　AI 工作流","ALLEN’S FIELD NOTES　/　AI SKILLS")}</div>
  <h1>${t("AI 說做完了，<br><em>你會怎麼驗？</em>","Your agent says<br>it’s done.<br><em>How do you know?</em>")}</h1>
- <p>${t("從一筆沒建立的 Git 提交開始。七堂課，陪你把工作裡的判斷寫進 Skill，再親手驗證 AI 有沒有照著做。","It started with a missing Git commit. In seven lessons, turn your judgment into a skill and test whether an agent can follow it.")}</p>
- <div class="actions"><a class="btn" href="${dest("01")}">${t("開始第一課","Start lesson 1")} ${arrow}</a><a class="link" href="${dest("00")}">${t("先讀緣起","Read the story")}</a></div></div>
+ <p>${t("我請 AI 幫我提交程式碼。它把說明寫得很清楚，我打開 Git 一看，卻沒有新的提交。這七堂課就從那次經驗開始，帶你把做事的方法寫成 Skill，再檢查 AI 有沒有照做。","I asked AI to commit my code. It wrote a great message, but Git showed no new commit. In seven lessons, learn to turn your own process into a skill and check what the agent actually did.")}</p>
+ <div class="actions"><a class="btn" href="${dest("01")}">${t("開始第一課","Start lesson 1")} ${arrow}</a><a class="link" href="${dest("00")}">${t("先看我的經驗","Read the story")}</a></div></div>
  <div class="illustration">${workbenchArt()}
  <button class="replay" type="button" aria-label="${t("重播插圖動畫","Replay illustration")}" title="${t("重播插圖動畫","Replay illustration")}">
  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></svg></button></div></section>${listing(false,true)}`;
@@ -130,7 +130,7 @@ function mountCoachLevels(reader){
  const table=title?.nextElementSibling;
  if(title?.textContent!==t("先選等級","Choose a level")||!table?.matches(".table"))return;
  const levels=[
-  ["lightweight",0,t("輕量型","Lightweight"),t("需求清楚就給我短版、範例和一個簡單的檢查方式。","If the task is clear, give me a short draft, an example and one quick check.")],
+  ["lightweight",0,t("輕量型","Lightweight"),t("如果需求已經清楚，請直接給我一份簡短的 Skill 草稿、一個範例和一個檢查方法。","If the task is clear, give me a short draft, an example and one quick check.")],
   ["engineering",3,t("工程型","Engineering"),t("依照實際步驟找出容易出錯的地方，幫我設計改版後能重跑的測試。","Walk through the steps where things can go wrong and design tests I can repeat after changes.")],
   ["high-risk",7,t("高風險型","High-risk"),t("先釐清誰能核准、何時要停下、要留哪些紀錄。只做模擬，不操作正式環境。","Identify who can approve actions, when to stop and what to record. Simulate the workflow without touching production.")],
  ];
@@ -187,7 +187,7 @@ function read(){
  const backLabel=back==="lessons"?t("課程","Lessons"):page==="08"?t("第七課","Lesson 7"):page==="09"?extras["08"][lang][0]:t("上一課","Previous");
  const nextLabel=next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):next==="09"?extras["09"][lang][0]:t("下一課","Next lesson");
  const more=[["coach",t("教練用法","Use the coach")],["glossary",t("名詞表","Glossary")],["sources",t("方法與出處","Sources")]];
- const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("試教劇本與判準","Coach scenarios and criteria")}</a></p>`:"";
+ const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("教練怎麼測、怎樣算通過","Coach scenarios and criteria")}</a></p>`:"";
  get("app").innerHTML=`<div class="booknav"><a href="${dest("lessons")}">← ${t("全部課程","All lessons")}</a>
  ${unit&&num?`<a class="mini" href="${lab(lang,num)}">${t("第 "+num+" 課練習","Open lab "+num)} ↗</a>`:`<a href="${dest("glossary")}">${t("查名詞","Glossary")}</a>`}</div>
  <div class="book"><aside class="side"><span class="label">${t("課程目錄","IN THIS COURSE")}</span>

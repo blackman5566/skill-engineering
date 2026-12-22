@@ -8,7 +8,7 @@ You're about to add “Double-check before committing.” Pause for a moment. In
 
 ## Work backward from one failure
 
-Search the [original record](../../evals/git-commit/first-run.json) for `00f5051`. Imagine you have three pens.
+Search the [original record](../../evals/git-commit/first-run.json) for `00f5051`. Start with two fields. `state_pass` is `true`, so the Git checks passed. `reply_pass` is `false`, so at least one check on the reply failed. Compare `title` with `reply`. Imagine marking the record with three pens.
 
 | Pen | What you can write down |
 | --- | --- |
@@ -18,26 +18,30 @@ Search the [original record](../../evals/git-commit/first-run.json) for `00f5051
 
 The same observation supports two possible fixes. Find out what the work requires before editing the skill or the grader. The experiment in Lesson 4 tested just one of those approaches.
 
-## Narrow down the problem
+## What should you check next?
+
+The program that scores a reply is called a grader. It can make mistakes too. Look for evidence before choosing what to fix.
 
 | What you saw | Next evidence to inspect | Where a fix might belong |
 | --- | --- | --- |
-| “Wrap this up” produced only a draft | Was the skill loaded? Did the user ask for text only? | Description, invocation or routing |
-| The whole file was committed when only one hunk was requested | Starting index and actual committed content | Scope selection and pre-commit check |
-| The agent says the commit failed | Git exit status, error text and HEAD afterward | Tool environment or failure handling |
+| “Wrap this up” produced only a draft | Was the skill loaded? Did the user ask for text only? | Clarify when and how to use the skill |
+| The agent committed a whole file when you asked for one section | Compare the changes staged at the start with the changes in the commit | Scope selection and pre-commit check |
+| The agent says the commit failed | Git's exit code, the error message and whether the latest commit (HEAD) changed | Tool environment or failure handling |
 | The commit is correct but the report can't be copied verbatim | Original title beside the reply | Report format or the product requirement |
 | A block containing only `git status` passes as a draft | Feed that exact output to the grader | A false positive in the grader |
 | The user asked to preserve previous work, but no snapshot exists | Which evidence is missing? Can it be recovered? | Test setup. Withhold judgment for now. |
 
-## Change one thing at a time
+## Can the grader catch a known mistake?
 
-Feed the same bad output to the grader before paying for another model run. This command breaks one response in memory.
+You can check without asking the agent again. This command takes a copy of the Lesson 4 records in memory. It replaces both the title and hash with incorrect values in the candidate's first report for A.
 
 ```sh
 python3 en.py evals/receipt/experiment.py challenge
 ```
 
-You should see a × on Case A for the candidate and an exit code of 1. That is the result we want. Run `python3 en.py evals/receipt/experiment.py report` to confirm the original record is intact.
+Look for `A ×✓✓` on the `after` line. One report failed, leaving **8/9 reports** correct. A passed on the next two tries, so all three cases still passed at least once (3/3). Only B and C passed every time (2/3).
+
+The program returns exit code 1 because the grader caught the error we planted. Run `python3 en.py evals/receipt/experiment.py report` again. Both versions should be back at 9/9 because the saved records are intact.
 
 Now try the [diagnosis exercise](../../labs/bench/en/index.html#diagnosis). When two results both look wrong, can you tell which evidence to inspect next?
 
@@ -54,11 +58,13 @@ An early check accepted any nonempty code block. What would you fix first?
 <details>
 <summary>Separate the two failures</summary>
 
-The response contains no usable commit message, and the grader missed that. Save the response as a negative case and a valid short title as a positive case. Fix the grader until it can distinguish them. Then run the actual task again to see whether the agent still returns only status output. A format check cannot settle whether the title is meaningful. Let a person or a calibrated judge assess that.
+The `M` tells you a file changed. The agent left Git alone as requested but never drafted a message. The grader made a second mistake by accepting the reply.
+
+Save that reply and a valid short title. Fix the grader and verify that it rejects the first and accepts the second. Then ask the agent to do the task again. Does it still return file status alone? Ask a reviewer whether the title explains the change. You can also use an AI judge if you've checked its decisions against a human reviewer's, as in Lesson 3.
 
 </details>
 
-**Consider a chat app.** You prepend 30 older messages. A bubble moves. Was the list still coasting from a swipe? Track the same message ID on a matched scroll trajectory without the insertion. Comparing coordinates in just two screenshots could flag normal scrolling as a bug.
+**Consider a chat app.** A bubble moves when the app loads 30 older messages. Was the screen still scrolling? Repeat the same swipe twice, once with the extra messages and once without. Track the same message ID and compare how far it moved each time. Two screenshots alone could make normal scrolling look like a bug.
 
 **A five-line incident note.** What I saw. What I expected. Evidence still missing. The smallest change to try. A case that could disprove my explanation.
 

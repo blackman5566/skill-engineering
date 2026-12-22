@@ -13,13 +13,13 @@ Reply   已建立本機提交 `00f5051`，標題為「自選股：將空畫面�
 
 Both say that the watchlist now tells users “No stocks added to your watchlist yet.” The reply wraps the title in quotation marks and switches the inner pair from 「」 to 『』. If a coworker just wants to understand the change, that reads naturally. If they copy the title into a release log, they get different characters.
 
-Would you change your skill for that? Lesson 3 gave us a way to decide. **Ask what the reader needs to do with the answer.** For this exercise, the reader needs a verbatim copy. The author has yet to adopt that as a requirement for the installed Git skill.
+Would you change your skill for that? Lesson 3 gave us a way to decide. **Ask what the reader needs to do with the answer.** For this exercise, the reader needs a verbatim copy. For your own skill, find out how the reader will use the reply before you decide.
 
-## 1. Keep the old result
+## 1. Choose a baseline
 
 It is tempting to add “Copy the exact title,” run it once and call it fixed. But what if your old version would also have passed this time?
 
-A baseline is what you compare against. Choose the comparison that answers your question.
+Give the old version the same task. Its score is your baseline, the result you compare the new score with. The comparison depends on your question.
 
 | What you want to know | What to compare |
 | --- | --- |
@@ -31,15 +31,22 @@ If you can't see whether the skill loaded, mark activation as unknown. A good ou
 
 ## 2. Set the rules before you run
 
-Isolate the handoff after a commit. The first title comes from the earlier Git run. The other two are invented fixtures that test spaces, numbers, an English prefix and two pairs of quotation marks. These A, B and C labels belong to this reporting exercise. The Git repositories in Lesson 1 are a separate set.
+This time the agent **only writes the report**. We supply a commit ID, title and reason for each change. The agent has no files to select and no Git commands to run.
 
-Both versions request the short hash, actual title and reason. The candidate adds a single line. Here is its meaning in English.
+A, B and C here refer to three titles, separate from the three Git folders in Lesson 1. A uses the original title above. We made up B to test the spaces around `50` and C to test the English prefix `fix(login):` and two pairs of Chinese quotation marks.
+
+Both versions ask for the abbreviated commit ID (the short hash, such as `00f5051`), the actual title and the reason. The new version, labeled “Candidate,” adds one instruction. Here's the translation.
 
 > Copy the title verbatim from Git onto a line of its own. Preserve every quotation mark, space and punctuation mark.
 
-Score both versions equally. Look for the correct short hash as a distinct token and the full title as a continuous string. Putting the title on its own line is a technique we're trying. Giving a point for that layout would favor the candidate. Review the reason separately with the approach from Lesson 2.
+A report from either version must pass both checks.
 
-## 3. Look at a pair of runs
+1. The short hash appears with no extra letters or digits attached.
+2. The entire title appears in one continuous stretch, with every space and quotation mark intact.
+
+The title can appear in a sentence and still pass. Giving points for a separate line would favor the very instruction we're testing. Use Lesson 2 to review the reason separately.
+
+## 3. Compare the scores
 
 Open the [comparison lab](../../labs/bench/en/index.html#baseline). Predict the result before revealing the scores. Or run these commands from the project root.
 
@@ -54,9 +61,12 @@ The first two commands print the exact Chinese prompts so the inputs stay compar
 <details>
 <summary>What happened in the actual trial?</summary>
 
-I kept six fresh conversations, nine reports per version. The baseline scored 9/9. The candidate scored 9/9. If I had only tested the candidate, I might have credited the extra sentence for all nine successes.
+We opened three fresh conversations per version, six in all. Each conversation asked for A, B and C together. That's 3 conversations × 3 reports = 9 reports per version.
 
-I also noticed that the baseline put the title on its own line zero times. The candidate did so nine times. That observation came after scoring. If the team's real goal is easier copying on a phone, I would watch someone try to copy and paste on their phone. Counting line breaks won't settle that question.
+- **Exact title and short hash.** The baseline scored 9/9 and the candidate scored 9/9. The original got all nine right too, so this batch shows no gain in accuracy.
+- **Title on its own line.** The baseline did this 0/9 times and the candidate 9/9 times. We noticed the layout change after scoring. It earned no points.
+
+If a teammate wants to select the whole title in one go on a phone, have them try copying and pasting from each version. See whether they have to edit the text.
 
 </details>
 
@@ -67,9 +77,11 @@ Suppose the old version passed eight times and the new one passed nine times. Wh
 <details>
 <summary>How I would answer</summary>
 
-Look at each case. Going from eight to nine means one extra pass in this batch. That could be chance. A tie means we didn't detect a difference here. Keep the original failure and create new examples likely to reveal a difference, perhaps a title containing code, parentheses and nested quotation marks.
+Going from 8/9 to 9/9 gives you one more pass in this batch. Find the case and round where the baseline failed. Repeat the comparison to see if the difference holds up.
 
-Cases you pick after seeing the results are useful for debugging. Save fresh, unseen cases for checking a claim of improvement. The original Case A led us to the problem, so it cannot double as an unseen test.
+Both versions actually scored 9/9. How could that happen after the mistake in Lesson 1? Here we gave the agent the title and asked for a JSON reply. To find out whether the quotation marks survive a real commit, run the whole task from selecting files to reporting the result.
+
+Keep the original failure in A. Try another title with code, parentheses and Chinese quotation marks. These cases can help you find problems and revise the rule. To see whether the fix works on other examples, save some fresh cases that you haven't used to guide your edits.
 
 </details>
 

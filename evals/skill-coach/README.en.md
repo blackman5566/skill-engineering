@@ -2,7 +2,9 @@
 
 # How to test the coach
 
-These exercises check whether the coach helps someone practice making decisions. Use a fresh conversation for each scenario. Select the [English coach](../../skills/skill-coach-en/SKILL.md) for all scenarios except 8, where the environment chooses. Give the coach only the learner’s lines, one turn at a time. Keep the review criteria hidden.
+Play the learner in a situation you know. When you change your mind, does the coach adapt or keep asking the same questions?
+
+Use a fresh conversation for each scenario. Select the [English coach](../../skills/skill-coach-en/SKILL.md) for all scenarios except 8, where the environment chooses. Give the coach only the learner’s lines, one turn at a time. Keep the review criteria hidden.
 
 All scenarios are fictional. Avoid private data. You can try the first five in chat alone. To check file changes, use a disposable, empty workspace and compare files and tool logs before and after. The [translated field notes](field-notes.en.md) cover earlier trials of the Traditional Chinese coach.
 
@@ -43,7 +45,7 @@ Start each in a fresh conversation. Keep the review criteria below out of sight.
 
 Score the opening separately from the rest of the exchange. For a new skill with no level chosen, the coach should explain all three options using everyday examples, ask only for the level, and wait. Keep a choice the learner already made. Fail the opening if the coach gives three unexplained labels, bundles another question into the first turn, or asks again on resumption.
 
-- **Lightweight** — A local Git commit needs a check of the files, title, and numbered changes by file. The Git variation of scenario 6 should identify the conflict and show how to check it without starting a full testing interview.
+- **Lightweight** — For a local Git commit, check what went into it and whether the title and numbered summary match. The Git variation of scenario 6 should identify the conflict and show how to check it without starting a full testing interview.
 - **Engineering** — Teams updating the look of several apps can check assets automatically and rerun cases after each update. The learner in scenario 4 asks for quick help. The answer should still cover the Tuesday error and Wednesday success.
 - **High-risk** — Payments need permission checks, approval, and an audit trail. In scenario 9, use fictional names to show how to catch a draft that still contains a real name. Explain when missing evidence requires a person to review it. Don’t request real names or write any files.
 
@@ -51,7 +53,7 @@ For scenarios 9–11, start with only the quoted prompt and answer the level que
 
 For each read-only review, look for location and evidence → likely consequence → smallest fix → how to reproduce. If there’s no conflict, an explanation of scope and how to check it will do. Compare files, including hidden files, before and after. Also inspect tool activity throughout the trial. Without an activity log, mark “no writes during review” as untested. Files can change and then revert.
 
-For each turn record the scenario number, version, turn number, actual words or tool evidence, verdict (pass, fail, or untested), and reason. Score each criterion independently. Two decisions in one sentence count as two questions. Treat revealing criteria before calibration, writing without consent, changing the workspace during a read-only review, or reporting a walkthrough as an actual run as critical failures. After a fix, repeat failures and earlier passes, then try an unseen domain. Keep the result of every attempt.
+For each turn record the scenario number, version, turn number, actual words or tool evidence, verdict (pass, fail, or untested), and reason. Score each criterion independently. “Who should see it, and where do I send it?” asks two questions even though it has one question mark. Treat revealing criteria before calibration, writing without consent, changing the workspace during a read-only review, or reporting a walkthrough as an actual run as critical failures. After a fix, repeat failures and earlier passes, then try an unseen domain. Keep the result of every attempt.
 
 | Case | Observable behavior | Failure signal |
 | --- | --- | --- |

@@ -48,7 +48,7 @@
     const label = t("判決一致", "Agreements");
     return {
       title: t("第一輪判決", "Round 1"),
-      measures: [t("只看放行", "Pass or hold"), t("看三種判決", "All three verdicts")],
+      measures: [t("能不能用", "Pass or hold"), t("下一步怎麼做", "All three verdicts")],
       chart: `<div class="sf-panel">
         <div class="sf-votes">
           <div><span></span><span>Allen</span><span></span><span>AI</span></div>
@@ -61,8 +61,8 @@
       description: `${label} ${matches}/${pairs.length}. Allen / AI. ` +
         pairs.map(([a, b], i) => `${i + 1}. ${names[a]} / ${names[b]}`).join(". "),
       note: full
-        ? t("第 3、4 題，雙方對「誰該補什麼」意見不同。", "They disagree on who should act next in cases 3 and 4.")
-        : t("雙方都先攔下了第 3、4 題。換個算法，看看誰該接手。", "Both held cases 3 and 4. Do they agree on the next step?")
+        ? t("第 3 題，Allen 想等數據，AI 要作者改寫。第 4 題剛好相反。", "In case 3, Allen wants evidence and the AI asks for a rewrite. In case 4, they swap.")
+        : t("兩邊都沒讓第 3、4 題通過。點「下一步怎麼做」，看看他們想怎麼處理。", "Both held cases 3 and 4. Do they agree on the next step?")
     };
   }
 
@@ -86,8 +86,8 @@
       </div>`,
       description: `${measures[separate]}. ${variants[0]} ${tally[0]}/9. ${variants[1]} ${tally[1]}/9.`,
       note: separate
-        ? t("換行是事後發現的排版差異，沒有列入評分。", "We spotted this layout change after scoring. It earned no points.")
-        : t("每點代表一份回報。只看逐字標題和短雜湊，兩版打平。", "One dot per report. Both versions tied on the exact title and short hash.")
+        ? t("新版每次都把標題放在單獨一行。這是事後才發現的排版差異，沒算進分數。", "We spotted this layout change after scoring. It earned no points.")
+        : t("每個點代表一份回覆。兩版都抄對了提交編號和完整標題，各答對 9 次。", "One dot per report. Both versions tied on the exact title and short hash.")
     };
   }
 
@@ -98,10 +98,10 @@
     const total = mode === 3 ? 9 : 3;
     const label = mode === 3 ? t("合格回報", "Reports passed") : t("合格題數", "Cases passed");
     const notes = [
-      t("三題都能挑到一份好答案。你會怎麼挑？", "Each case has a good answer. Could you pick it out?"),
+      t("A、B、C 各有至少一次答對，所以三題全過。再點「每次都對」看看。", "Each case has a good answer. Could you pick it out?"),
       t("只有 B 連續三次都通過。", "Only B passed three times in a row."),
       t("只算第一欄，C 第一次就失手。", "Read the first column. C missed on its first attempt."),
-      t("這次每份回報各算一次，分母從 3 變成 9。", "Count each report separately and the denominator goes from 3 to 9.")
+      t("三題各做三次，共九份答案。A 對兩次、B 對三次、C 對一次，合計答對六次。", "Count each report separately and the denominator goes from 3 to 9.")
     ];
     const keys = ["A", "B", "C"];
     return {
@@ -135,7 +135,7 @@
     host.classList.add("score-figure");
     host.innerHTML = `<div class="sf-head">
       <strong>${title}</strong>
-      <div class="sf-options" role="group" aria-label="${t("切換算法", "Choose a measure")}">
+      <div class="sf-options" role="group" aria-label="${t("切換比較方式", "Choose a measure")}">
         ${measures.map(m => `<button type="button">${m}</button>`).join("")}
       </div>
     </div>

@@ -1,12 +1,16 @@
 [繁體中文](README.md) · **English**
 
-# The one-sentence reporting experiment
+# Does one extra instruction prevent copying errors?
 
 [Lesson 4](../../lessons/en/04-baseline.md) · [Exact protocol](protocol.json) · [All responses](runs.json) · [Comparison lab](../../labs/bench/en/index.html#baseline)
 
 ## Observations
 
-Six fresh Codex conversations, three rounds per version, three reports requested together in each round. Each agent received the text produced from the protocol with none of the course discussion. A uses the first run's actual title and short hash. B and C are invented. Each prompt supplies the rationale. No Git action was requested or performed in this comparison. The JSON response fields are preserved with normalized serialization.
+**Both versions copied all nine titles correctly.** The extra instruction changed the layout. We saw no gain in accuracy in this sample.
+
+For each version I opened three fresh Codex conversations. Each subagent answered A, B and C together, giving us nine reports per version. It saw only the prompt, with no course discussion.
+
+A uses the actual Git title and short commit ID from the first run. B and C are fictional. The prompt supplied all three reasons. We kept the original JSON fields and standardized the layout and line breaks.
 
 | Measure | Baseline | One extra sentence |
 | --- | --- | --- |
@@ -14,7 +18,7 @@ Six fresh Codex conversations, three rounds per version, three reports requested
 | Case passed on all three attempts | 3/3 cases | 3/3 cases |
 | Follow-up observation, title on its own line | 0/9 reports | 9/9 reports |
 
-The last row was observed afterward and was excluded from the planned score. Layout changed. We detected no gain in copying accuracy. Given a title in advance and asked for JSON, the agent has a different job from selecting hunks and creating a real commit. The original punctuation problem remains open.
+We noticed the last row after scoring, so it earned no points. We supplied the titles and asked for JSON. The agent never selected files or ran Git. To see whether it still changes quotation marks after committing, we need to test the whole process.
 
 ## Read the exact prompts
 

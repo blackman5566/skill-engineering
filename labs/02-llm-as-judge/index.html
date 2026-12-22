@@ -10,7 +10,7 @@
 <nav><a href="../../index.html#zh/home">課程首頁</a>　·　<a href="../../index.html#zh/02">第二課講義</a>　·　<a href="en/index.html" lang="en">English</a></nav>
 <div class="k">ALLEN　／　AI 工作流實驗室　 02</div>
 <h1>這句 commit message 能直接用嗎？</h1>
-<p>先用同一筆 Git 修改練習審稿。換掉一句話，看看哪一條判準會改變。先自己選，再看示範判決。</p>
+<p>先看第 01 區的修改紀錄。減號是改之前的內容，加號是改之後的內容。再讀第 02 區的提交訊息，按下你的選擇，就能看到示範判決和理由。</p>
 <small>第一題的標題與差異取自第一課的提交 00f5051。其餘是教學變體。示範評語由當時教學對話中的 AI 撰寫，網頁離線運作，不會自動送出任何資料。</small>
 <section id="refresh">
 <div class="k">01　／　先看證據</div><h2>這次究竟改了什麼？</h2>
@@ -18,25 +18,25 @@
 <p id="evidence"></p>
 <details id="raw"><summary>看實際提供給裁判的 diff</summary><pre id="diff"></pre></details>
 </section>
-<section id="title"><div class="k">02　／　換你當 reviewer</div>
+<section id="title"><div class="k">02　／　換你審稿</div>
 <label for="policy">你的標題要求</label>
 <select id="policy"><option>寬鬆版｜看得出畫面和變更項目</option><option selected>Allen 版｜交代新文案，數值優先寫前後差異</option></select>
 <div id="nav" class="row"></div>
 <div class="paper">
 <small id="counter"></small><pre id="candidate"></pre>
 <div id="vote" class="row"><button>直接用</button><button>退回修改</button><button>資料不足</button></div>
-<small id="help">請先判一次。你的選擇只在本頁暫存。</small>
+<small id="help">已經知道哪句要改，就選「退回修改」。還需要查資料才能判斷，就選「資料不足」。你的選擇只在本頁暫存。</small>
 <div hidden id="reveal" aria-live="polite"><p id="verdict"></p><div id="scores"></div><p id="compare"></p><button id="next">換下一題</button></div></div>
 <p>第 3 題可切換標題要求再判一次。第 9、10 題的標題一樣，試著找出哪一行證據會改變判決。</p>
 </section>
 <section><div class="k">03　／　把你的判斷交給 AI 試一次</div><h2>拿同一份資料問另一個裁判</h2>
-<p>下面已填好當前題目的指令、證據和候選訊息。提示詞不含示範答案。可以複製到全新對話，把 JSON 回覆貼回下方。離線練習時，先在上方投票，再按「載入示範 JSON」。</p>
+<p>第一次先用離線示範。上方投票後，按「載入示範 JSON」，第二個文字框就會出現一份分欄寫好的評語。再按「檢查格式並合併判斷」，看最後的建議。想換 AI 試判，按「複製本題指令」貼進新對話。指令含證據和待審訊息，沒有示範答案。把 JSON 回覆貼到第二個文字框，再按一次「檢查格式並合併判斷」。</p>
 <textarea readonly id="prompt" aria-label="本題完整提示詞"></textarea>
 <button id="copy">複製本題指令</button> <small id="notice"></small>
 <textarea id="model" aria-label="貼入 JSON" placeholder="把裁判的 JSON 貼在這裡"></textarea>
 <button hidden id="sample">載入示範 JSON</button> <button id="check">檢查格式並合併判斷</button>
 <p id="parsed" aria-live="polite"></p>
-<p>有任一項退回就先退回。其餘只要有待確認就交給人看，三項都通過才建議採用。格式錯誤也交給人看。程式核對題號、標題、規則版本、欄位和引文。引用的證據是否支持結論，仍要人工複核。</p>
+<p>有一項退回就先改，沒有退回但有待確認就先補資料，三項都通過才建議採用。程式會核對題號、標題、規則版本、欄位和引文。看到「未合併」，先照提示核對回覆。最後還要自己查引文能不能支持結論。</p>
 <p><a href="judge-prompt.txt">空白裁判模板</a>　·　<a href="judge-prompt-v1.txt">歷史模板</a>　·　<a href="../01-evals/index.html">第一課練習</a>　·　<a href="../03-calibration/index.html">第三課盲判</a></p>
 </section>
 </main>

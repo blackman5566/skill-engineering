@@ -9,7 +9,7 @@ The lesson sequence, Git examples, and decisions come from the author’s teachi
 ## Start with these three readings
 
 1. [OpenAI · Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills). After [Lesson 1](../../lessons/en/01-evals.md), look at how to break a task into observable outcomes and check whether the agent used the skill.
-2. [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Look for the distinctions between a task, trial, grader, transcript, and outcome. Return to [Lesson 5](../../lessons/en/05-reliability.md) and consider why some jobs call for at least one success in three attempts while others require three successes.
+2. [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). As you read, ask what the task was, how often the agent tried it, what happened on each attempt and who checked the result. Return to [Lesson 5](../../lessons/en/05-reliability.md) and consider why some jobs call for at least one success in three attempts while others require three successes.
 3. [OpenAI · Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Compare approaches to building a dataset, grading with a model, incorporating human judgment, and evaluating changes over time.
 
 ## Build your own coach or grader

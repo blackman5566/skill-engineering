@@ -19,7 +19,7 @@ button{min-height:44px}td,th{vertical-align:top}#step{scroll-margin-top:1em}
 <p>You have the last word on six Git commit messages. Which would you use as written? Decide independently, then compare your choices with Allen’s and the AI’s original verdicts.</p>
 <section id="blind">
 <div class="k">BLIND REVIEW / RECORD YOUR CHOICES FIRST</div>
-<p>Use only the evidence shown for each case. Check factual support, the main change and title specificity. Apply your own standards to all six cases. Each original title has an English translation.</p>
+<p>Read the evidence, then the title and its translation. Can you verify each claim? Is the main change there? Is the title clear on its own? Use only the evidence shown. Make your own choice and select “Next.” On case 6, select “Submit and compare.”</p>
 <p>Choose <strong>Pass</strong> to accept the message, <strong>Return</strong> to ask the author to revise or resubmit, or <strong>Needs review</strong> to pause and identify what you need to check.</p>
 <div class="paper">
 <div aria-live="polite"><strong id="step"></strong><p id="fact"></p><p id="question"></p></div>
@@ -43,7 +43,7 @@ button{min-height:44px}td,th{vertical-align:top}#step{scroll-margin-top:1em}
 <div class="row" id="mode" role="group" aria-label="Comparison method"><button>Pass or hold</button><button>All three verdicts</button></div>
 <div class="panel"><table aria-label="Allen and AI decisions"><thead><tr><th>Candidate title</th><th>Allen</th><th>AI</th><th>Match</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="types"></p>
-<small>Allen’s decisions are the reference here. Both the rules and the cases changed between rounds. These numbers cannot tell us which version is better.</small>
+<small>This table compares Allen with the AI. In round 1, select “Pass or hold.” Return and Needs review both count as a hold. Switch to “All three verdicts” and watch the Match column for cases 3 and 4. Both the cases and rules changed in round 2, so the numbers can’t tell you which version is better.</small>
 <h2>Open a case to inspect the evidence</h2>
 <div id="cases"></div>
 <p class="note" id="q2">Look again at case 2. The string says “Incorrect password”. Which login failures actually trigger that message? To verify the word “when” in the title, check the error code branch or a corresponding test. The table preserves both original verdicts.</p>
@@ -56,7 +56,7 @@ button{min-height:44px}td,th{vertical-align:top}#step{scroll-margin-top:1em}
 </section>
 <section>
 <div class="k">03 / ASK A MORE PRECISE QUESTION</div><h2>Separate wording from facts</h2>
-<p>Review “Home: Add image caching, shortening first launch time”. Change the evidence in this extra exercise. The verdicts from the two rounds stay as recorded.</p>
+<p>Review “Home: Add image caching, shortening first launch time”. Try the three buttons in order. Each time ask, “Can I say a faster launch was the goal, or can I say it actually got faster?” This exercise leaves both rounds’ verdicts intact.</p>
 <div class="row" id="evidence" role="group" aria-label="Evidence available"><button>Diff only</button><button>Add the design goal</button><button>Add repeatable measurements</button></div>
 <div class="paper" aria-live="polite"><strong id="given"></strong><p>The title is readable. You can identify the home screen, image caching and the claimed effect.</p><p id="facts"></p><p id="action" class="note"></p></div>
 <p>The wording can stay just as clear while the evidence changes what you can verify. Before automating commits, decide how to handle missing evidence. This judge gives advice and never runs Git.</p>

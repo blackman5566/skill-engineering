@@ -38,7 +38,7 @@
       <div class="ev-order">${printer}
         <div>${t("「只交自選股文案。筆數從 10 改到 20，保留這個修改，先別暫存。」",
           "“Commit just the watchlist text. Leave the change from 10 to 20 unstaged.”")}
-        <small>${t("五次模擬都有一筆新提交。試著加上兩項檢查。", "All five examples have a new commit. Try adding these checks.")}</small></div>
+        <small>${t("五筆紀錄都顯示「已提交」。點下面兩個開關，看看哪幾筆真的符合要求。", "All five examples have a new commit. Try adding these checks.")}</small></div>
       </div>
       <div class="ev-checks">${checks.map(([cmd, label]) =>
         `<button type="button"><span class="ev-switch" aria-hidden="true"></span><span><b>${cmd}</b>${label}</span></button>`
@@ -66,16 +66,16 @@
         stamp.textContent = labels[verdict];
       });
       if (show && diff) {
-        report(t("只有第 1 筆通過。第 2 筆多交、第 3 筆空交。第 4 筆沒留下未暫存的修改，要再查暫存區。第 5 筆缺紀錄，先補證據。",
+        report(t("只有第 1 筆通過。第 2 筆連筆數都交了，第 3 筆什麼都沒交。第 4 筆找不到未暫存的筆數修改，得再查暫存區。第 5 筆少了紀錄，還不能下結論。",
           "Only run 1 passes. Run 2 included too much. Run 3 made an empty commit. Run 4 left no unstaged edits, so check the staging area. For run 5, get the missing diff before deciding."), "correct");
       } else if (show) {
-        report(t("攔下第 2、3 筆了。第 4 筆提交的內容正確，怎麼知道筆數修改還留在未暫存區？",
+        report(t("第 2、3 筆提交的內容有問題。第 4 筆交對了，但筆數的修改還在嗎？試著打開另一個開關。",
           "You caught runs 2 and 3. Run 4 has a correct commit. How can you tell if the limit change is still unstaged?"), "wrong");
       } else if (diff) {
-        report(t("第 3 筆保留了筆數修改，卻連文案都沒交。還要看哪份證據？",
+        report(t("第 3 筆留下了筆數修改，卻沒提交文案。哪個開關能幫你查到這件事？",
           "Run 3 kept the limit edit but committed nothing. What else should you inspect?"), "wrong");
       } else {
-        report(t("原本五筆全過，連第 2 筆把筆數也交出去都沒抓到。", "All five pass the original check. Even run 2 got away with committing the limit."));
+        report(t("只要有新提交就算通過，五筆都會過。看看第 2 筆，連筆數也一起提交了。", "All five pass the original check. Even run 2 got away with committing the limit."));
       }
     }
     switches.forEach((button, i) => {
@@ -151,7 +151,7 @@
       });
       next.hidden = !correct || last;
       if (correct && last) {
-        report(note + t(" 這裡練的是預期分工。實測時，開新對話、不點名 Skill，再核對啟動紀錄和檔案差異。",
+        report(note + t(" 想知道 AI 會怎麼選？開新對話，只貼這句需求。再查它用了哪個 Skill、改了哪些檔案。",
           " This exercise tests your expectations. To check real routing, try fresh chats without naming a skill. Inspect the activation logs and file changes."), "correct");
       } else if (correct) report(note, "correct");
       else if (state.chosen !== undefined) report(hints[state.chosen], "wrong");

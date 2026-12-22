@@ -14,42 +14,42 @@
 <article id="baseline" hidden>
 <p class="k">04　／　只改一句話</p>
 <h1>多寫這一句，會更準嗎？</h1>
-<p>兩版都要寫出短雜湊、實際標題和理由。新版只多了底下這句。點選你的預測，再看這輪的結果。</p>
+<p>我們用兩版指令，請 AI 根據同樣的範例寫 Git 回報。兩版都要寫出提交編號的簡寫（短雜湊）、標題和改動理由。新版只多了下面這句。這次編號和標題都抄對才算過。點選你猜的結果，就能看成績。</p>
 <blockquote id="rule"></blockquote>
-<div class="actions" id="predict"><button>新版更準</button><button>兩版一樣準</button><button>舊版更準</button></div>
+<div class="actions" id="predict"><button>新版更準</button><button>兩版一樣準</button><button>原版更準</button></div>
 <div hidden id="comparison" aria-live="polite">
 <div class="pair" id="scores"></div>
 <p id="summary"></p>
-<h2>把第一筆回覆攤開看</h2>
+<h2>看看兩版第一輪怎麼答 A 題</h2>
 <div class="pair" id="examples"></div>
-<p>把短雜湊搬到另一行，讀起來可能比較方便。這項實驗只算字串是否正確，這兩種排版都可以過。</p>
-<details><summary>看輸入與實驗限制</summary><p id="method"></p><pre id="cases"></pre></details>
+<p>找找 00f5051 後面的標題。原版把編號和標題寫在同一行，新版讓標題獨立一行。兩份都保留了完整的標題，連引號都一樣。換行不加分，理由寫得好不好也要另外看。</p>
+<details><summary>看三道原題和計分方式</summary><p id="method"></p><pre id="cases"></pre></details>
 </div></article>
 <article id="reliability" hidden>
-<p class="k">05　／　換一種算法</p><h1>你會拿哪個數字報告？</h1>
-<p>切換算法，再試著把一次答對換成答錯。點表格裡的格子，看看每份回報寫了什麼。</p>
+<p class="k">05　／　換一種算法</p><h1>同一批答案，怎麼會有三種分數？</h1>
+<p>我們請 AI 寫 Git 回報，新版多了一句「逐字複製標題」的提醒。每版做 3 題，各做 3 次，提交編號和標題都對就打 ✓。先勾選下方的方框，讓新版錯一次，再切換三種算法。哪一種分數沒變？點表格裡的 ✓ 或 ×，就能在下方看那份回報。</p>
 <div class="actions" id="metric"><button>逐筆計算</button><button>至少一次</button><button>每次都對</button></div>
-<label class="check"><input type="checkbox" id="inject"> 練習用，假設新版 A 有一輪漏了標題</label>
+<label class="check"><input type="checkbox" id="inject"> 模擬新版在第 1 輪漏寫 A 題的標題</label>
 <div class="pair" id="grids" aria-live="polite"></div>
 <p id="explain"></p><div id="evidence" aria-live="polite"></div>
 </article>
 <article id="diagnosis" hidden>
 <p class="k">06　／　先找證據</p><h1>這一次，該改哪裡？</h1>
-<p>每一題都有人抱怨「AI 做錯了」。先判斷下一步，再看解說。</p>
+<p>AI 幫同事處理 Git 提交時，有三次結果跟預期不同。每題先選你會怎麼查，再看下方的解說。想換個做法，隨時可以改選。</p>
 <div id="tasks"></div></article>
 <article id="release" hidden>
 <p class="k">07　／　設計放行條件</p><h1>九份回報都正確，就能上線？</h1>
-<p>試著改變這場演練的條件。你可以讓回報檢查全過，卻仍然必須擋住提交。</p>
+<p>假設你要決定能不能讓新版 AI 自動提交。先勾選最後一項。九份回報的編號和標題都對，理由也核對過了，還有什麼問題？再逐一勾選或取消其他條件，看下方的判斷怎麼變。</p>
 <fieldset><legend>情境模擬</legend>
-<label><input type="checkbox" id="lost"> 缺少執行前的 Git 紀錄</label>
-<label><input type="checkbox" id="extra" checked> 夾帶一筆未獲授權的設定修改</label>
-<label><input type="checkbox" id="bad"> 其中一份回報沒有原始標題</label>
-<label><input type="checkbox" id="reason"> 理由與證據已經人工核對</label>
+<label><input type="checkbox" id="lost"> 沒留下 AI 動手前的 Git 紀錄</label>
+<label><input type="checkbox" id="extra" checked> AI 沒經過同意就把同事改的設定頁一起提交了</label>
+<label><input type="checkbox" id="bad"> 有一份回報漏了原本的標題</label>
+<label><input type="checkbox" id="reason"> 有人對照實際修改，確認了每份回報的理由</label>
 </fieldset>
 <div id="decision" aria-live="polite"></div>
-<p>這裡假設其餘條件都通過。真實的小實驗沒有執行提交，無法替你核准任何版本。</p>
+<p>這裡假設其他檢查都過了。第 4、5 課只測 AI 怎麼寫回報。要讓它真的提交，還得在測試目錄確認它只交了指定的修改。</p>
 <button id="reset">回到起始情境</button>
 </article>
 <footer><a id="lesson">這一課的講義</a><a id="next">下一步 →</a></footer>
-<small>離線教材。這裡可讀取保存的模型回答，模擬操作只改變本頁顯示，不呼叫模型、不操作 Git、不保存答案。</small>
+<small>這是離線練習，使用先前存下的 AI 回覆。你的選擇只會改變畫面，不會呼叫模型、操作 Git 或儲存答案。</small>
 </main></body></html>

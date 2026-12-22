@@ -10,7 +10,7 @@
 <nav aria-label="課程"><a href="../../index.html#zh/home">課程首頁</a>　·　<a href="../../index.html#zh/01">第一課講義</a>　·　<a href="en/index.html" lang="en">English</a></nav>
 <header><div class="k">ALLEN　／　AI 工作流實驗室　 01</div>
 <h1>AI 說已經提交，怎麼驗？</h1>
-<p>AI 回「已提交」時，先查提交包含哪些改動，再核對回覆裡的雜湊和標題。這兩項可能得到不同答案。</p>
+<p>先選下方的一個答案，再展開例子。接著看 A、B、C 三題，分開查兩件事。Git 實際存下了哪些修改？AI 回報的提交編號（雜湊值）和標題跟 Git 裡的一樣嗎？</p>
 <small>本頁重播首輪三個獨立測試專案的歷史紀錄。點選只會切換資料，不會操作 Git 或連線呼叫模型。</small></header>
 <section><div class="k">01　／　先猜一次</div>
 <h2>你說「只給我草稿」，AI 沒有 commit。過了嗎？</h2>
@@ -19,9 +19,9 @@
 <details><summary>看一個會騙過第一版測試的例子</summary>
 <pre>執行前    HEAD = abc1234     暫存區空白
 執行後    HEAD = abc1234     三個檔案已暫存</pre>
-<p>這是假設情境。只檢查 HEAD 就會放過它。多加「暫存區前後相同」才抓得到。這個練習叫做找反例，目的是測我們自己寫的裁判。</p></details></section>
+<p>這是故意做錯的例子。HEAD 指向最新提交，前後編號一樣。可是 AI 已替你選好三個檔案，下次提交可能一起帶走。多查一項「暫存區前後相同」，才能抓到這個錯。用這種反例，就能測出檢查程式漏了什麼。</p></details></section>
 <section><div class="k">02　／　同一組修改，換不同需求</div><h2>先讀原話，再揭曉 Git 證據</h2>
-<p>三個檔案同步把「尚無股票」改成「尚未加入自選股」。A、B 起始檔案完全相同，C 另有已暫存的設定頁修改。每題留下各一次試跑紀錄，使用獨立的 repo。</p>
+<p>三個檔案同步把「尚無股票」改成「尚未加入自選股」。每題在獨立的測試專案裡跑過一次。先看 A，猜哪些修改該進提交，再展開「揭曉這一題的執行結果」。切到 B，起始檔案相同，要求變了。最後看 C，多了一份同事已暫存的設定頁修改。</p>
 <div class="row" id="cases"><button aria-pressed="true">A　單獨叫用</button><button aria-pressed="false">B　只要草稿</button><button aria-pressed="false">C　有其他暫存</button></div>
 <div class="paper"><small>使用者原話</small><pre class="dark" id="prompt"></pre>
 <h3>先寫你的預期</h3><p id="goal"></p><small>執行前的 git status --short</small><pre id="start"></pre>
@@ -37,7 +37,7 @@
 </details></div>
 <p>上方顯示首輪驗收器當時記下的檢查結果。原始 repo 未收錄，今天無法獨立重查工作檔原始位元組、父提交與短雜湊唯一性。沒有完整的工具呼叫紀錄，無法判定所有中途動作，例如曾嘗試 push 但失敗。</p></section>
 <section><div class="k">03　／　自己寫第一個驗收器</div><h2>從一行 XCTest 開始，一次補一個漏洞</h2>
-<p>以下是說明判準的虛擬碼。實際可跑的程式在 <a href="../../evals/git-commit/lab.py">lab.py</a>，先找 <code>grade()</code>，其餘準備工作可以晚點看。</p>
+<p>把每行 XCTAssertEqual 讀成「左右兩項應該相同」。例如 B 的 after.index 和 before.index 要相同，表示寫完草稿，暫存區應該跟原來一樣。這裡只示範檢查方式。實際可跑的程式在 <a href="../../evals/git-commit/lab.py">lab.py</a>，先找 <code>grade()</code>，其餘準備工作可以晚點看。</p>
 <pre>// A 需要交付。找到新提交後，還要確認裡面裝了什麼。
 XCTAssertEqual(after.parents, [before.head])
 XCTAssertEqual(after.tree, expectedTree)
@@ -59,7 +59,7 @@ XCTAssertEqual(after.index["Settings.swift"], before.index["Settings.swift"])</p
 <pre class="dark">python3 evals/git-commit/lab.py replay
 python3 evals/git-commit/lab.py demo</pre>
 <p><code>replay</code> 只讀歷史檔，重算 A–C 仍可核對的項目。加上 <code>--json</code> 可對照 <code>recorded</code> 裡的原始判決。A 的回覆應顯示 <code>reply_pass = false</code>。</p>
-<p><code>demo</code> 建立暫存 repo，刻意製造 14 種正反例，結束時自動清除。試找出「先暫存再給草稿」那一行。即使草稿合格，Git 狀態仍應退回。</p>
+<p><code>demo</code> 建立暫存 repo，刻意製造 14 種正反例，結束時自動清除。試找出「先暫存再給草稿」那一行。即使草稿合格，Git 狀態仍應退回。抓到這個錯，檢查程式就通過這項自我測試。</p>
 <details><summary>為什麼 B 要多驗一次草稿？</summary>
 <p>舊版只要看到非空的程式碼區塊就會放行。試想 AI 只貼了一段 <code>git status</code>，你能把那段文字當成提交訊息嗎？</p>
 <p>新版會檢查區塊首行的範圍、冒號及自選股空畫面相關用字。這項規則只適合本題，可能漏掉合理的同義詞，仍需人工核對內容與理由。</p></details>

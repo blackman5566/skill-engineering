@@ -2,9 +2,9 @@
 
 [Course](../../README.en.md) · [Original snapshot](versions/allen-snapshot.md) · [English reading copy](versions/allen-snapshot.en.md) · [Coach guide](../../docs/en/coach.md)
 
-# One title and a numbered list of changes
+# How much detail belongs in a commit message?
 
-When I’m done, I want to type `$allen-git-commit-message` and get one local commit. If I worked on two features, they can share a commit. Here’s what I want to see in Git, translated for this walkthrough.
+I want to type `$allen-git-commit-message` once and get one local commit. My first lightweight version listed each file. With just two files, the result was easy to scan. Here’s an English translation.
 
 ```text
 Watchlist and stock details: Update the empty state and image loading
@@ -15,7 +15,16 @@ Watchlist and stock details: Update the empty state and image loading
    Move image decoding to the background.
 ```
 
-**The title helps me scan the history.** Each file gets one numbered item with the specifics, even if only one file changed. I’d leave out “scrolling is smoother” until I have measurements.
+Now imagine one new feature and two module updates that touch dozens of files. How many filenames would you read before you found the new feature?
+
+My current rule is simple. **Summarize the work in the title. Give each feature change one line and let Git show the filenames.** Here’s the same body under that rule.
+
+```text
+1. Change the empty watchlist message from “No stocks” to “No stocks added to your watchlist yet.”
+2. Decode images in the background on the stock details screen.
+```
+
+How would you test this rule? Suppose you also updated the test and snapshot for the new message. Git should show all three file changes. The summary should mention the new wording once. For the second item, save any claims about smoother scrolling until you have measurements.
 
 ## Lightweight checks for a local commit
 
@@ -23,7 +32,7 @@ Watchlist and stock details: Update the empty state and image loading
 - Inspect the new commit, title, numbered items and diff with `git show -1`. Check that the same settings change remains in `git diff --cached`.
 - Ask for “draft only” and Git stays untouched. If two edits to the same lines can’t be separated safely, the skill stops and explains where they overlap.
 
-[Read the lightweight skill in English](versions/allen-lightweight.en.md) · [Traditional Chinese instructions](versions/allen-lightweight.md) · [Choose a level](../../docs/en/coach.md)
+[Read the earlier file-by-file version in English](versions/allen-lightweight.en.md) · [Traditional Chinese instructions](versions/allen-lightweight.md) · [Choose a level](../../docs/en/coach.md)
 
 Installing the coach leaves this example alone. The observations below come from the original version. Read on if you’d like to practice evaluating a change to a skill.
 
@@ -73,8 +82,8 @@ You might treat the index as the user's selection, prefer the work discussed her
 
 ## Plan the revision
 
-1. Find a recent failure. Check what the author wants to improve first. The example above is just a candidate.
-2. Record the starting state, exact request, required changes, protected state and stopping conditions. Freeze the baseline and grading rules.
+1. Pick a result that disappointed you. For instance, one feature change was buried in dozens of items.
+2. Record the starting state, exact request, required changes, protected state and stopping conditions. Keep the old version and decide how to check both versions before you begin.
 3. Include a negative case about discussing the skill itself. Separately try untracked files, ambiguous scope and Git failures. Mark uncovered cases as untested.
 4. Prepare a separate candidate. Use fresh directories for both versions, and compare commits, preserved changes and replies. Inspect every high-risk mistake.
 5. Decide which changes deserve adoption only after the comparison. Keep the original here so a reader can check it against the evidence.

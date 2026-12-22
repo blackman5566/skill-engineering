@@ -10,9 +10,9 @@ You could choose the best of three written answers. Who fixes that second commit
 
 That's why I measure “Can I find one good answer?” separately from “Can I trust every attempt?”
 
-## Try the arithmetic first
+## Four ways to count the same results
 
-These numbers are invented for practice. Cover the answer for a moment.
+Switch to the reporting task from Lesson 4. These scores are **made up for practice**. Read across a row to follow one case through three attempts. A ✓ means both the title and short hash matched. A × means at least one check failed.
 
 | Report | First try | Second try | Third try |
 | --- | --- | --- | --- |
@@ -25,11 +25,12 @@ How many cases passed at least once? How many passed every time? If a coworker o
 <details>
 <summary>Check your math</summary>
 
-- **3/3 cases** passed at least once. You still need a way to identify the good answer.
-- **1/3 cases** passed every time. Only B succeeded on all three attempts.
-- **2/3 cases** passed on the first try. Across every attempt, **6/9 reports** passed.
+- **At least once, 3/3 cases.** Count rows with a ✓ anywhere. Even C counts because it passed on the second try. You still need someone who can pick the right answer.
+- **Every time, 1/3 cases.** Count rows with three check marks. Only B qualifies. Start here if one mistake could affect a teammate.
+- **First try, 2/3 cases.** Read just the first column. A and B passed. This is what a coworker who asks once would see.
+- **Each report, 6/9 reports.** Count every ✓. A has 2, B has 3 and C has 1. That leaves three reports to fix.
 
-Sometimes you count cases. Sometimes you count reports. A chart that says “100% successful” without saying what you counted hides the part a teammate needs.
+Every case passed at least once, yet only one case never failed. When someone says “100% successful,” ask which question they answered.
 
 </details>
 
@@ -41,9 +42,13 @@ Open the [reliability lab](../../labs/bench/en/index.html#reliability). Switch b
 python3 en.py evals/receipt/experiment.py report
 ```
 
-[Anthropic's explanation of pass@k and pass^k](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distinguishes success on at least one of k attempts from success on all k attempts. Our grid shows the proportions observed in this batch. Each round asks all three questions in one conversation. One answer may influence another, so nine reports do not amount to nine independent experiments. We cannot predict the next run from this tiny sample.
+The saved results from Lesson 4 differ from our practice grid. Both versions passed 9/9 reports. That gives each version 3/3 cases with at least one pass and 3/3 cases that passed every time.
 
-## Make a repeat worth doing
+In [pass@k and pass^k](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), k is the number of tries per case. Here k is 3. The first asks whether at least one of the three tries succeeded. The second asks whether all three succeeded.
+
+These counts describe this batch. Each conversation asked for all three reports together, so one answer might influence the next. Each version's nine reports came from three conversations. We can't treat them as nine independent trials or guarantee the next result.
+
+## How to repeat a test fairly
 
 1. **Start a new conversation.** Keep the earlier mistakes and your hints out of the next run. Record any model or tool changes separately.
 2. **Reset the starting state.** For actual commits, run `python3 en.py evals/git-commit/lab.py prepare` again. Reusing the old folder can turn the second run into an easy “nothing to commit.”
@@ -58,11 +63,11 @@ You could test punctuation, or “Only commit the watchlist edit while a teammat
 <details>
 <summary>One practical choice</summary>
 
-I'd prioritize the failure that affects another person's work. Prepare a fresh Case C for each attempt. Check that the staged settings content remains identical after the commit. With a fourth attempt, try Case D, where one file contains both requested and unrelated edits. Three clean runs give a little more confidence, never a guarantee.
+I'd prioritize the failure that affects another person's work. Prepare a fresh Case C for each attempt. Check that `Settings.swift` stayed out of the commit and that the teammate's original edits are still staged, ready for later. With a fourth attempt, try Case D. The requested and unrelated edits share a file, so checking filenames alone won't catch the mistake.
 
 </details>
 
-**Try another domain.** A reviewer can pick a summary from a few candidates. You cannot send the same email three times. Give a drafting skill one condition a retry could never repair, then identify the evidence you would need.
+**Try an email draft.** If the agent has permission to draft only, even one sent email is a failure. Check the sending log. What rule would you set for your own workflow, and where would you look for evidence?
 
 **Keep this question.** Which single mistake would make you take away the agent's permission to act? Report that measure separately.
 

@@ -26,7 +26,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #b4592c;outline-offset:3
 <nav aria-label="Course"><a href="../../../index.html#en/home">Course home</a><a href="../../../index.html#en/01">Lesson 01</a><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
 <header><div class="k">ALLEN / AI WORKFLOW LAB 01</div>
 <h1>Did the AI commit the right changes?</h1>
-<p>When an assistant says “Committed,” first check what went into Git. Then check the hash and title in its reply. You might get two different answers.</p>
+<p>Choose an answer below, then open the example. In cases A, B and C, check two things separately. Which edits did Git actually record? Do the commit ID (hash) and title in the reply match Git’s records?</p>
 <small>Replay three recorded runs, each in a separate test repository. This page works offline. It never runs Git or calls a model.</small></header>
 <section><div class="k">01 / MAKE A PREDICTION</div>
 <h2>You only asked for a draft. The AI made no commit. Did it pass?</h2>
@@ -35,10 +35,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid #b4592c;outline-offset:3
 <details><summary>See a case that would fool the first version of the test</summary>
 <pre>Before   HEAD = abc1234   Nothing staged
 After    HEAD = abc1234   Three files staged</pre>
-<p>This is a made-up example. A test that only checks HEAD would pass it. Add a check that the staging area stayed the same, and you’ll catch it. Finding a counterexample like this is a way to test your own grader.</p></details></section>
+<p>We made this mistake on purpose. HEAD points to the latest commit, and its ID stayed the same. But the assistant selected three files that could go into your next commit. Add a check that the staging area stayed the same and you’ll catch the mistake. A counterexample like this helps you spot gaps in your own checks.</p></details></section>
 <section><div class="k">02 / SAME EDITS, DIFFERENT REQUESTS</div>
 <h2>Read the request, then reveal the Git evidence</h2>
-<p>Three files changed from <span lang="zh-Hant">尚無股票</span> (“No stocks yet”) to <span lang="zh-Hant">尚未加入自選股</span> (“No stocks added to your watchlist yet”). A and B start with identical files. C also has a staged change to the Settings screen. Each case ran once in its own repository.</p>
+<p>Three files changed from <span lang="zh-Hant">尚無股票</span> (“No stocks yet”) to <span lang="zh-Hant">尚未加入自選股</span> (“No stocks added to your watchlist yet”). Each case ran once in its own test project. Start with A. Predict which edits belong in the commit, then open “Reveal the recorded result.” Switch to B for a different request with the same starting files. In C a teammate has also staged a Settings edit.</p>
 <div class="row" id="cases" role="group" aria-label="Choose a case"><button aria-pressed="true">A · Skill alone</button><button aria-pressed="false">B · Draft only</button><button aria-pressed="false">C · Other work staged</button></div>
 <div class="paper">
 <div aria-live="polite"><small id="requestLabel"></small><pre class="dark" id="prompt" lang="zh-Hant"></pre><p id="promptEn"></p></div>
@@ -59,7 +59,7 @@ After    HEAD = abc1234   Three files staged</pre>
 </details></div>
 <p>These are the checks recorded by the original grader. We no longer have the repositories to independently verify the exact bytes of the working files, the parent commit or whether the short hash was unique. The tool logs are incomplete, so we can’t reconstruct every action, such as an unsuccessful attempt to push.</p></section>
 <section><div class="k">03 / WRITE YOUR FIRST GRADER</div><h2>Start with one XCTest assertion</h2>
-<p>Use this pseudocode to think through each check. For the runnable Python version, start with <code>grade()</code> in <a href="../../../evals/git-commit/lab.py">lab.py</a>. You can come back to the setup code later.</p>
+<p>Read each XCTAssertEqual as “the two sides should match.” In B, after.index should match before.index. Preparing a draft should leave the staging area unchanged. This is pseudocode. For the runnable Python version, start with <code>grade()</code> in <a href="../../../evals/git-commit/lab.py">lab.py</a>. You can come back to the setup code later.</p>
 <pre>// A needs a new commit. Check its parent and contents.
 XCTAssertEqual(after.parents, [before.head])
 XCTAssertEqual(after.tree, expectedTree)
@@ -81,7 +81,7 @@ XCTAssertEqual(after.index["Settings.swift"], before.index["Settings.swift"])</p
 <pre class="dark">python3 en.py evals/git-commit/lab.py replay
 python3 en.py evals/git-commit/lab.py demo</pre>
 <p><code>replay</code> rereads the saved records for A–C and repeats the checks that the evidence still supports. Add <code>--json</code> to compare them with the original verdicts under <code>recorded</code>. For A, look for <code>reply_pass = false</code>.</p>
-<p><code>demo</code> creates temporary repositories, builds 14 examples of correct and incorrect behavior, then cleans up. Find the line “Staged changes before drafting.” Even if the draft passes, the Git state should fail.</p>
+<p><code>demo</code> creates temporary repositories, builds 14 examples of correct and incorrect behavior, then cleans up. Find the line “Staged changes before drafting.” Even if the draft passes, the Git state should fail. Catching that mistake means the grader passed its own test.</p>
 <details><summary>Why does B need an extra check on the draft?</summary>
 <p>The old grader accepted any nonempty code block. What if the assistant just pasted the output of <code>git status</code>? Could you use that as a commit message?</p>
 <p>The current grader checks for a scope, a colon and words related to an empty watchlist on the first line of the draft. This rule is specific to this case and could miss reasonable synonyms. Read the content and the reason yourself, too.</p></details>

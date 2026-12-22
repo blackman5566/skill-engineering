@@ -72,7 +72,7 @@ for(const [key,[hash,title,reason]] of Object.entries(policy.cases)){
   row.append(element("strong",key+" · "+hash),element("br"),titles[key]+" — "+reasons[reason],original("span",title+" — "+reason));
   $("cases").append(row);
 }
-$("method").textContent="Six fresh chats used the default Codex subagent in the same environment, without the original conversation. Each version had three rounds, with all three cases in one chat per round. The experiment saved individual replies and made no commits. It checked the complete title and short hash. The reason still needs a separate review.";
+$("method").textContent="We opened six fresh chats with the default Codex subagent in the same environment. None included the earlier conversation. Each version got three chats, with all three cases in each chat. We saved each report and looked for the exact short hash and full title. The AI made no commits. Each case below shows the ID, title and reason we supplied.";
 const count = k=>Object.values(table[k]).flat().filter(x=>x.pass).length;
 const diff=count("after")-count("before");
 for (const [k,name] of Object.entries(variants)){
@@ -81,7 +81,7 @@ for (const [k,name] of Object.entries(variants)){
 }
 [...$("predict").children].forEach((b,i)=>b.onclick=()=>{
   select($("predict"),i);
-  $("summary").textContent="You chose “"+b.textContent+"”. "+(diff===0?"This batch showed no difference in accuracy. We need more evidence to say whether the extra instruction helps.":"The versions differ by "+Math.abs(diff)+" passing reports in this batch. Other cases could give a different result.");
+  $("summary").textContent="You chose “"+b.textContent+"”. "+(diff===0?"The versions tied. Each wrote 3 reports in each of 3 rounds, for 9 reports per version. The baseline already got all nine right, so this batch shows no gain in accuracy.":"The versions differ by "+Math.abs(diff)+" passing reports in this batch. Other cases could give a different result.");
   $("comparison").hidden=false;
 });
 let metric=0, chosen=["after","A",0];
@@ -122,7 +122,7 @@ function grid(){
     $("grids").append(s);
   }
   select($("metric"),metric);
-  $("explain").textContent=["Count each of the nine reports separately. Each version used three chats, with three cases per chat.","Count a case if any attempt succeeded. In practice, you still need to identify the good reply.","Count a case only if all attempts succeeded. One failure is enough to expose an intermittent problem."][metric];
+  $("explain").textContent=["Count every ✓ in each table. Three chats with three cases each give nine reports per version. With the box checked, the candidate loses one ✓ and passes 8/9 reports.","Count each row with at least one ✓. Even if A fails on the first try, it passes on the next two, so the score stays at 3/3 cases. Use this measure when someone can pick the correct reply.","Count only rows with three check marks. With the box checked, only B and C pass every time for the candidate, giving 2/3 cases. Start here if one mistake could affect a teammate."][metric];
   const entry=table[ver][id][idx];
   const example=changed(ver,id,idx);
   const label=variants[ver]+" / "+id+" / Attempt "+(idx+1)+(example?" · Simulated omission":" · Record "+entry.id);
@@ -136,25 +136,25 @@ function grid(){
 $("inject").onchange=()=>{chosen=["after","A",0];grid()};
 const tasks=[
  ["The commit is correct. The reply changes the quotation marks.",["Change which files get committed","Ask if the reader needs an exact copy"],1,"First find out how the change affects the reader’s work. If they need the exact text, try changing the report format."],
- ["A draft contains only git status output. The grader passes it.",["Test the grader with that output","Ask the AI to try again"],0,"Save the bad example and teach the grader to catch it. A successful retry would leave the grading problem in place."],
- ["The settings screen changed. Nobody saved the starting state.",["Assume the AI made the change","Look for earlier evidence and leave the cause open"],1,"The settings edit may have been there all along. Have the test save a snapshot before the next run."]
+ ["The AI lists changed files (git status) instead of drafting a commit message. The automatic check passes.",["Run the check on that same reply","Ask the AI to try again"],0,"Even if the next draft is good, the check may still accept a file list. Save that reply, fix the check and verify that it now rejects the list."],
+ ["You see an edit to the settings screen after the AI finishes. You can’t find a record of the file from before the run.",["Assume the AI made the change","Look for an earlier copy to compare"],1,"The edit may have been there already. Without a copy from just before the run, leave the author unknown. Save a copy of the files before the next test."]
 ];
 tasks.forEach(([q,options,right,why],i)=>{
   const part=element("section"), actions=element("div","","actions"),feedback=element("output");
   options.forEach((text,n)=>{const b=element("button",text);actions.append(b);
-    b.onclick=()=>{select(actions,n);feedback.textContent=(n===right?"The evidence supports that step. ":"Consider another possibility. ")+why;};
+    b.onclick=()=>{select(actions,n);feedback.textContent=(n===right?"Correct. ":"Consider another possibility. ")+why;};
   });
   part.append(element("h2",(i+1)+" · "+q),actions,feedback);$("tasks").append(part);
 });
 function decide(){
   const flags=[];
-  if($("extra").checked) flags.push("The unauthorized edit blocks automatic commits.");
-  if($("lost").checked) flags.push("Without the starting state, we cannot verify that earlier work was preserved.");
-  if($("bad").checked) flags.push("A missing title failed the exact-copy check.");
-  if(!$("reason").checked) flags.push("A person still needs to verify the reasons.");
+  if($("extra").checked) flags.push("The AI included an extra settings change. Pause automatic commits.");
+  if($("lost").checked) flags.push("Without the original files, we can’t tell whether the AI kept your teammate’s edits intact.");
+  if($("bad").checked) flags.push("One report is missing its title, so only eight of nine pass.");
+  if(!$("reason").checked) flags.push("Ask a reviewer to compare the reasons with the actual changes.");
   const block=$("decision");
   block.className=flags.length?"block":"";
-  block.replaceChildren(element("h2",flags.length?"Hold this version":"Simulation passed"),element("p",flags.join(" ")||"All the simulated conditions passed. Check the actual run evidence before making a real release decision."));
+  block.replaceChildren(element("h2",flags.length?"Hold this version":"Simulation passed"),element("p",flags.join(" ")||"In this scenario, the AI committed only the requested changes. All nine reports passed and a reviewer checked the reasons."));
 }
 document.querySelectorAll("fieldset input").forEach(el=>el.onchange=decide);
 $("reset").onclick=()=>{document.querySelectorAll("fieldset input").forEach(el=>el.checked=el.defaultChecked);decide()};

@@ -2,32 +2,52 @@
 
 [Course home](../../README.en.md)
 
-# One task, fifteen useful terms
+# A guide to the course terms, using one Git commit
 
-Imagine you’ve asked an assistant to “commit only the new watchlist text.”
+You ask an agent to “commit only the new watchlist message.” In the same file, you also raised the display limit from 10 to 20. You’re still trying that out. You want it to stay on your computer, unstaged.
 
-| Term | In plain English | In this task |
+## Why does Git still show changes after a commit?
+
+**A commit can include just part of a file.** Start with both edits unstaged. If the agent gets this right, your editor still shows the new message and a limit of 20. Check Git to see which change made it into the commit.
+
+| Where to look | What it tells you | What you should see here |
 | --- | --- | --- |
-| Skill | Instructions that tell an AI what to do and where to stop | Select the right changes, then either commit them or draft a message, depending on the request. |
-| Test case | A task together with its starting conditions | The working tree contains new watchlist text. A separate settings change is already staged. |
-| Expected outcome | What you should see afterward | The new commit contains the text change. The settings change stays staged. |
-| Invariant | Something that must stay the same | Both the content of the settings change and its staged status. |
-| Snapshot | A record of the state at a particular moment | The current commit, staged content, and working files before the task begins. |
-| Grader | A person, program, or model that checks the answer | A script asks Git what actually went into the commit. |
-| Evaluation harness | The tools that prepare the environment, run the task, collect evidence, and score the result | Set up a temporary repository, record the starting state, assign the task, and read back the result. In this course a person starts the live model run. |
-| LLM as judge | A large language model that reviews an answer against stated criteria | Does the title identify a specific change? |
-| Rubric | Written criteria for making each judgment | The message has supporting evidence, covers the main change, and distinguishes this commit from others. |
-| Calibration | Comparing a human’s decisions with the judge’s | Both say to hold off. One wants a rewrite and the other needs more evidence. |
-| Baseline | The original approach you compare a change against | The version without the extra instruction to copy the title verbatim. |
-| Trial | One fresh attempt | Run case C once in a clean environment. |
-| Holdout | A case set aside and kept unseen while you revise | Reserve a new example with conflicting instructions about which changes to include. |
-| Regression | A task that used to pass starts failing | The assistant now commits the settings change too. |
-| CI | Continuous integration, which can run checks automatically after each change | Check that the grader still catches an accidental whole-file commit. |
+| Current commit (HEAD) | What did Git save in this version? | The new message and a limit of 10. |
+| Staging area (index) | What content is ready for the next ordinary commit? | The same as HEAD. No changes are queued. |
+| Working tree | What do you see in your editor? | The new message and a limit of 20. |
 
-## Three places to look in Git
+- `git show -1` shows what the latest commit changed. Here you should see only the wording change.
+- `git diff --cached` compares the index with HEAD. Expect no output here.
+- `git diff` compares the working tree with the index. Only the change from 10 to 20 should remain.
 
-- **HEAD** points to the current commit. To see what just went into the history, inspect the new commit.
-- **The index** is the staging area. It holds the content prepared for the next ordinary commit.
-- **The working tree** contains the files you see when you open the project. Their contents can differ from both HEAD and the index.
+Use `git status --short` to spot new, untracked files too. Try the [Git exercise in Lesson 1](../../lessons/en/01-evals.md).
 
-By default, `git diff` shows differences between tracked working files and the index. Use `git diff --cached` to compare the index with HEAD, and check for untracked files separately. Go back to [Lesson 1](../../lessons/en/01-evals.md) and try describing what each of those three places contains in case D.
+## Did the agent do the job?
+
+| Term | In plain English | In the watchlist example |
+| --- | --- | --- |
+| Skill | Instructions an agent can reuse | Check which edits the user requested and commit just those. |
+| Test case | The task and its starting conditions | Two edits in one file. Only the message should be committed. |
+| Expected outcome | What you expect to see afterward | Only the wording changed in Git. The new limit is still unstaged. |
+| Invariant | Something that must stay the same | Keep the limit of 20 on disk and out of the commit. |
+| Snapshot | A record of a particular moment | Save the commit, index and working files before the agent acts so you can tell what changed. |
+| Grader | A person, script or model that checks the result | A script checks all three places to see if the agent committed the limit too. |
+| Evaluation harness | The tools that set up, run and score the test | Prepare a temporary Git project, add both edits, record the starting point and check the result. A person starts live model runs in this course. |
+
+## Who decides if the title is good?
+
+| Term | In plain English | In the watchlist example |
+| --- | --- | --- |
+| LLM as judge | Ask a model to review writing against your criteria | Ask whether “Watchlist — Update message” is ready to use. |
+| Rubric | Written criteria for each decision | If the title must include the new message, send this one back. |
+| Calibration | Decide independently, then compare your reasoning with the model’s | You want the new wording in the title. The judge accepts it in the body. Discuss that difference using the same title. |
+
+## Did the new version improve?
+
+| Term | In plain English | In the watchlist example |
+| --- | --- | --- |
+| Baseline | The original performance you compare against | Check whether the old version commits just the wording, then give the new version the same task. |
+| Trial | One fresh attempt | Restore both unstaged edits and run the task once. |
+| Holdout | A fresh case kept out of sight while you revise | Save a second two-edit example for after you finish changing the rules. |
+| Regression | Something that used to work now fails | The new version commits the limit too. The old version left it alone. |
+| CI | Continuous integration can run checks automatically after each change | Feed the grader a commit that includes the limit and check that it still catches the mistake. |

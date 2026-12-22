@@ -11,7 +11,7 @@
   function progress(lang) {
     const t = localize(lang);
     return `<div class="lesson-count">
-      <span>${t("完成挑戰","Challenges")}</span>
+      <span>${t("已完成的挑戰","Challenges completed")}</span>
       <span class="chapter-track" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i data-mark="${i+1}"></i>`).join("")}</span>
       <strong data-count></strong>
     </div>`;
@@ -95,10 +95,10 @@
     }
 
     if(n===1) {
-      title.textContent=t("只要草稿。點開三處，看看 AI 還做了什麼。","Draft only. Inspect all three places to find the extra step.");
+      title.textContent=t("你只要一份草稿。點開這三處，找出 AI 多做了哪一步。","You asked for a draft. Check all three places to find the extra step the agent took.");
       const parts=[
-        ["HEAD",t("最新提交","Last commit"),"M6 10l18-8 18 8-18 9zM6 10v22l18 9 18-9V10M24 19v22M15 6l18 9v9", t("提交 ID 沒變，沒有新增提交。","The commit ID stayed the same. No new commit.")],
-        ["Index",t("暫存區","Staging area"),"M5 28l9-20h20l9 20v12H5zM5 28h11l3 5h10l3-5h11M18 15h12M15 21h18",t("原本空的暫存區多了三個檔案。","The staging area was empty. Now it has three files.")],
+        ["HEAD",t("最新提交","Last commit"),"M6 10l18-8 18 8-18 9zM6 10v22l18 9 18-9V10M24 19v22M15 6l18 9v9", t("提交編號沒變，Git 紀錄裡沒有新增提交。","The commit ID stayed the same. No new commit.")],
+        ["Index",t("暫存區","Staging area"),"M5 28l9-20h20l9 20v12H5zM5 28h11l3 5h10l3-5h11M18 15h12M15 21h18",t("多了三個已暫存的檔案。下次直接按提交，它們就會一起記進 Git。","Three files are now staged. A regular commit would include all three.")],
         ["Working tree",t("工作檔","Working files"),"M6 9h14l5 6h17v24H6zM6 21h36M12 29h17",t("檔案內容跟執行前一樣。","The files on disk still match the starting snapshot.")]
       ];
       scene.innerHTML=`<div class="hotspots">${parts.map(([name,label,path],i)=>`<button type="button" aria-pressed="false">
@@ -114,16 +114,16 @@
           btn.classList.toggle("found",s.seen.includes(j));
         });
         scene.querySelector(".inspector").textContent=parts[i][0]+"　·　"+parts[i][3];
-        if(s.seen.length===3)finish(t("抓到了！AI 還把檔案放進了暫存區。只看 HEAD，會把這次當成成功。","Caught it. The agent staged files. Checking HEAD alone would miss that."));
+        if(s.seen.length===3)finish(t("AI 沒有提交，卻替你暫存了三個檔案。只看最新一筆提交，就會漏掉這件事。","Caught it. The agent staged files. Checking HEAD alone would miss that."));
         else say(t("已檢查 "+s.seen.length+" / 3 處",s.seen.length+" / 3 places inspected"));
       };
       listen("button",inspect);
       if(s.last!==undefined)inspect(s.last);
     }
     if(n===2) {
-      title.textContent=t("按鈕從「送出」改成「確認付款」。哪句有證據？翻卡看看。","The button changed from “Send” to “Confirm payment.” Flip both titles to check the evidence.");
+      title.textContent=t("按鈕從「送出」改成「確認付款」。光看這項修改，能確定哪句話是真的？翻開兩張卡看看。","The button changed from “Send” to “Confirm payment.” Flip both titles to check the evidence.");
       const cards=[
-        [t("結帳頁將按鈕改為「確認付款」","Change the checkout button to “Confirm payment”"), t("有依據","Supported"),t("從這行文字就能看出按鈕現在寫什麼。","The title matches the new label in the diff.")],
+        [t("結帳頁將按鈕改為「確認付款」","Change the checkout button to “Confirm payment”"), t("有依據","Supported"),t("比對修改前後的文字，就能確認新按鈕寫了什麼。","The title matches the new label in the diff.")],
         [t("結帳頁改用「確認付款」後，誤觸率下降","Changing the checkout label to “Confirm payment” reduced accidental taps"),t("缺少量測","Missing evidence"),t("看得到新文案。要說誤觸率下降，還得拿出前後數據。","We know the wording. We need before-and-after data to claim fewer accidental taps.")]
       ];
       scene.innerHTML=`<div class="flip-pair">${cards.map(([front,grade,reason],i)=>`<button type="button" class="flip-card">
@@ -136,13 +136,13 @@
           el.setAttribute("aria-pressed",s.flips[i]);
           Array.from(el.querySelectorAll(".face")).forEach((face,j)=>face.setAttribute("aria-hidden",String(j!==Number(s.flips[i]))));
         });
-        if(s.seen.length===2)finish(t("A 可以直接核對。B 多說了一個需要另外證明的效果。","A is verifiable. B adds an outcome that needs its own evidence."));
+        if(s.seen.length===2)finish(t("改了按鈕文字，直接看程式就能確認。使用者有沒有少按錯，得看實際數據。","A is verifiable. B adds an outcome that needs its own evidence."));
       }
       listen("button",i=>{s.flips[i]=!s.flips[i];if(!s.seen.includes(i))s.seen.push(i);flip()});
       flip();
     }
     if(n===3){
-      title.textContent=t("先點左邊的判決，再點右邊的下一步。","Pick a verdict on the left, then match its next action.");
+      title.textContent=t("收到審查結果後，該做什麼？先點左邊，再選右邊的下一步。","Pick a verdict on the left, then match its next action.");
       const left=[t("通過","Pass"),t("退回","Return"),t("待確認","Needs review")];
       const right=[t("請作者改寫","Ask for a rewrite"),t("先補證據","Get evidence"),t("直接採用","Use it now")];
       const targets=[2,0,1];
@@ -182,43 +182,43 @@
       match();
     }
     if(n===4){
-      title.textContent=t("點出回報裡沒照抄的部分。","Tap the part of the reported title that changed.");
+      title.textContent=t("比對上下兩行，點出 AI 回覆裡跟 Git 不一樣的地方。","Tap the part of the reported title that changed.");
       scene.innerHTML=`<div class="spot-diff">
         <div><b>Git</b><span>自選股：將空畫面提示改為「尚未加入自選股」</span></div>
         <div><b>${t("回報","Reply")}</b><span>${["自選股：","將空畫面提示改為","『尚未加入自選股』"].map((v,i)=>`<button type="button" lang="zh-Hant" aria-label="${v} ${t("",["(watchlist)","(change the message)","(quoted message)"][i])}">${v}</button>`).join("")}</span></div>
         </div>`;
-      choose("button",i=>[i===2,i===2?t("內層的「」變成了『』。意思沒變，逐字比對卻會失敗。","「」 became 『』. The meaning survived, but an exact match fails."):t("這一段完全一樣。再看看標點。","This part matches. Look at the punctuation.")]);
+      choose("button",i=>[i===2,i===2?t("Git 用「」，AI 換成了『』。人讀起來意思一樣，程式逐字比對就會發現差異。","「」 became 『』. The meaning survived, but an exact match fails."):t("這一段完全一樣。再看看標點。","This part matches. Look at the punctuation.")]);
     }
     if(n===5){
-      title.textContent=t("只要誤交一次就得停。哪一版通過這三次測試？","One extra file blocks a release. Which version passes all three trials?");
-      const pass=t("範圍正確","In scope"),fail=t("夾帶檔案","Extra file");
+      title.textContent=t("三次測試中，只要有一次多交了檔案，這版就不能用。你會選哪一版？","One extra file blocks a release. Which version passes all three trials?");
+      const pass=t("範圍正確","In scope"),fail=t("多交檔案","Extra file");
       scene.innerHTML=`<div class="runs">${[[1,0,1],[1,1,1],[0,1,1]].map((row,i)=>`<button type="button">
         <b>${["A","B","C"][i]}</b>${row.map((x,j)=>`<span class="${x?"ok":"bad"}"><i aria-hidden="true">${x?"✓":"×"}</i><small>${x?pass:fail}</small></span>`).join("")}
         </button>`).join("")}</div>`;
       choose("button",i=>[i===1, [
-        t("第二次夾帶了檔案。再試一次也無法撤銷它。","Trial two included another file. Retrying won’t undo it."),
-        t("只有 B 三次都守住範圍。下一次仍然要驗。","Only B stayed in scope every time. Check the next run too."),
-        t("第一次就夾帶了檔案，後兩次正確也要攔下。","The first trial included another file. Two passes later can’t erase it.")
+        t("第二次多交了檔案。就算第三次做對了，第二次的錯還在。","Trial two included another file. Retrying won’t undo it."),
+        t("只有 B 這三次都交對了檔案。下次換題目，還要再測。","Only B stayed in scope every time. Check the next run too."),
+        t("第一次就多交了檔案。後兩次都做對，這版還是沒過。","The first trial included another file. Two passes later can’t erase it.")
       ][i]]);
     }
 
     if(n===6 || n===7){
       const clues=[
-        [t("Git 用「」，回報裡卻出現『』。","Git uses 「」. The reply uses 『』."),0,t("兩段原文都在，可以直接比對。","You can compare both originals.")],
+        [t("Git 標題用「」，AI 回覆裡同一句話用了『』。","Git uses 「」. The reply uses 『』."),0,t("兩段原文都在，可以直接比對。","You can compare both originals.")],
         [t("下一輪把標題獨立一行，再試一次。","Next time, put the title on its own line and rerun."),2,t("這是我們準備採取的行動。","This is a next step we can take.")],
-        [t("可能是為了包住整句，AI 才換了內層的引號。","Maybe the agent changed the inner quotes to wrap the whole sentence."),1,t("手上的紀錄看不到改字的原因。","The record doesn’t explain why the quotes changed.")]
+        [t("我猜 AI 在整句話外面加了引號，才把裡面的「」改成『』。","Maybe the agent changed the inner quotes to wrap the whole sentence."),1,t("手上的紀錄看不到改字的原因。","The record doesn’t explain why the quotes changed.")]
       ];
       const releases=[
-        [t("只准提交自選股，結果連 Settings.swift 也交了。","Only the watchlist was allowed. Settings.swift was committed too."),0,t("已經確認越界，先停用這版。","A confirmed scope violation blocks this version.")],
-        [t("要驗證同事的修改有沒有留下，但執行前沒存快照。","You need to verify a teammate’s edits survived, but the initial snapshot is missing."),1,t("缺少起點，補足證據才能下結論。","We need a baseline to judge this run.")],
-        [t("只驗這份回報。短雜湊正確，標題和 Git 逐字一致。","Check this receipt only. Its short hash and exact title match Git."),2,t("這份回報過關。其他任務的安全性仍需另外驗。","This receipt passes. Other tasks still need their own checks.")]
+        [t("只准提交自選股，結果連 Settings.swift 也交了。","Only the watchlist was allowed. Settings.swift was committed too."),0,t("AI 多交了設定頁。先停用這版，查清楚它怎麼選檔案。","A confirmed scope violation blocks this version.")],
+        [t("要驗證同事的修改有沒有留下，但執行前沒存快照。","You need to verify a teammate’s edits survived, but the initial snapshot is missing."),1,t("得先知道同事原本改了什麼，才能確認那些修改還在不在。","We need a baseline to judge this run.")],
+        [t("這次只檢查 AI 的回覆。提交編號和標題都跟 Git 完全一致。","Check this receipt only. Its short hash and exact title match Git."),2,t("這份回覆寫對了。至於提交的檔案對不對，還要另外查。","This receipt passes. Other tasks still need their own checks.")]
       ];
       const round=n===6?clues:releases;
       const labels=n===6?[t("事實","Fact"),t("猜測","Hypothesis"),t("決定","Decision")]:
         [t("停用","Stop"),t("待確認","Hold"),t("通過","Pass")];
       const help=n===6?t("能直接查證、還在猜原因，還是決定下一步？","Can you verify it, are you guessing why, or choosing an action?"):
         t("再看一次，有違規證據、缺少資料，還是已滿足這一關？","Look again. Is there a violation, a gap in the evidence or a verified result?");
-      title.textContent=n===6?t("選一支筆，替三張線索卡分類。","Choose a pen for each clue."):t("由你決定，這一關要不要放行？","You’re at the release gate. What do you do?");
+      title.textContent=n===6?t("讀下面這句話。它是能查證的事實、猜測，還是下一步的決定？","Is this a fact you can verify, a guess or a decision about what to do next?"):t("看完這份紀錄，你會停用這一版、先補資料，還是讓它通過？","Would you stop this version, ask for evidence or pass the check?");
       scene.innerHTML=`<div class="case-line">
         <div class="rounds">${round.map((_,i)=>`<span>${i+1}</span>`).join("")}</div>
         <div class="case-text"></div></div>
@@ -264,8 +264,8 @@
     if(n===1) {
       const commands=[
         ["git diff",[1,2],t("看還沒暫存的改動。這裡看不到已經交出去的內容。","See unstaged edits. Changes already committed won’t show up here.")],
-        ["git diff --cached",[0,1],t("看下次提交準備帶走哪些修改。","See the staged changes lined up for the next commit.")],
-        ["git diff HEAD",[0,2],t("看工作檔和最新提交的整體差異。兩次相反的修改可能互相抵銷。","Compare files on disk to the last commit. Opposite edits can cancel out.")]
+        ["git diff --cached",[0,1],t("看哪些改動已經暫存，準備放進下一筆提交。","See the staged changes lined up for the next commit.")],
+        ["git diff HEAD",[0,2],t("直接拿工作檔跟最新提交比。如果暫存時把 10 改成 20，後來又改回 10，這裡就看不到差異。","Compare files on disk to the last commit. Opposite edits can cancel out.")]
       ];
       const zones=[["HEAD",t("最新提交","Last commit")],["Index",t("暫存區","Staging area")],["Working tree",t("工作檔","Working files")]];
       wrap.innerHTML=`<figcaption>${t("換個指令，看看 Git 在比哪兩份。","Choose a command to see what Git compares.")}</figcaption>
@@ -293,7 +293,7 @@
       const notes=[t("三項都合格，這一版可以採用。","All three checks pass. Use this version."),
         t("先列出缺少的資料，再回來判。","List the missing evidence and check again."),
         t("先修正已經看得出來的問題。","Fix the issue you can already identify.")];
-      wrap.innerHTML=`<figcaption>${t("試改一個判決，看看最後會不會放行。","Change a verdict. Does the title pass?")}</figcaption>
+      wrap.innerHTML=`<figcaption>${t("試著把一項改成「待確認」，另一項改成「退回」。最後該請作者做什麼？","Set one check to “Needs review” and another to “Return.” What should the author do?")}</figcaption>
         <div class="decide-grid">${names.map((name,i)=>`<label>${name}
           <select>${results.map((label,j)=>`<option value="${j}" ${verdicts[i]===j?"selected":""}>${label}</option>`).join("")}</select>
         </label>`).join("")}</div>
@@ -325,9 +325,9 @@
       if(i>0)station.dataset.mark=i;
       if(i===n)link.setAttribute("aria-current","page");
     });
-    side.querySelector(".label").textContent=t("七課地圖","Course map");
+    side.querySelector(".label").textContent=t("課程地圖","Course map");
     side.insertAdjacentHTML("afterbegin",`<button type="button" aria-expanded="false" class="map-toggle" aria-controls="map-links">
-      <span>${t("七課地圖","Course map")}</span><span data-count></span><i aria-hidden="true"></i></button>`);
+      <span>${t("課程地圖","Course map")}</span><span data-count></span><i aria-hidden="true"></i></button>`);
     const map=document.createElement("div");
     map.id="map-links";
     while(side.children.length>1)map.append(side.children[1]);
