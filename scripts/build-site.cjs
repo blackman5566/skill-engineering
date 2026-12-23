@@ -16,7 +16,7 @@ for (const lang of ["zh","en"]) {
   const dir = lang==="zh"?"":"en/";
   const ext = lang==="zh"?".md":".en.md";
   for (const name of lessons) routes["lessons/"+dir+name]=lang+"/"+name.slice(0,2);
-  for (const name of ["lightweight","engineering","high-risk","coach","glossary","sources"]) routes["docs/"+dir+name+ ".md"]=lang+"/"+name;
+  for (const name of ["lightweight","engineering","high-risk","coach","review","glossary","sources"]) routes["docs/"+dir+name+ ".md"]=lang+"/"+name;
   routes["examples/allen-git-commit-message/README"+ext]=lang+"/redesign";
   routes["evals/receipt/README"+ext]=lang+"/experiment";
   routes["evals/skill-coach/field-notes"+ext]=lang+"/field";

@@ -57,7 +57,7 @@ class CourseTests(unittest.TestCase):
                     self.assertIn(ROOT, target.parents)
                     self.assertTrue(target.exists(), target)
                     if parsed.fragment and target == ROOT / "index.html":
-                        self.assertRegex(parsed.fragment, r"^(?:zh|en)/(?:home|lessons|practice|lightweight|engineering|high-risk|0[0-9]|coach|glossary|sources|field|scripts|experiment|redesign)$")
+                        self.assertRegex(parsed.fragment, r"^(?:zh|en)/(?:home|lessons|practice|lightweight|engineering|high-risk|0[0-9]|coach|review|glossary|sources|field|scripts|experiment|redesign)$")
                     elif parsed.fragment and target.suffix == ".html":
                         self.assertIn(parsed.fragment, Page(target).ids)
 

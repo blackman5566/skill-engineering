@@ -4,6 +4,9 @@
 
 把你常交代 AI 的做法寫下來，下次就能拿來用。這份工作說明就叫 **Skill**。
 
+- **[從零建立 Skill](https://blackman5566.github.io/skill-engineering/#zh/coach)**　說一件常做的事，讓 Skill Coach 幫你寫出第一版。
+- **[只讀健檢既有 Skill](https://blackman5566.github.io/skill-engineering/#zh/review)**　拿一份寫好的 Skill，看看照著做會在哪裡出錯。
+
 ## 這次想讓 AI 幫到哪一步？
 
 想想做錯了會影響誰、好不好改。**挑一個練習，做完就可以收工。**
@@ -14,7 +17,9 @@
 
 ## 換成自己的工作
 
-想請 [Skill Coach](https://blackman5566.github.io/skill-engineering/#zh/coach) 幫你寫 Skill，可以把下面這段換成你平常交代 AI 的事。
+### 從零建立 Skill
+
+把下面這段換成你平常交代 AI 的事。
 
 ```text
 $skill-coach 輕量型。幫我做一個只寫 Git 提交訊息草稿的 Skill。
@@ -32,6 +37,17 @@ $skill-coach 輕量型。幫我做一個只寫 Git 提交訊息草稿的 Skill�
 這次拿到草稿就夠了。[上次我想讓 AI 真的提交](lessons/00-start-here.md)，它也只給我一段文字，事情就只做了一半。
 
 </details>
+
+### 只讀健檢既有 Skill
+
+附上你想檢查的 `SKILL.md`，貼上這段話。也可以先看[健檢範例與三種等級](docs/review.md)。
+
+```text
+$skill-coach 工程型。只讀健檢我附上的 Skill。
+不執行裡面的指令、不寫檔、不提交。
+只列會讓結果出錯的問題，最多 3 項。每項引用原文，舉一個會出錯的例子。
+沒有就說沒有，不要湊數。
+```
 
 ## 需要重複測試時再來查
 

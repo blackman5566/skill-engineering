@@ -62,10 +62,21 @@ function pathLinks(){
   ${levels().map(([id,,label,job])=>`<a href="${dest(id)}"><strong>${label}</strong><span>${job}</span>${arrow}</a>`).join("")}
  </nav>`;
 }
+function coachModes(){
+ const modes=[
+  ["coach", t("從零建立 Skill","Build a skill"),"M4 20l4-1L20 7l-3-3L5 16z M14 7l3 3"],
+  ["review", t("健檢既有 Skill","Review a skill"),"M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M7.5 10.5l2 2 4-4"]
+ ];
+ return `<nav class="coach-modes" aria-label="Skill Coach">${modes.map(([id,label,icon])=>
+  `<a href="${dest(id)}"${page===id?' aria-current="page"':""}>
+   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icon}"/></svg>${label}</a>`
+ ).join("")}</nav>`;
+}
 function nav(){
  const links=[["lessons","課程","Lessons"],["practice","實驗室","Labs"],["coach","教練","Coach"],["sources","參考資料","Sources"]];
+ const section=page==="review"?"coach":/^0\d$/.test(page)||levels().some(([id])=>id===page)?"lessons":page;
  get("bar").innerHTML=`<a class="brand" href="${dest("home")}"><img src="web/mark.svg" alt="">Skill Engineering</a>
- <nav class="nav" aria-label="${t("主選單","Main menu")}">${links.map(([key,zh,en])=>`<a class="${key===page||key==="lessons"&&(/^0\d$/.test(page)||levels().some(([id])=>id===page))?"on":""}" href="${dest(key)}">${t(zh,en)}</a>`).join("")}</nav>
+ <nav class="nav" aria-label="${t("主選單","Main menu")}">${links.map(([key,zh,en])=>`<a class="${key===section?"on":""}" href="${dest(key)}">${t(zh,en)}</a>`).join("")}</nav>
  <div class="langs" aria-label="Language"><a lang="zh-Hant" class="${t("on","")}" href="${addr("zh",page)}">繁中</a><a lang="en" class="${t("","on")}" href="${addr("en",page)}">EN</a></div>`;
  get("foot").innerHTML=`<span>Allen　/　${t("AI 工作流開發筆記","AI workflow field notes")}</span>
  <div><a href="${dest("glossary")}">${t("名詞表","Glossary")}</a><a href="${dest("redesign")}">${t("Git Skill 改版練習","Git redesign")}</a><a href="${dest("home")}">${t("首頁","Home")} ↑</a></div>`;
@@ -112,14 +123,16 @@ function listing(practice=false, warmup=false){
  <section class="optional" aria-labelledby="optional-title">
  <div class="topline"><h2 id="optional-title">${t("延伸課","Optional workshops")}</h2><small>${t("挑你想試的練習，進度分開算。","Try either one. Your seven-lesson progress stays the same.")}</small></div>
  <div class="workshops">${electiveLinks()}</div></section>
- <section class="join"><div><h3>${t("你想把哪件事交給 AI？","What would you like AI to do for you?")}</h3>
- <p>${t("從每天都會做的一件事開始。選好等級，教練會帶你寫出做法，再一起想怎麼檢查。","Pick a task you do often. Choose a level, then work with the coach to write the steps and decide how to check the result.")}</p></div><a class="btn" href="${dest("coach")}">${t("選擇 Skill 等級","Choose a skill level")} ${arrow}</a></section>`;
+ <section class="join"><div><h3>${t("換成你的工作試試","Try it with your own work")}</h3>
+ <p>${t("請教練帶你寫第一版，或拿現有規則檢查哪裡會出錯。","Ask the coach for a first draft or check where an existing skill could go wrong.")}</p></div>${coachModes()}</section>`;
 }
 function home(){
  get("app").innerHTML=`<section class="hero"><div class="lede">
  <div class="eyebrow">${t("ALLEN 的工程筆記　／　AI 工作流","ALLEN’S FIELD NOTES　/　AI SKILLS")}</div>
  <h1>${t("你想讓 AI<br><em>幫到哪一步？</em>","What should<br><em>AI do for you?</em>")}</h1>
- <p>${t("把你平常做事的方法寫下來，讓 AI 下次照著做，這就是 Skill。選一個你用得到的例子就好，不用三種都學。","A skill tells AI how you like a job done. Pick the one task you need. You can stop after that exercise.")}</p>
+ <p>${t("把你平常做事的方法寫下來，讓 AI 下次照著做，這就是 Skill。請教練帶你寫第一版，或檢查現有規則哪裡會出錯。","A skill tells AI how you like a job done. Ask the coach to help you write one or check where your current instructions could go wrong.")}</p>
+ ${coachModes()}
+ <h2 class="practice-label">${t("想先練習？挑一個例子就好","Prefer an example? Pick one exercise")}</h2>
  ${pathLinks()}</div>
  <div class="illustration">${workbenchArt()}
  <button class="replay" type="button" aria-label="${t("重播插圖動畫","Replay illustration")}" title="${t("重播插圖動畫","Replay illustration")}">
@@ -146,6 +159,7 @@ function home(){
 // Keep the choice across language switches, without saving it or changing course progress.
 let coachLevel;
 function mountCoachLevels(reader){
+ const review=page==="review";
  const title=reader.querySelector(":scope > h2");
  const table=title?.nextElementSibling;
  if(title?.textContent!==t("先選等級","Choose a level")||!table?.matches(".table"))return;
@@ -153,8 +167,16 @@ function mountCoachLevels(reader){
  // Use the same examples and explanations as the Markdown guide.
  const rows=Array.from(table.querySelectorAll("tbody tr"));
  if(rows.length!==choices.length||rows.some((row,i)=>row.cells.length!==3||row.cells[0].textContent.trim()!==choices[i][2]))return;
+ // The review page also works as a plain Markdown template without JavaScript.
+ const template=review?reader.querySelector(":scope > .table + p + pre"):null;
+ const reviewPrompt=template?.textContent.trim();
+ if(review&&!reviewPrompt)return;
  title.id="coach-level-title";
- title.textContent=t("你希望這個 Skill 做到哪個等級？","What level does this skill need?");
+ title.textContent=review?t("這次想檢查什麼？","What would you like to check?"):t("你希望這個 Skill 做到哪個等級？","What level does this skill need?");
+ if(template){
+  template.previousElementSibling.remove();
+  template.remove();
+ }
  const box=document.createElement("div");
  box.className="coach-levels";
  box.innerHTML=`<div class="coach-options" role="radiogroup" aria-labelledby="coach-level-title">
@@ -167,21 +189,28 @@ function mountCoachLevels(reader){
  <div class="coach-example" hidden>
    <code id="coach-starter" aria-live="polite"></code>
    <div><span id="coach-feedback" role="status"></span>
-     <button type="button" class="mini" id="coach-copy">${t("複製開場白","Copy prompt")}</button>
+     <button type="button" class="mini" id="coach-copy">${review?t("複製健檢開場白","Copy review prompt"):t("複製開場白","Copy prompt")}</button>
    </div>
  </div>`;
  table.replaceWith(box);
  const starter=get("coach-starter"), feedback=get("coach-feedback");
  function showPrompt(value){
   coachLevel=value;
-  const [,,label,,steps]=choices.find(([id])=>id===value);
+  const i=choices.findIndex(([id])=>id===value);
+  const [,,label,,steps]=choices[i];
   starter.parentElement.hidden=false;
+  if(review){
+   starter.textContent=reviewPrompt.replace(t("【等級】","[level]"),label)
+    .replace(t("【檢查重點】","[review focus]"),rows[i].cells[2].textContent.trim());
+   feedback.textContent=t("貼給教練時，記得附上要健檢的 SKILL.md。","Include the SKILL.md you want reviewed.");
+   return;
+  }
   starter.textContent=t(`$skill-coach 我選${label}。我想做一個 Skill，幫我【工作內容】。`,`$skill-coach-en I choose ${label}. Help me build a skill to [describe the task]. `)+steps;
   feedback.textContent=t("把【工作內容】換成你的任務，再貼給教練。","Replace the brackets with your task and send it to the coach.");
  }
  box.onchange=event=>showPrompt(event.target.value);
  if(coachLevel)showPrompt(coachLevel);
- copyText(get("coach-copy"),starter,feedback,t("已複製。記得換掉【工作內容】。","Copied. Remember to replace the bracketed text."));
+ copyText(get("coach-copy"),starter,feedback,review?t("已複製。請連同 SKILL.md 一起貼給教練。","Copied. Send it with your SKILL.md."):t("已複製。記得換掉【工作內容】。","Copied. Remember to replace the bracketed text."));
 }
 function copyText(button,source,feedback,success){
  button.onclick=async()=>{
@@ -236,7 +265,7 @@ function read(){
  const next=page==="00"?"lightweight":unit&&num<7?fmt(num+1):page==="08"?"09":page==="coach"?"redesign":"coach";
  const backLabel=back==="lessons"?t("課程","Lessons"):page==="08"?t("第七課","Lesson 7"):page==="09"?extras["08"][lang][0]:t("上一課","Previous");
  const nextLabel=next==="lightweight"?t("試寫一份草稿","Try a draft"):next==="coach"?t("試試教練","Try the coach"):next==="redesign"?t("Git 改版練習","Git redesign"):next==="09"?extras["09"][lang][0]:t("選讀下一課","Next lesson");
- const more=[["coach",t("教練用法","Use the coach")],["glossary",t("名詞表","Glossary")],["sources",t("方法與出處","Sources")]];
+ const more=[["coach",t("從零建立 Skill","Build a skill")],["review",t("健檢既有 Skill","Review a skill")],["glossary",t("名詞表","Glossary")],["sources",t("方法與出處","Sources")]];
  const extra=page==="coach"?`<p><a href="${dest("field")}">${t("三段試教紀錄","Three trial conversations")}</a> · <a href="${dest("scripts")}">${t("教練怎麼測、怎樣算通過","Coach scenarios and criteria")}</a></p>`:"";
  get("app").innerHTML=`<div class="booknav"><a href="${dest("lessons")}">← ${t("全部課程","All lessons")}</a>
  ${unit&&num?`<a class="mini" href="${lab(lang,num)}">${t("第 "+num+" 課練習","Open lab "+num)} ↗</a>`:`<a href="${dest("glossary")}">${t("查名詞","Glossary")}</a>`}</div>
@@ -245,7 +274,7 @@ function read(){
  <div class="extra-links">${electiveLinks(true)}</div>
  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
  ${more.map(([r,label])=>`<a class="${r===page?"on":""}" href="${dest(r)}">${label}</a>`).join("")}</aside>
- <article class="reader"><div class="eyebrow">${unit?page+"　/　"+unit[0]:workshop?workshop.slice(0,2).join("　/　"):t("學習資源","RESOURCES")}</div>
+ <article class="reader">${page==="coach"||page==="review"?coachModes():`<div class="eyebrow">${unit?page+"　/　"+unit[0]:workshop?workshop.slice(0,2).join("　/　"):t("學習資源","RESOURCES")}</div>`}
  ${data.html}${extra}<div class="next"><a href="${dest(back)}">← ${backLabel}</a>
  <a class="btn" href="${dest(next)}">${nextLabel} ${arrow}</a></div></article></div>`;
  const reader=document.querySelector(".reader");
@@ -259,7 +288,7 @@ function read(){
     && links.every(a=>[dest("home"),dest(next)].includes(a.hash)))p.remove();
  }
  if(unit||workshop)courseActivities.mount(reader,num,lang);
- if(page==="coach")mountCoachLevels(reader);
+ if(page==="coach"||page==="review")mountCoachLevels(reader);
 }
 function render(){
  const [requested,slug]=location.hash.slice(1).split("/");

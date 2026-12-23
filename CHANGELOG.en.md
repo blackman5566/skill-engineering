@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- [Build a skill](docs/en/coach.md) or [review an existing skill](docs/en/review.md) from the home or coach page. Copy a read-only prompt for each level and check a sample finding against two edits in one file.
+
 - Start with [a draft](docs/en/lightweight.md), [a commit check](docs/en/engineering.md) or [a simulated release](docs/en/high-risk.md). Each of the nine lessons opens with a single idea and an optional walkthrough.
 
 - [Skill Coach](docs/en/coach.md) explains Lightweight, Engineering and High-risk before the interview and skips the question when a level is known. Pick a level and copy a starter on either language site.

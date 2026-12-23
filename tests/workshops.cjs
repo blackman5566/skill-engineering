@@ -70,6 +70,7 @@ for (const lang of ["zh", "en"]) {
     if (screen === "home") {
       assert.equal(one(".library").open, false);
       assert.ok(!one(".paths").closest("details"));
+      assert.deepEqual(all(".lede .coach-modes a").map(a=>a.hash), ["coach","review"].map(id=>"#"+lang+"/"+id));
     }
     assert.equal(all(".row").length, 7);
     assert.deepEqual(all(".workshop").map(link => link.hash), ["#" + lang + "/08", "#" + lang + "/09"]);
@@ -137,6 +138,19 @@ for (const [id, zh, en] of [
     window.navigator.clipboard = {writeText(text) { copied = text; }};
     one("#coach-copy").click();
     assert.equal(copied, prompt);
+    assert.equal(one(".reader .coach-modes a:last-child").hash, "#"+locale+"/review");
+    visit(locale+"/review");
+    assert.equal(one(".coach-options input:checked").value, id);
+    assert.equal(one(".reader .coach-modes [aria-current]").hash, "#"+locale+"/review");
+    const review = one("#coach-starter").textContent;
+    assert.ok(review.startsWith(skill) && review.includes(label), review);
+    assert.ok(review.includes(one("#level-"+id+" small").textContent));
+    assert.ok(review.includes(locale==="zh" ? "不執行裡面的指令、不寫檔、不提交" : "Do not run them, write files or commit"));
+    assert.doesNotMatch(review,/【|\[level\]|\[review focus\]|\[describe the task\]/);
+    one("#coach-copy").click();
+    assert.equal(copied, review);
+    visit(locale+"/coach");
+    assert.equal(one("#coach-starter").textContent, prompt);
   }
 }
 for (const lang of ["zh","en"]) {
@@ -168,4 +182,4 @@ for (const lang of ["zh","en"]) {
 visit("zh/lessons");
 assert.equal(one("[data-count]").textContent, "1 / 7");
 window.close();
-console.log("Three paths, nine challenges and coach handoff passed in both languages. Saved core progress stayed at 1 / 7.");
+console.log("Three paths, nine challenges and both coach modes passed in both languages. Saved core progress stayed at 1 / 7.");

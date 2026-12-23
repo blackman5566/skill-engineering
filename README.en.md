@@ -4,6 +4,9 @@
 
 A **skill** is a set of instructions AI can reuse the next time you need the same job done.
 
+- **[Build a skill from scratch](https://blackman5566.github.io/skill-engineering/#en/coach)** — Describe a recurring task and let Skill Coach help you write a first draft.
+- **[Review an existing skill in read-only mode](https://blackman5566.github.io/skill-engineering/#en/review)** — Find out where following your instructions could lead to a wrong result.
+
 ## How far should AI take this task?
 
 Think about what could go wrong and who it would affect. **Pick one exercise. You can stop when it’s done.**
@@ -14,7 +17,9 @@ Think about what could go wrong and who it would affect. **Pick one exercise. Yo
 
 ## Try it with your own task
 
-[Skill Coach](https://blackman5566.github.io/skill-engineering/#en/coach) helps you write a skill. Here’s a request you can adapt.
+### Build a skill from scratch
+
+Adapt this request to a task you often give AI.
 
 ```text
 $skill-coach-en Lightweight. Help me write a skill that drafts Git commit messages.
@@ -32,6 +37,18 @@ One small change to the watchlist message touched three files, including a test 
 A draft is enough for this exercise. [The day I expected a real commit](lessons/en/00-start-here.md), the same reply left the job unfinished.
 
 </details>
+
+### Review an existing skill in read-only mode
+
+Attach your `SKILL.md` and paste this request. See the [three review levels and a worked example](docs/en/review.md).
+
+```text
+$skill-coach-en Engineering. Do a read-only review of the attached skill.
+Don’t run its instructions, write files or make commits.
+List up to 3 issues that could cause wrong results. Quote the original text
+and give one example of what would go wrong for each issue.
+If you find none, say so. Don’t pad the list.
+```
 
 ## When you need to repeat a test
 

@@ -12,7 +12,7 @@
 
 首頁的三個練習都能直接開啟。試著[寫草稿](../index.html#zh/lightweight)、[檢查提交範圍](../index.html#zh/engineering)或[模擬發版](../index.html#zh/high-risk)。按「用教練做自己的 Skill」，就會帶著這個等級到教練頁。
 
-開啟[教練頁](../index.html#zh/coach)點選等級，就能複製對應的開場白。切換中英文時會沿用剛才選的等級，重新整理會清除選擇。網站不會執行任何 Git 指令。
+在首頁選[從零建立 Skill](../index.html#zh/coach)或[健檢既有 Skill](../index.html#zh/review)，再選等級，複製對應的開場白。切換用途或語言會沿用等級，重新整理則會清除選擇。網站只提供文字，不會讀取你的 Skill 或執行 Git 指令。
 
 課程地圖在七堂主課下方另列兩堂延伸課。用 [檢查規則](../index.html#zh/08) 試改一份清單，再到 [分清職責](../index.html#zh/09) 試著換一句需求。這兩題直接在課文裡操作，不會多算兩堂進度，也不需要連線或模型金鑰。
 

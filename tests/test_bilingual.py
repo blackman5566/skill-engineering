@@ -27,7 +27,7 @@ class Bilingual(unittest.TestCase):
         source = (ROOT/"web/pages.js").read_text(encoding="utf-8")
         pages = json.loads(source.split("=", 1)[1].strip().rstrip(";"))
         expected = {f"{lang}/{i:02}" for lang in ("zh", "en") for i in range(10)}
-        expected.update(f"{lang}/{level}" for lang in ("zh", "en") for level in ("lightweight", "engineering", "high-risk"))
+        expected.update(f"{lang}/{level}" for lang in ("zh", "en") for level in ("lightweight", "engineering", "high-risk", "coach", "review"))
         self.assertTrue(expected.issubset(pages))
         for route, data in pages.items():
             lang, chapter = route.split("/")

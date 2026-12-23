@@ -4,6 +4,8 @@
 
 ## 待發佈
 
+- 首頁和教練頁都能選擇[從零建立 Skill](docs/coach.md)或[只讀健檢既有 Skill](docs/review.md)。三種等級各有健檢開場白，也能用同檔兩處修改的例子檢查是否誤報。
+
 - 首頁可以直接選[寫草稿](docs/lightweight.md)、[檢查提交](docs/engineering.md)或[模擬發版](docs/high-risk.md)。原本九堂課都先講一個重點，想看完整步驟再展開。
 
 - [教練](docs/coach.md) 先說明輕量型、工程型和高風險型。已選過就不重問。中英文網頁能選等級、複製開場白。

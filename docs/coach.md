@@ -1,8 +1,8 @@
 **繁體中文**　·　[English](en/coach.md)
 
-[回首頁](../README.md)　／　[技能全文](../skills/skill-coach/SKILL.md)　／　[教練試教紀錄](../evals/skill-coach/field-notes.md)
+[回首頁](../README.md)　／　[只讀健檢既有 Skill](review.md)　／　[技能全文](../skills/skill-coach/SKILL.md)　／　[教練試教紀錄](../evals/skill-coach/field-notes.md)
 
-# 跟教練一起寫出你要的 Skill
+# 從零建立 Skill
 
 想一件常請 AI 做的事，選好你需要的檢查方式。網站上可以直接複製開場白，把【工作內容】換成你的任務，再貼給教練。
 
@@ -91,7 +91,7 @@ PY
 <details>
 <summary>試一次只讀健檢</summary>
 
-在專案根目錄開新對話，貼上這段。即使已經裝過舊版，也能直接試專案裡的版本，原本的安裝會保留。
+已有自己的 Skill？可以直接[選擇健檢等級、複製開場白](review.md)。想先看範例，在專案根目錄開新對話，貼上這段。即使已經裝過舊版，也能直接試專案裡的版本，原本的安裝會保留。
 
 ```text
 請讀 skills/skill-coach/SKILL.md 與同套件的 references/review.md。

@@ -12,7 +12,7 @@ Extract the whole folder. Open `index.html` and select **EN** in the upper right
 
 Start with [a draft](../../index.html#en/lightweight), [a commit check](../../index.html#en/engineering) or [a simulated release](../../index.html#en/high-risk). Follow the coach link at the end to carry that choice into your own task.
 
-Pick a level on the [coach page](../../index.html#en/coach) to copy a starter. The choice follows you across language switches and clears on refresh. The website never runs Git commands.
+Choose [Build a skill](../../index.html#en/coach) or [Review an existing skill](../../index.html#en/review) on the home page. Pick a level and copy the prompt. Switching modes or languages keeps your level until you refresh. The site provides text only. It never reads your skill or runs Git commands.
 
 Find the optional workshops below the seven core lessons. Try different checks in [Check the rules](../../index.html#en/08) and change the request in [Choose a skill](../../index.html#en/09). Both activities run in the article, offline, without a model key. They do not count toward the seven core lessons.
 

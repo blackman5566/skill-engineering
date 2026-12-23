@@ -1,8 +1,8 @@
 [繁體中文](../coach.md) · **English**
 
-[Course home](../../README.en.md) · [Skill instructions](../../skills/skill-coach-en/SKILL.md) · [Field notes from the original coach](../../evals/skill-coach/field-notes.en.md)
+[Course home](../../README.en.md) · [Review an existing skill](review.md) · [Skill instructions](../../skills/skill-coach-en/SKILL.md) · [Field notes from the original coach](../../evals/skill-coach/field-notes.en.md)
 
-# Build a skill with the coach
+# Build a skill from scratch
 
 Pick a task you often give AI. Choose how closely it needs checking. On the website, copy the prompt, replace the words in brackets and send it to the coach.
 
@@ -91,7 +91,7 @@ For a clear lightweight request, you get a short draft and an example right away
 <details>
 <summary>Try a read-only review</summary>
 
-Start a conversation at the project root and paste this prompt. You can try the copy in this project and keep any older installation intact.
+Already have a skill? [Choose a review level and copy a prompt](review.md). To try an example first, start a conversation at the project root and paste this prompt. You can try the copy in this project and keep any older installation intact.
 
 ```text
 Read skills/skill-coach-en/SKILL.md and references/review.md in the same package.
